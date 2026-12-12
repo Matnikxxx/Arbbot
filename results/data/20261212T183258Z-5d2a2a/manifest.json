@@ -1,0 +1,22 @@
+{
+ "run_id": "20261212T183258Z-5d2a2a",
+ "strategy": "data",
+ "strategy_version": "1.0.0",
+ "code_version": "b308e38",
+ "started_at": "2026-12-12T18:32:58+00:00",
+ "status": "completed",
+ "results_location": "results/data/20261212T183258Z-5d2a2a",
+ "errors": [],
+ "data_period": {
+  "first": "2014-11-28",
+  "last": "2026-12-10"
+ },
+ "headline": {
+  "symbols_cached": 137,
+  "fetched": 0,
+  "failed": 0,
+  "skipped_budget": 0,
+  "credits_used": 0
+ },
+ "finished_at": "2026-12-12T18:33:06+00:00"
+}

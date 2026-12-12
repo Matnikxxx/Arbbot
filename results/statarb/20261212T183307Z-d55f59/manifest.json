@@ -1,0 +1,25 @@
+{
+ "run_id": "20261212T183307Z-d55f59",
+ "strategy": "statarb",
+ "strategy_version": "1.0.0",
+ "code_version": "b308e38",
+ "started_at": "2026-12-12T18:33:07+00:00",
+ "status": "completed",
+ "results_location": "results/statarb/20261212T183307Z-d55f59",
+ "errors": [],
+ "data_period": {
+  "first": "2014-11-28",
+  "last": "2026-12-10"
+ },
+ "classification": "Rejected",
+ "headline": {
+  "net_sharpe": {
+   "train": -0.010249220272420152,
+   "validation": -0.49525972029471715,
+   "test": -0.7629821162596025,
+   "forward": -0.35249297526458545
+  },
+  "n_trials": 12
+ },
+ "finished_at": "2026-12-12T18:39:28+00:00"
+}

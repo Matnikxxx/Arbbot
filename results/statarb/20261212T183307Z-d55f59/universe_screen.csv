@@ -1,0 +1,418 @@
+symbol,name,sector,industry,source,provider,observations,first,last,last_price,avg_dollar_volume_63d,missing_pct,eligible,exclusion_reason,phase
+GOOGL,Alphabet,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,86.7069,2709354456.7905974,0.0,True,,train
+META,Meta Platforms,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,270.5853,4979514103.961577,0.0,True,,train
+NFLX,Netflix,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,54.073002,2535416471.919762,0.0,True,,train
+DIS,Walt Disney,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,175.55918,1706119450.0896158,0.0,True,,train
+CMCSA,Comcast,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,40.32326,666376573.5842744,0.0,True,,train
+CHTR,Charter Communications,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,661.54999,689701038.7845066,0.0,True,,train
+T,AT&T,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,15.36389,839204838.1088446,0.0,True,,train
+VZ,Verizon,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,41.068898,623044963.9637697,0.0,True,,train
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,127.51884,429441105.47321427,0.0,True,,train
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,162.8465,14184051165.110603,0.0,True,,train
+HD,Home Depot,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,228.87545,863731450.6952804,0.0,True,,train
+LOW,Lowe's,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,143.37105,694681365.7775462,0.0,True,,train
+TJX,TJX Companies,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,62.62864,396244569.43636984,0.0,True,,train
+ROST,Ross Stores,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,115.25546,207747355.61077303,0.0,True,,train
+MCD,McDonald's,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,186.59897,577987444.7381905,0.0,True,,train
+SBUX,Starbucks,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,93.15792,526604584.1587349,0.0,True,,train
+YUM,Yum! Brands,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,97.089888,143941005.39089525,0.0,True,,train
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,56.37905,455104663.49944437,0.0,True,,train
+MAR,Marriott International,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,126.28341,286199833.4814254,0.0,True,,train
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,109.68629,242201991.60216314,0.0,True,,train
+NKE,Nike,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,126.9823,658224057.8239872,0.0,True,,train
+GM,General Motors,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,39.83349,565976203.3548467,0.0,True,,train
+F,Ford Motor,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,6.66415,407478130.118965,0.0,True,,train
+TSLA,Tesla,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,235.22333,23556749512.859955,0.0,True,,train
+PG,Procter & Gamble,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,119.43495,758276454.3635422,0.0,True,,train
+CL,Colgate-Palmolive,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,74.27977,237905025.022103,0.0,True,,train
+KMB,Kimberly-Clark,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,107.2408,231227877.72515556,0.0,True,,train
+KO,Coca-Cola,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,46.10158,631244726.1983876,0.0,True,,train
+PEP,PepsiCo,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,122.34857,435749256.12482697,0.0,True,,train
+WMT,Walmart,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,44.53563,906541693.6289042,0.0,True,,train
+COST,Costco,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,345.25128,748161583.7483231,0.0,True,,train
+KR,Kroger,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,27.93065,279522967.14132476,0.0,True,,train
+MO,Altria,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,26.71743,236563185.3751746,0.0,True,,train
+PM,Philip Morris International,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,63.55846,310744698.3227777,0.0,True,,train
+MDLZ,Mondelez,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,50.33257,275659894.56767774,0.0,True,,train
+GIS,General Mills,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,46.43531,145099289.02229553,0.0,True,,train
+KHC,Kraft Heinz,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,25.84741,137156304.29636982,0.0,True,,train
+HSY,Hershey,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,131.26993,100584140.62509073,0.0,True,,train
+XOM,Exxon Mobil,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,32.8959,893362627.0863308,0.0,True,,train
+CVX,Chevron,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,65.99084,702010936.9998772,0.0,True,,train
+COP,ConocoPhillips,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,33.015231,372123880.26268095,0.0,True,,train
+EOG,EOG Resources,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,38.60147,193445855.76815873,0.0,True,,train
+OXY,Occidental Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,16.0082734,348710139.6608395,0.0,True,,train
+PSX,Phillips 66,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,56.17967,173351605.71023965,0.0,True,,train
+VLO,Valero Energy,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,46.37546,204759823.6562095,0.0,True,,train
+MPC,Marathon Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,35.80543,213546304.64723337,0.0,True,,train
+SLB,Schlumberger,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,19.19219,231691862.35995468,0.0,True,,train
+HAL,Halliburton,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,16.95832,174150511.50280553,0.0,True,,train
+JPM,JPMorgan Chase,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,109.62893,1399702291.9462113,0.0,True,,train
+BAC,Bank of America,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,26.28276,1299461517.0858028,0.0,True,,train
+WFC,Wells Fargo,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,26.32776,848279407.494681,0.0,True,,train
+C,Citigroup,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,50.62035,967662812.3361423,0.0,True,,train
+USB,U.S. Bancorp,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,36.65744,223407838.6208381,0.0,True,,train
+PNC,PNC Financial,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,120.6604,232958249.81131744,0.0,True,,train
+GS,Goldman Sachs,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,229.62997,572954313.2170967,0.0,True,,train
+MS,Morgan Stanley,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,57.2105,578966118.43683,0.0,True,,train
+SCHW,Charles Schwab,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,49.056143,465576498.26047903,0.0,True,,train
+BLK,BlackRock,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,627.0070725,344268514.3659945,0.0,True,,train
+AXP,American Express,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,112.44981,419580737.6636332,0.0,True,,train
+COF,Capital One,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,89.32295,227787430.00495958,0.0,True,,train
+MET,MetLife,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,39.23499,203796518.2552699,0.0,True,,train
+PRU,Prudential Financial,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,58.53075,113328297.44416268,0.0,True,,train
+AIG,American International Group,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,33.16653,174204910.1118492,0.0,True,,train
+CB,Chubb,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,141.77967,245914714.48258573,0.0,True,,train
+V,Visa,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,209.31117,1548159776.0056987,0.0,True,,train
+MA,Mastercard,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,344.82953,1172390227.2460206,0.0,True,,train
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,133.86304,879430050.0470833,0.0,True,,train
+PFE,Pfizer,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,27.14706,1218648174.8482785,0.0,True,,train
+MRK,Merck,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,65.36375,572458853.5177222,0.0,True,,train
+LLY,Eli Lilly,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,159.28801,567151509.1428142,0.0,True,,train
+BMY,Bristol-Myers Squibb,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,49.41059,504709213.03586036,0.0,True,,train
+ABBV,AbbVie,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,85.92064,618647799.9926381,0.0,True,,train
+AMGN,Amgen,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,191.53163,487382943.941057,0.0,True,,train
+GILD,Gilead Sciences,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,47.33624,458255544.3404575,0.0,True,,train
+UNH,UnitedHealth,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,315.10384,926408475.978795,0.0,True,,train
+CVS,CVS Health,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,56.52126,451337653.691622,0.0,True,,train
+CI,Cigna,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,186.2925,340936113.2564996,0.0,True,,train
+ABT,Abbott Laboratories,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,97.6635,457406857.6139794,0.0,True,,train
+MDT,Medtronic,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,98.4806,405806638.78773534,0.0,True,,train
+SYK,Stryker,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,230.77963,226116427.6187587,0.0,True,,train
+BSX,Boston Scientific,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,35.95,471310057.3712698,0.0,True,,train
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,458.44367,740585022.9612459,0.0,True,,train
+DHR,Danaher,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,191.51699,538347365.3908266,0.0,True,,train
+HON,Honeywell,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,118.15537,337208234.5698204,0.0,True,,train
+MMM,3M,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,119.89279,323002608.20660484,0.0,True,,train
+GE,GE Aerospace,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,52.27091,876592687.0604862,0.0,True,,train
+RTX,RTX,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,62.85692,454533385.5055894,0.0,True,,train
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,302.44558,418402875.02815557,0.0,True,,train
+GD,General Dynamics,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,130.78029,183122096.1255,0.0,True,,train
+NOC,Northrop Grumman,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,276.13401,264428843.09592697,0.0,True,,train
+BA,Boeing,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,214.059998,4110108379.5723305,0.0,True,,train
+CAT,Caterpillar,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,164.19612,478829658.1630857,0.0,True,,train
+DE,Deere,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,250.09449,347753984.27172595,0.0,True,,train
+UNP,Union Pacific,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,182.6679,490053677.3041428,0.0,True,,train
+CSX,CSX,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,27.95786,318269489.63223803,0.0,True,,train
+NSC,Norfolk Southern,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,210.71288,251536701.3149674,0.0,True,,train
+UPS,United Parcel Service,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,129.30414,487923529.95936984,0.0,True,,train
+FDX,FedEx,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,183.47455,706544373.1446799,0.0,True,,train
+EMR,Emerson Electric,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,71.41678,183302488.84271112,0.0,True,,train
+ETN,Eaton,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,109.19821,172996121.52470797,0.0,True,,train
+AAPL,Apple,Information Technology,"Technology Hardware, Storage & Peripherals",csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,128.69513,13359163091.248184,0.0,True,,train
+MSFT,Microsoft,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,211.61434,5738471197.17834,0.0,True,,train
+ORCL,Oracle,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,59.58025,594561430.7009047,0.0,True,,train
+ADBE,Adobe,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,500.12,1179260952.624181,0.0,True,,train
+CRM,Salesforce,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,218.37714,1920016874.001389,0.0,True,,train
+NVDA,Nvidia,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,12.96735,4271902035.7410164,0.0,True,,train
+INTC,Intel,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,45.076646,1580106042.3798366,0.0,True,,train
+AMD,Advanced Micro Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,91.71,3922104711.5160193,0.0,True,,train
+TXN,Texas Instruments,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,139.31488,521557721.8490067,0.0,True,,train
+QCOM,Qualcomm,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,133.58708,989716166.2090921,0.0,True,,train
+AVGO,Broadcom,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,39.17199,564926173.5631143,0.0,True,,train
+MU,Micron Technology,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,73.30741,950630883.9323491,0.0,True,,train
+ADI,Analog Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,133.76038,324167511.61036015,0.0,True,,train
+CSCO,Cisco Systems,Information Technology,Communications Equipment,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,37.95473,769562395.5864428,0.0,True,,train
+IBM,IBM,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,95.46274,547064024.4735019,0.0,True,,train
+ACN,Accenture,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,236.47045,404243166.07548094,0.0,True,,train
+LIN,Linde,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,250.24322,400348008.26222247,0.0,True,,train
+APD,Air Products,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,237.050114,292932373.8460691,0.0,True,,train
+SHW,Sherwin-Williams,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,232.14596,315351242.66328084,0.0,True,,train
+ECL,Ecolab,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,203.24411,196913744.05600002,0.0,True,,train
+NEM,Newmont,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,50.75483,301532138.31465393,0.0,True,,train
+FCX,Freeport-McMoRan,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,24.78767,361683558.7651883,0.0,True,,train
+NUE,Nucor,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,48.81706,85941534.85167937,0.0,True,,train
+AMT,American Tower,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,188.35282,392212034.54934126,0.0,True,,train
+CCI,Crown Castle,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,121.91957,249885151.6362428,0.0,True,,train
+PSA,Public Storage,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,181.50019,148452361.98156667,0.0,True,,train
+PLD,Prologis,Real Estate,Industrial REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,84.75327,217155557.89523017,0.0,True,,train
+SPG,Simon Property Group,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,62.87184,306398153.73678213,0.0,True,,train
+O,Realty Income,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,43.38204,109534376.16419552,0.0,True,,train
+EQR,Equity Residential,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,train
+AVB,AvalonBay Communities,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,train
+NEE,NextEra Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,66.027198,447472152.4833,0.0,True,,train
+DUK,Duke Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,72.88734,224634452.69698218,0.0,True,,train
+SO,Southern Company,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,49.32161,175990137.0009317,0.0,True,,train
+AEP,American Electric Power,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,67.40434,201716436.05676258,0.0,True,,train
+EXC,Exelon,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,24.37616,183483220.8714092,0.0,True,,train
+XEL,Xcel Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,55.72525,141501556.3378289,0.0,True,,train
+D,Dominion Energy,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,58.15385,258064367.7822621,0.0,True,,train
+SRE,Sempra,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,1259,2016-01-04,2020-12-31,52.77016,154601055.17005396,0.0,True,,train
+GOOGL,Alphabet,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,87.29859,2970613238.792733,0.0,True,,validation
+META,Meta Platforms,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,119.20572,5008703157.537167,0.0,True,,validation
+NFLX,Netflix,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,29.488,3148314698.686765,0.0,True,,validation
+DIS,Walt Disney,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,84.18469,1321793536.309238,0.0,True,,validation
+CMCSA,Comcast,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,28.19537,742106138.8600838,0.0,True,,validation
+CHTR,Charter Communications,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,339.10001,528568130.3840508,0.0,True,,validation
+T,AT&T,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,14.89884,640471174.2102364,0.0,True,,validation
+VZ,Verizon,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,30.32908,721154494.5139524,0.0,True,,validation
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,132.38885,726967385.5587852,0.0,True,,validation
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,84.0,7814394137.341437,0.0,True,,validation
+HD,Home Depot,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,284.76693,1105820222.5017035,0.0,True,,validation
+LOW,Lowe's,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,183.84562,627854972.6074953,0.0,True,,validation
+TJX,TJX Companies,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,75.40824,380713164.1309285,0.0,True,,validation
+ROST,Ross Stores,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,111.47406,257894903.81300002,0.0,True,,validation
+MCD,McDonald's,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,239.6031,724449824.3213062,0.0,True,,validation
+SBUX,Starbucks,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,89.8795,606845875.3616275,0.0,True,,validation
+YUM,Yum! Brands,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,118.68728,205034156.21406668,0.0,True,,validation
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,51.012933,422921907.0913888,0.0,True,,validation
+MAR,Marriott International,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,143.40422,291154523.11490315,0.0,True,,validation
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,124.99803,235067399.2368421,0.0,True,,validation
+NKE,Nike,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,106.94926,804311317.6041008,0.0,True,,validation
+GM,General Motors,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,32.32543,481482313.65858626,0.0,True,,validation
+F,Ford Motor,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,9.14787,566310846.4348828,0.0,True,,validation
+TSLA,Tesla,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,123.18,18632511498.79776,0.0,True,,validation
+PG,Procter & Gamble,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,136.63728,821440839.031227,0.0,True,,validation
+CL,Colgate-Palmolive,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,71.68122,260352847.94860315,0.0,True,,validation
+KMB,Kimberly-Clark,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,115.67775,169860824.33249605,0.0,True,,validation
+KO,Coca-Cola,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,56.76632,713717375.137244,0.0,True,,validation
+PEP,PepsiCo,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,157.44416,759531411.520866,0.0,True,,validation
+WMT,Walmart,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,45.19713,857895076.6027044,0.0,True,,validation
+COST,Costco,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,424.30141,1012468670.7115866,0.0,True,,validation
+KR,Kroger,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,40.78273,254416257.04569164,0.0,True,,validation
+MO,Altria,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,34.53277,278656113.78816026,0.0,True,,validation
+PM,Philip Morris International,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,86.096599,391608903.8850111,0.0,True,,validation
+MDLZ,Mondelez,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,60.010853,363035120.6341587,0.0,True,,validation
+GIS,General Mills,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,70.46484,258574782.45894405,0.0,True,,validation
+KHC,Kraft Heinz,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,32.95514,208953857.6733143,0.0,True,,validation
+HSY,Hershey,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,207.25417,192285501.7824908,0.0,True,,validation
+XOM,Exxon Mobil,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,97.022579,1745278974.432066,0.0,True,,validation
+CVX,Chevron,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,152.77832,1168641031.6082537,0.0,True,,validation
+COP,ConocoPhillips,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,105.70723,728990275.6769714,0.0,True,,validation
+EOG,EOG Resources,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,112.63122,432038363.15930134,0.0,True,,validation
+OXY,Occidental Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,58.82166,970933165.9990317,0.0,True,,validation
+PSX,Phillips 66,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,91.098753,291697949.5992889,0.0,True,,validation
+VLO,Valero Energy,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,113.67481,442515749.6366756,0.0,True,,validation
+MPC,Marathon Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,107.5223,385569725.17892385,0.0,True,,validation
+SLB,Schlumberger,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,48.52691,604807725.9796903,0.0,True,,validation
+HAL,Halliburton,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,36.088335,333351315.242354,0.0,True,,validation
+JPM,JPMorgan Chase,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,122.29389,1350892866.7053144,0.0,True,,validation
+BAC,Bank of America,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,29.94715,1258156544.9141824,0.0,True,,validation
+WFC,Wells Fargo,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,37.36092,726061860.808357,0.0,True,,validation
+C,Citigroup,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,39.77957,710853746.8807293,0.0,True,,validation
+USB,U.S. Bancorp,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,36.83125,370003251.5923349,0.0,True,,validation
+PNC,PNC Financial,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,135.67051,292483523.6178762,0.0,True,,validation
+GS,Goldman Sachs,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,312.20275,734338725.6130311,0.0,True,,validation
+MS,Morgan Stanley,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,75.1937,531931129.47125554,0.0,True,,validation
+SCHW,Charles Schwab,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,78.6827,540345228.8774904,0.0,True,,validation
+BLK,BlackRock,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,645.62628,512243650.6696857,0.0,True,,validation
+AXP,American Express,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,140.8059,421874701.4941404,0.0,True,,validation
+COF,Capital One,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,86.90277,260863880.0554911,0.0,True,,validation
+MET,MetLife,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,64.25909,251848967.32373655,0.0,True,,validation
+PRU,Prudential Financial,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,81.68296,149804079.5842809,0.0,True,,validation
+AIG,American International Group,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,58.060825,250846928.43655553,0.0,True,,validation
+CB,Chubb,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,210.18233,327946201.1370286,0.0,True,,validation
+V,Visa,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,201.54315,1414809270.2119732,0.0,True,,validation
+MA,Mastercard,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,339.55283,890350888.973192,0.0,True,,validation
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,158.03663,994928293.5706552,0.0,True,,validation
+PFE,Pfizer,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,40.51772,785556601.3058685,0.0,True,,validation
+MRK,Merck,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,99.32505,857500011.7669624,0.0,True,,validation
+LLY,Eli Lilly,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,355.12541,973683459.2648826,0.0,True,,validation
+BMY,Bristol-Myers Squibb,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,60.45727,575043915.0079507,0.0,True,,validation
+ABBV,AbbVie,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,140.96968,700439321.8838377,0.0,True,,validation
+AMGN,Amgen,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,232.57161,669829566.3721905,0.0,True,,validation
+GILD,Gilead Sciences,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,75.98038,567183132.1770333,0.0,True,,validation
+UNH,UnitedHealth,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,489.23514,1474434310.858843,0.0,True,,validation
+CVS,CVS Health,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,80.83604,507971307.0122616,0.0,True,,validation
+CI,Cigna,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,306.78698,519641940.29112154,0.0,True,,validation
+ABT,Abbott Laboratories,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,101.10058,531601528.5785971,0.0,True,,validation
+MDT,Medtronic,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,68.78398,505119913.4328921,0.0,True,,validation
+SYK,Stryker,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,235.4886,312110667.9952794,0.0,True,,validation
+BSX,Boston Scientific,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,46.27,290560074.9215984,0.0,True,,validation
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,544.30259,803352681.8871047,0.0,True,,validation
+DHR,Danaher,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,230.40797,678371489.2426485,0.0,True,,validation
+HON,Honeywell,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,123.84149,372369424.2993078,0.0,True,,validation
+MMM,3M,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,88.40608,312034546.5246687,0.0,True,,validation
+GE,GE Aerospace,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,51.16663,445083270.94400126,0.0,True,,validation
+RTX,RTX,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,92.96292,382310402.54558057,0.0,True,,validation
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,438.08206,574535420.6794397,0.0,True,,validation
+GD,General Dynamics,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,228.74273,221844291.4443276,0.0,True,,validation
+NOC,Northrop Grumman,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,510.54559,440013154.87200636,0.0,True,,validation
+BA,Boeing,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,190.49001,1204969184.880789,0.0,True,,validation
+CAT,Caterpillar,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,225.74665,649845167.5805199,0.0,True,,validation
+DE,Deere,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,407.92397,584009239.3622401,0.0,True,,validation
+UNP,Union Pacific,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,189.32146,592179668.7338,0.0,True,,validation
+CSX,CSX,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,29.31395,420625775.77679884,0.0,True,,validation
+NSC,Norfolk Southern,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,226.31391,285026664.5536174,0.0,True,,validation
+UPS,United Parcel Service,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,140.81239,445278638.7787873,0.0,True,,validation
+FDX,FedEx,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,127.27003,467304050.94896364,0.0,True,,validation
+EMR,Emerson Electric,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,89.23035,290353713.15974444,0.0,True,,validation
+ETN,Eaton,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,148.658,265935167.04292855,0.0,True,,validation
+AAPL,Apple,Information Technology,"Technology Hardware, Storage & Peripherals",csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,127.5287,11722669748.588743,0.0,True,,validation
+MSFT,Microsoft,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,232.22831,6903415771.543912,0.0,True,,validation
+ORCL,Oracle,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,77.75951,588461486.5532838,0.0,True,,validation
+ADBE,Adobe,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,336.53,1100720050.1492205,0.0,True,,validation
+CRM,Salesforce,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,130.1156,1243309767.9957273,0.0,True,,validation
+NVDA,Nvidia,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,14.54214,7326187955.092889,0.0,True,,validation
+INTC,Intel,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,25.49223,1067925454.8517985,0.0,True,,validation
+AMD,Advanced Micro Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,64.77,4965169326.001197,0.0,True,,validation
+TXN,Texas Instruments,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,147.5492,850942517.0621773,0.0,True,,validation
+QCOM,Qualcomm,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,100.28358,870655038.025879,0.0,True,,validation
+AVGO,Broadcom,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,53.13951,1113968955.6896982,0.0,True,,validation
+MU,Micron Technology,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,49.2321,936796918.3189136,0.0,True,,validation
+ADI,Analog Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,153.82979,524149382.1248802,0.0,True,,validation
+CSCO,Cisco Systems,Information Technology,Communications Equipment,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,42.87675,787862312.0219207,0.0,True,,validation
+IBM,IBM,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,123.060282,555336226.0767127,0.0,True,,validation
+ACN,Accenture,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,247.86826,554107203.0665317,0.0,True,,validation
+LIN,Linde,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,309.75799,522523782.50289845,0.0,True,,validation
+APD,Air Products,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,280.13365,279307578.3761317,0.0,True,,validation
+SHW,Sherwin-Williams,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,228.84668,327308769.4389476,0.0,True,,validation
+ECL,Ecolab,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,139.83225,202813124.0382333,0.0,True,,validation
+NEM,Newmont,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,43.15839,310068895.9374191,0.0,True,,validation
+FCX,Freeport-McMoRan,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,36.74961,471847644.5214174,0.0,True,,validation
+NUE,Nucor,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,125.16284,245798392.76105714,0.0,True,,validation
+AMT,American Tower,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,185.9994,372961457.6524921,0.0,True,,validation
+CCI,Crown Castle,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,110.98364,273401483.80343807,0.0,True,,validation
+PSA,Public Storage,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,240.89465,221508984.6728807,0.0,True,,validation
+PLD,Prologis,Real Estate,Industrial REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,100.27569,398121873.5939937,0.0,True,,validation
+SPG,Simon Property Group,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,95.9612,162390539.997673,0.0,True,,validation
+O,Realty Income,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,51.24964,201558937.13376507,0.0,True,,validation
+EQR,Equity Residential,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,validation
+AVB,AvalonBay Communities,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,validation
+NEE,NextEra Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,74.49624,493041159.745528,0.0,True,,validation
+DUK,Duke Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,88.51073,272359805.8771905,0.0,True,,validation
+SO,Southern Company,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,62.058085,271409672.4635,0.0,True,,validation
+AEP,American Electric Power,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,82.29915,259826650.55217463,0.0,True,,validation
+EXC,Exelon,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,37.32417,283369979.7144841,0.0,True,,validation
+XEL,Xcel Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,61.90042,192297015.53605363,0.0,True,,validation
+D,Dominion Energy,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,50.82037,299029114.94929266,0.0,True,,validation
+SRE,Sempra,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,503,2021-01-04,2022-12-30,68.13808,170802228.8145254,0.0,True,,validation
+GOOGL,Alphabet,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,312.15221,10208019779.953861,0.0,True,,test
+META,Meta Platforms,Communication Services,Interactive Media & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,658.43847,11894812038.281279,0.0,True,,test
+NFLX,Netflix,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,93.76,4634075668.857733,0.0,True,,test
+DIS,Walt Disney,Communication Services,Entertainment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,112.9114,1099646311.036081,0.0,True,,test
+CMCSA,Comcast,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,26.66629,907716114.7622215,0.0,True,,test
+CHTR,Charter Communications,Communication Services,Media,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,208.75,417546671.17943335,0.0,True,,test
+T,AT&T,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,23.72162,1188073230.8093083,0.0,True,,test
+VZ,Verizon,Communication Services,Diversified Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,38.22782,1062709132.1828508,0.0,True,,test
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,198.57092,1049954462.5302873,0.0,True,,test
+AMZN,Amazon,Consumer Discretionary,Broadline Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,230.82001,10346892603.616682,0.0,True,,test
+HD,Home Depot,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,334.65146,1394190221.4829285,0.0,True,,test
+LOW,Lowe's,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,236.00047376,665310700.8273963,0.0,True,,test
+TJX,TJX Companies,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,151.66743,731240280.4412065,0.0,True,,test
+ROST,Ross Stores,Consumer Discretionary,Specialty Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,178.72147,419320846.9192095,0.0,True,,test
+MCD,McDonald's,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,297.72806,920839822.5090854,0.0,True,,test
+SBUX,Starbucks,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,82.046106,793915912.2603589,0.0,True,,test
+YUM,Yum! Brands,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,148.44516,295703842.1645397,0.0,True,,test
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,201.25928,1226332154.8422625,0.0,True,,test
+MAR,Marriott International,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,307.84387,442871039.5813318,0.0,True,,test
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Restaurants & Leisure",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,286.73423,456774139.3395173,0.0,True,,test
+NKE,Nike,Consumer Discretionary,"Textiles, Apparel & Luxury Goods",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,61.39063,1063548892.3178785,0.0,True,,test
+GM,General Motors,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,80.6139,668260075.997898,0.0,True,,test
+F,Ford Motor,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,12.53522,1050111253.2413834,0.0,True,,test
+TSLA,Tesla,Consumer Discretionary,Automobiles,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,449.72,36468239861.87585,0.0,True,,test
+PG,Procter & Gamble,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,139.29606,1295037927.6864474,0.0,True,,test
+CL,Colgate-Palmolive,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,77.17941,490157128.9059318,0.0,True,,test
+KMB,Kimberly-Clark,Consumer Staples,Household Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,96.15205,538446508.2461762,0.0,True,,test
+KO,Coca-Cola,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,68.20959,1082363824.3444164,0.0,True,,test
+PEP,PepsiCo,Consumer Staples,Beverages,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,137.98362,1037772719.5486474,0.0,True,,test
+WMT,Walmart,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,110.51771,1980509955.02516,0.0,True,,test
+COST,Costco,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,834.66085,2257862167.7541823,0.0,True,,test
+KR,Kroger,Consumer Staples,Consumer Staples Distribution & Retail,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,61.090564,401316113.8736857,0.0,True,,test
+MO,Altria,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,55.036304,488103511.19023496,0.0,True,,test
+PM,Philip Morris International,Consumer Staples,Tobacco,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,156.36707,973497950.676109,0.0,True,,test
+MDLZ,Mondelez,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,52.51169,531094751.61097306,0.0,True,,test
+GIS,General Mills,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,43.54704,274451560.3647857,0.0,True,,test
+KHC,Kraft Heinz,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,22.75159,338053728.3969539,0.0,True,,test
+HSY,Hershey,Consumer Staples,Food Products,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,176.57145,289464568.5313655,0.0,True,,test
+XOM,Exxon Mobil,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,117.25334,1604445276.982282,0.0,True,,test
+CVX,Chevron,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,147.09544,1131323020.870724,0.0,True,,test
+COP,ConocoPhillips,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,91.010618,578367636.7761475,0.0,True,,test
+EOG,EOG Resources,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,101.79708,407220261.6216159,0.0,True,,test
+OXY,Occidental Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,40.34639,412643053.9486413,0.0,True,,test
+PSX,Phillips 66,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,125.7711,292993936.5792555,0.0,True,,test
+VLO,Valero Energy,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,159.84497,429655043.9002903,0.0,True,,test
+MPC,Marathon Petroleum,Energy,"Oil, Gas & Consumable Fuels",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,160.32535,370032043.24107295,0.0,True,,test
+SLB,Schlumberger,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,37.54004,527063686.9644364,0.0,True,,test
+HAL,Halliburton,Energy,Energy Equipment & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,27.73394,289814687.1794382,0.0,True,,test
+JPM,JPMorgan Chase,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,316.16012,2609590293.373707,0.0,True,,test
+BAC,Bank of America,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,53.77416,1837606326.8010426,0.0,True,,test
+WFC,Wells Fargo,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,91.16118,1219774761.3622003,0.0,True,,test
+C,Citigroup,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,114.33787,1325683615.4259746,0.0,True,,test
+USB,U.S. Bancorp,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,51.89374,409264832.57340956,0.0,True,,test
+PNC,PNC Financial,Financials,Banks,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,202.12963,370883668.63081145,0.0,True,,test
+GS,Goldman Sachs,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,861.30728,1643393832.7693129,0.0,True,,test
+MS,Morgan Stanley,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,173.61617,895348498.0926055,0.0,True,,test
+SCHW,Charles Schwab,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,98.58851,799123198.3359303,0.0,True,,test
+BLK,BlackRock,Financials,Capital Markets,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,1047.844,675456261.0685016,0.0,True,,test
+AXP,American Express,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,365.84235,882284877.4700556,0.0,True,,test
+COF,Capital One,Financials,Consumer Finance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,238.59067,781931902.6487572,0.0,True,,test
+MET,MetLife,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,76.86315,258438122.51019529,0.0,True,,test
+PRU,Prudential Financial,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,107.41235,162395701.59067684,0.0,True,,test
+AIG,American International Group,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,83.94109,341863614.9648524,0.0,True,,test
+CB,Chubb,Financials,Insurance,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,308.44867,513957078.75993174,0.0,True,,test
+V,Visa,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,347.97781,2031394499.9336493,0.0,True,,test
+MA,Mastercard,Financials,Financial Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,567.23948,1476625643.9228425,0.0,True,,test
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,202.68555,1635321185.9341035,0.0,True,,test
+PFE,Pfizer,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,23.36136,1506869900.0129523,0.0,True,,test
+MRK,Merck,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,103.14571,1213576196.7719157,0.0,True,,test
+LLY,Eli Lilly,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,1068.22657,3347186432.4871793,0.0,True,,test
+BMY,Bristol-Myers Squibb,Health Care,Pharmaceuticals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,51.66639,732642858.2547374,0.0,True,,test
+ABBV,AbbVie,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,221.89881,1250201304.6989443,0.0,True,,test
+AMGN,Amgen,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,318.96957,822994939.0276872,0.0,True,,test
+GILD,Gilead Sciences,Health Care,Biotechnology,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,120.59819,836760748.0137016,0.0,True,,test
+UNH,UnitedHealth,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,321.69097,2522590037.845767,0.0,True,,test
+CVS,CVS Health,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,77.013369,548483123.3608048,0.0,True,,test
+CI,Cigna,Health Care,Health Care Providers & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,269.1103,522553931.9558878,0.0,True,,test
+ABT,Abbott Laboratories,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,122.27004,771906542.4316651,0.0,True,,test
+MDT,Medtronic,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,93.68173,628951849.6405683,0.0,True,,test
+SYK,Stryker,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,348.49321,580694179.7506016,0.0,True,,test
+BSX,Boston Scientific,Health Care,Health Care Equipment & Supplies,csv:configs/universes/us_largecap.csv,twelvedata,753,2023-01-03,2025-12-31,95.35,864090991.8209159,-0.0013297872340425343,True,,test
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,577.85658,977667257.7818254,0.0,True,,test
+DHR,Danaher,Health Care,Life Sciences Tools & Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,227.55959,809349972.830887,0.0,True,,test
+HON,Honeywell,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,128.0044909,541899662.981807,0.0,True,,test
+MMM,3M,Industrials,Industrial Conglomerates,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,157.22551,466538430.53628725,0.0,True,,test
+GE,GE Aerospace,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,306.73442,1220653141.8716764,0.0,True,,test
+RTX,RTX,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,180.75685,780694775.2802993,0.0,True,,test
+LMT,Lockheed Martin,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,472.33324,610476669.8637738,0.0,True,,test
+GD,General Dynamics,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,330.70284,363813810.2499809,0.0,True,,test
+NOC,Northrop Grumman,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,560.89755,404350077.6963684,0.0,True,,test
+BA,Boeing,Industrials,Aerospace & Defense,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,217.12,1678237798.1842952,0.0,True,,test
+CAT,Caterpillar,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,568.049794,1504774343.4021032,0.0,True,,test
+DE,Deere,Industrials,Machinery,csv:configs/universes/us_largecap.csv,twelvedata,753,2023-01-03,2025-12-31,461.91955,640272676.3958491,-0.0013297872340425343,True,,test
+UNP,Union Pacific,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,226.82105,678435094.0756778,0.0,True,,test
+CSX,CSX,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,35.82376,448903112.81395566,0.0,True,,test
+NSC,Norfolk Southern,Industrials,Ground Transportation,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,283.93453,359705375.2618761,0.0,True,,test
+UPS,United Parcel Service,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,93.3988,596718275.4807267,0.0,True,,test
+FDX,FedEx,Industrials,Air Freight & Logistics,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,229.84159,418178719.35778666,0.0,True,,test
+EMR,Emerson Electric,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,130.77409,321532499.7999663,0.0,True,,test
+ETN,Eaton,Industrials,Electrical Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,314.91099,924549139.775762,0.0,True,,test
+AAPL,Apple,Information Technology,"Technology Hardware, Storage & Peripherals",csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,270.89428,12108805552.060543,0.0,True,,test
+MSFT,Microsoft,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,479.56358,11173228982.681696,0.0,True,,test
+ORCL,Oracle,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,192.34517,5748380500.472016,0.0,True,,test
+ADBE,Adobe,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,349.98999,1309466117.229327,0.0,True,,test
+CRM,Salesforce,Information Technology,Software,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,263.11017,2009094508.3997521,0.0,True,,test
+NVDA,Nvidia,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,185.76866,34269699075.145283,0.0,True,,test
+INTC,Intel,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,36.9,3457431993.822491,0.0,True,,test
+AMD,Advanced Micro Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,214.16,12128677415.427599,0.0,True,,test
+TXN,Texas Instruments,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,169.38729,1256336055.4578154,0.0,True,,test
+QCOM,Qualcomm,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,167.046271,1665794184.4569793,0.0,True,,test
+AVGO,Broadcom,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,344.23013,9968069558.370937,0.0,True,,test
+MU,Micron Technology,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,285.22514,5934815717.568583,0.0,True,,test
+ADI,Analog Devices,Information Technology,Semiconductors & Semiconductor Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,267.94208,903384372.2478604,0.0,True,,test
+CSCO,Cisco Systems,Information Technology,Communications Equipment,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,75.66309,1515794050.1802,0.0,True,,test
+IBM,IBM,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,288.35585,1385912442.4803233,0.0,True,,test
+ACN,Accenture,Information Technology,IT Services,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,260.86258,958942342.5055523,0.0,True,,test
+LIN,Linde,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,421.043812,1114813964.658197,0.0,True,,test
+APD,Air Products,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,240.66322,363689656.3859413,0.0,True,,test
+SHW,Sherwin-Williams,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,321.0098685,644087928.5042183,0.0,True,,test
+ECL,Ecolab,Materials,Chemicals,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,260.42045,373631091.3269254,0.0,True,,test
+NEM,Newmont,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,98.95297,909195924.9517932,0.0,True,,test
+FCX,Freeport-McMoRan,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,50.32247,674814161.4429319,0.0,True,,test
+NUE,Nucor,Materials,Metals & Mining,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,161.77669,221371365.97757792,0.0,True,,test
+AMT,American Tower,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,170.39911,536373924.5983133,0.0,True,,test
+CCI,Crown Castle,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,85.55908,249516943.96570027,0.0,True,,test
+PSA,Public Storage,Real Estate,Specialized REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,252.0087992,282940920.03003,0.0,True,,test
+PLD,Prologis,Real Estate,Industrial REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,124.76047,414586964.46988726,0.0,True,,test
+SPG,Simon Property Group,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,177.39484,231385190.22037932,0.0,True,,test
+O,Realty Income,Real Estate,Retail REITs,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,53.69653,319519558.0633581,0.0,True,,test
+EQR,Equity Residential,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,test
+AVB,AvalonBay Communities,Real Estate,Residential REITs,csv:configs/universes/us_largecap.csv,twelvedata,0,,,,,,False,no data,test
+NEE,NextEra Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,78.0088384,781508200.3341142,0.0,True,,test
+DUK,Duke Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,113.28953,375317854.72047067,0.0,True,,test
+SO,Southern Company,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,84.43809,509118357.6308525,0.0,True,,test
+AEP,American Electric Power,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,111.96061,403102001.980364,0.0,True,,test
+EXC,Exelon,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,42.048505,321498783.31355494,0.0,True,,test
+XEL,Xcel Energy,Utilities,Electric Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,72.25941,375772930.38314843,0.0,True,,test
+D,Dominion Energy,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,56.3024,328033967.5921221,0.0,True,,test
+SRE,Sempra,Utilities,Multi-Utilities,csv:configs/universes/us_largecap.csv,twelvedata,752,2023-01-03,2025-12-31,85.66008,308578211.66352385,0.0,True,,test
