@@ -1001,7 +1001,7 @@ $$
 
 Example: realised volatility 8% annualised and a 10% target give $k=10/8=1.25$ (increase exposure by 25%); in a volatile period with realised 16%, $k=0.625$.
 
-Moreira and Muir (2017) report that scaling factor-portfolio returns by the inverse of their recent realised variance raised Sharpe ratios in their sample (volatility-managed portfolios); their result is for long-only factors and monthly rebalancing and should not be assumed for a stat-arb book.
+Moreira and Muir (2017) report that scaling factor-portfolio returns by the inverse of their recent realised variance raised Sharpe ratios in their sample (volatility-managed portfolios); their results are for a specific set of equity factor portfolios and should not be assumed to carry over to a stat-arb book (the exact rebalancing frequency and factor list were not re-verified here).
 
 ### 21.3 Assumptions and weaknesses
 

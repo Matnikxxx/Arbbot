@@ -80,7 +80,7 @@
 - The edge is small and well known. Published evidence finds that simple pairs-trading profits declined over time and are sensitive to trading costs (Do and Faff, 2010; Do and Faff, 2012).
 - Arbitrage capital is itself risky: spreads can widen further before they close, and a trader may be forced out at the worst point.
 
-**Where the strategy sits.** Pairs trading is the two-asset special case of *statistical arbitrage*. Multi-asset versions (baskets, factor-residual strategies) are a separate topic and are not covered here beyond brief mentions. Avellaneda and Lee (2010) is a standard academic reference for the multi-asset form; Vidyamurthy (2004) and Pole (2007) are practitioner-oriented book-length treatments.
+**Where the strategy sits.** Pairs trading is the two-asset special case of *statistical arbitrage*. Multi-asset versions (baskets, factor-residual strategies) are a separate strategy, covered in [STATISTICAL_ARBITRAGE.md](STATISTICAL_ARBITRAGE.md), and are not covered here beyond brief mentions. Avellaneda and Lee (2010) is a standard academic reference for the multi-asset form; Vidyamurthy (2004) and Pole (2007) are practitioner-oriented book-length treatments.
 
 **Evidence tag:** the general strategy is **[Established]** as a research topic; its *current profitability after costs* is **not established** and must be tested rather than assumed.
 
@@ -218,7 +218,7 @@ For a regression with a constant and no trend, the asymptotic critical values ar
 
 **Evidence tag: [Established]** (Engle and Granger, 1987; critical values in MacKinnon, 2010; Phillips and Ouliaris, 1990 for the theory of residual-based tests).
 
-### 5.1 Procedure (two steps)
+### 5.1 Procedure
 
 1. **Check each series is I(1)** (ADF on each log price fails to reject a unit root; ADF on returns rejects).
 2. **Cointegrating regression** by OLS: $\ln P^A_t = \alpha + \beta \ln P^B_t + s_t$.
@@ -1143,4 +1143,4 @@ Each journal-article citation was checked by a web search against an independent
 - The statistical tests have low power on one to two years of data (Section 5.3), so a pair can be genuinely cointegrated and still fail a test, or the reverse.
 - Critical values quoted come from standard tabulations in `statsmodels` and MacKinnon; they depend on sample size and deterministic terms.
 - Market structure rules (shorting, margin, taxes) are jurisdiction- and broker-specific and change over time; this document does not give legal or tax advice.
-- No other statistical-arbitrage (multi-stock) methods are specified here beyond the pointers in Sections 1, 6 and 22; they are the subject of separate work.
+- Multi-stock statistical arbitrage is deliberately not specified here; it is covered by the separate document [STATISTICAL_ARBITRAGE.md](STATISTICAL_ARBITRAGE.md) and must remain an independent strategy.
