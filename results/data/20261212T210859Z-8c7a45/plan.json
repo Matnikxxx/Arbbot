@@ -1,0 +1,12 @@
+{
+ "universe": "csv:configs/universes/sp500.csv",
+ "symbols": 503,
+ "to_fetch": 0,
+ "estimated_credits": 0,
+ "budget": 50,
+ "range": [
+  "2014-11-27",
+  "2026-12-11"
+ ],
+ "credits_per_minute": 8.0
+}

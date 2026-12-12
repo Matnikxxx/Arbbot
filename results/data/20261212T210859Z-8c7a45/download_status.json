@@ -1,0 +1,31 @@
+{
+ "requested": 503,
+ "to_fetch": 0,
+ "estimated_credits": 0,
+ "fetched": [],
+ "failed": {},
+ "skipped_budget": [],
+ "credits_used": 0,
+ "usage": {
+  "requests": 1,
+  "credits": 0,
+  "errors": 0,
+  "retries": 0
+ },
+ "vendor_usage_before": {
+  "timestamp": "2026-12-12 21:08:59",
+  "current_usage": 1,
+  "plan_limit": 8,
+  "daily_usage": 662,
+  "plan_daily_limit": 800,
+  "plan_category": "basic"
+ },
+ "vendor_usage_after": {
+  "timestamp": "2026-12-12 21:09:07",
+  "current_usage": 1,
+  "plan_limit": 8,
+  "daily_usage": 663,
+  "plan_daily_limit": 800,
+  "plan_category": "basic"
+ }
+}
