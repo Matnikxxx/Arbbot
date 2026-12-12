@@ -1,0 +1,43 @@
+symbol,name,sector,industry
+GOOGL,Alphabet Class A,Communication Services,Alphabet
+GOOG,Alphabet Class C,Communication Services,Alphabet
+FOXA,Fox Class A,Communication Services,Fox
+FOX,Fox Class B,Communication Services,Fox
+NWSA,News Corp Class A,Communication Services,News Corp
+NWS,News Corp Class B,Communication Services,News Corp
+BRK.A,Berkshire Hathaway Class A,Financials,Berkshire Hathaway
+BRK.B,Berkshire Hathaway Class B,Financials,Berkshire Hathaway
+UAA,Under Armour Class A,Consumer Discretionary,Under Armour
+UA,Under Armour Class C,Consumer Discretionary,Under Armour
+LBRDA,Liberty Broadband Series A,Communication Services,Liberty Broadband
+LBRDK,Liberty Broadband Series C,Communication Services,Liberty Broadband
+LEN,Lennar Class A,Consumer Discretionary,Lennar
+LEN.B,Lennar Class B,Consumer Discretionary,Lennar
+HEI,HEICO Common,Industrials,HEICO
+HEI.A,HEICO Class A,Industrials,HEICO
+BF.A,Brown-Forman Class A,Consumer Staples,Brown-Forman
+BF.B,Brown-Forman Class B,Consumer Staples,Brown-Forman
+MKC,McCormick Non-Voting,Consumer Staples,McCormick
+MKC.V,McCormick Voting,Consumer Staples,McCormick
+MOG.A,Moog Class A,Industrials,Moog
+MOG.B,Moog Class B,Industrials,Moog
+GEF,Greif Class A,Materials,Greif
+GEF.B,Greif Class B,Materials,Greif
+Z,Zillow Class C,Real Estate,Zillow
+ZG,Zillow Class A,Real Estate,Zillow
+CWEN,Clearway Energy Class C,Utilities,Clearway Energy
+CWEN.A,Clearway Energy Class A,Utilities,Clearway Energy
+BIO,Bio-Rad Class A,Health Care,Bio-Rad
+BIO.B,Bio-Rad Class B,Health Care,Bio-Rad
+RUSHA,Rush Enterprises Class A,Industrials,Rush Enterprises
+RUSHB,Rush Enterprises Class B,Industrials,Rush Enterprises
+UHAL,U-Haul Holding Voting,Industrials,U-Haul
+UHAL.B,U-Haul Holding Non-Voting,Industrials,U-Haul
+LBTYA,Liberty Global Class A,Communication Services,Liberty Global
+LBTYK,Liberty Global Class C,Communication Services,Liberty Global
+FWONA,Liberty Formula One Series A,Communication Services,Liberty Formula One
+FWONK,Liberty Formula One Series C,Communication Services,Liberty Formula One
+WLY,John Wiley Class A,Communication Services,John Wiley
+WLYB,John Wiley Class B,Communication Services,John Wiley
+BELFA,Bel Fuse Class A,Information Technology,Bel Fuse
+BELFB,Bel Fuse Class B,Information Technology,Bel Fuse
