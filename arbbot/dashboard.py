@@ -1,7 +1,7 @@
 """Build the static dashboard data from persisted results (results/ -> site/data/).
 
 Outputs:
-- site/data/index.json, site/data/runs/<run_id>.json, site/data/schema.json (served by GitHub Pages)
+- site/data/index.json, site/data/runs/<run_id>.json, site/data/schema.json (derived, not committed; served by GitHub Pages)
 - dist/arbbot-dashboard.html: one self-contained file with the data embedded, for offline viewing
   (e.g. downloaded from a workflow artifact) when Pages is not available for a private repository.
 Only research results are published: no keys, no raw vendor price files.

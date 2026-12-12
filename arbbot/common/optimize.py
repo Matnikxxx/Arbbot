@@ -68,15 +68,17 @@ def sensitivity(trials: list[dict], search: dict[str, list], best: int, phase: s
 
 
 def record_test_access(strategy: str, params: dict, run_id: str, root: Path = Path("results")) -> dict:
-    """Append to the strategy's test-access ledger and return how often the test set has been used.
+    """Record one test-set evaluation and return how often the test set has been used.
 
-    The ledger is committed with results, so repeated test evaluations stay visible across runs.
+    One file per evaluation under results/<strategy>/test_access/ (committed with results), so
+    repeated test use stays visible across runs and concurrent runs never edit the same file.
     """
-    p = root / strategy / "test_access.json"
-    log = json.loads(p.read_text()) if p.exists() else []
+    d = root / strategy / "test_access"
+    d.mkdir(parents=True, exist_ok=True)
     h = config_hash(params)
-    log.append({"run_id": run_id, "config_hash": h, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(log, indent=1))
+    n = len(list(d.glob(f"{run_id}-{h}*.json")))
+    (d / f"{run_id}-{h}{'-' + str(n) if n else ''}.json").write_text(json.dumps(
+        {"run_id": run_id, "config_hash": h, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}))
+    log = [json.loads(f.read_text()) for f in d.glob("*.json")]
     return {"test_evaluations_total": len(log), "distinct_configs_on_test": len({e["config_hash"] for e in log}),
             "this_config_seen_before": sum(e["config_hash"] == h for e in log) > 1}

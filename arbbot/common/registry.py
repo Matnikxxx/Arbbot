@@ -1,6 +1,6 @@
 """Run registry: every research run gets its own immutable directory under results/<strategy>/.
 
-results/index.json lists all runs. Existing run directories are never overwritten.
+One directory per run, results/<strategy>/<run_id>/, found through its manifest. Existing run directories are never overwritten.
 """
 from __future__ import annotations
 
@@ -75,18 +75,23 @@ class Run:
         self.manifest["status"] = status
         self.manifest["finished_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         self.save_manifest()
-        idx_path = self.root / "index.json"
-        idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
-        summary = {k: self.manifest.get(k) for k in
-                   ("run_id", "strategy", "strategy_version", "code_version", "started_at", "finished_at",
-                    "status", "results_location", "data_period", "classification", "headline")}
-        idx = [r for r in idx if r.get("run_id") != self.id] + [summary]
-        write_json(idx_path, idx)
+
+
+SUMMARY_KEYS = ("run_id", "strategy", "strategy_version", "code_version", "started_at", "finished_at",
+                "status", "results_location", "data_period", "classification", "headline")
 
 
 def list_runs(root: Path = RESULTS) -> list[dict]:
-    p = root / "index.json"
-    return json.loads(p.read_text()) if p.exists() else []
+    """All runs, oldest first, read from each run's own manifest.
+
+    No shared index file: every committed result file belongs to exactly one run, so results
+    from concurrent workflow runs never conflict when pushed.
+    """
+    runs = []
+    for m in root.glob("*/*/manifest.json"):
+        d = json.loads(m.read_text())
+        runs.append({k: d.get(k) for k in SUMMARY_KEYS} | {"results_location": str(m.parent)})
+    return sorted(runs, key=lambda r: (r["started_at"] or "", r["run_id"]))
 
 
 def latest(strategy: str, root: Path = RESULTS, status: str = "completed") -> dict | None:

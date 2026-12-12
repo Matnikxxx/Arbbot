@@ -17,7 +17,7 @@ def _check(run, strategy, tmp_path):
     assert s["classification"]["classification"] and s["classification"]["reasons"]
     assert set(s["cost_sensitivity"]) == {"optimistic", "base", "conservative", "zero"}
     assert (d / "report.md").exists() and (d / "trials.json").exists()
-    log = json.loads((tmp_path / "results" / strategy / "test_access.json").read_text())
+    log = [json.loads(f.read_text()) for f in (tmp_path / "results" / strategy / "test_access").glob("*.json")]
     # Selected config plus any alternative model evaluated on test; all logged against this run.
     assert log and all(e["run_id"] == run.id for e in log)
     return s

@@ -1,5 +1,5 @@
 name: publish
-description: Rebuild dashboard data, commit results/ and site/data/ back to the branch, upload artifacts.
+description: Save the price cache, build the dashboard artifact, upload artifacts, commit results/ back to the branch.
 inputs:
   message:
     description: commit message
@@ -30,7 +30,9 @@ runs:
       run: |
         git config user.name "arbbot-research[bot]"
         git config user.email "github-actions[bot]@users.noreply.github.com"
-        git add results site/data
+        # Only results/: every file there belongs to one run, so concurrent runs rebase cleanly.
+        # site/data is derived and rebuilt where it is needed (dashboard artifact, Pages deploy).
+        git add results
         if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
         git commit -q -m "$MSG"
         for i in 1 2 3 4; do

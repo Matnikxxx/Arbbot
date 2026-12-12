@@ -215,7 +215,7 @@ def _report(run, s, data):
                                     f"{report.fmt(x['net'].get('max_factor_exposure'), nd=4)}, avg positions {report.fmt(x['net'].get('avg_positions'), nd=1)}, "
                                     f"by regime {x['net'].get('by_regime')}" for k, x in ph.items())),
         ("Experimental and alternative models (not selected; reported separately)", exp),
-        ("Out-of-sample evaluation", "Test data were not used for selection; evaluations are counted in `results/statarb/test_access.json`."),
+        ("Out-of-sample evaluation", "Test data were not used for selection; evaluations are counted in `results/statarb/test_access/`."),
         ("Limitations", "- " + "\n- ".join([s["survivorship"], s["borrow_assumption"],
                                              "Dividends are inside adjusted prices; no separate dividend cash flows.",
                                              "Factor exposures are measured with estimated loadings; realised exposures differ.",

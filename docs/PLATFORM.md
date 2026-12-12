@@ -78,7 +78,7 @@ arbbot/
   cli.py            Command line (no trading command exists)
 configs/research.json, configs/pairs/default.json, configs/statarb/default.json, configs/universes/us_largecap.csv
 results/<strategy>/<run_id>/   one immutable directory per run (manifest, summary, trials, report, charts)
-results/<strategy>/test_access.json   every use of the test period, across runs
+results/<strategy>/test_access/   one file per use of the test period, across runs
 site/                         static dashboard (index.html, app.js, style.css, data/)
 ```
 
@@ -104,7 +104,7 @@ site/                         static dashboard (index.html, app.js, style.css, d
 
 ## 4. Dashboard hosting
 
-- **Static site.** The dashboard is a static site in `site/`, which reads the committed `site/data/*.json` files. Research workflows rebuild it and commit `results/` and `site/data/` back to the branch.
+- **Static site.** The dashboard is a static site in `site/`. Its data (`site/data/*.json`) is derived from `results/` by `python -m arbbot.cli build-site` and is not committed; research workflows commit only `results/`, and the dashboard artifact and Pages deploy rebuild the data.
 - **Standalone artifact.** Every research workflow also uploads `arbbot-dashboard-<run id>` as an artifact. It is one self-contained HTML file with the data embedded. Download it and open it in a browser; it needs no server and no login beyond GitHub's.
 - **GitHub Pages.** This repository is private. GitHub Pages for a private repository needs a paid plan, and on most plans a Pages site is publicly readable even when the repository is private. Publishing would make the research results public. Results contain no keys and no raw price files, but they are your private research.
 - **Safest free option.** Use the workflow artifact, or open `site/index.html` from a local clone with `python -m http.server -d site`.

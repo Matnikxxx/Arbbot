@@ -285,7 +285,7 @@ def _report(run, s, ptable, trials, best, md, data):
         ("Top-ranked pairs", (report.df_table(top[cols]) if len(top) else "No pairs selected.") + "\n\n![pair](top_pair.png)"),
         ("Experimental variants (not selected; reported separately)", exp),
         ("Out-of-sample evaluation", "The test period was not used for selection. The selected configuration and each experimental variant "
-         "were evaluated on it once in this run; earlier evaluations are counted in `results/pairs/test_access.json`."),
+         "were evaluated on it once in this run; earlier evaluations are counted in `results/pairs/test_access/`."),
         ("Limitations", "- " + "\n- ".join([s["survivorship"], s["borrow_assumption"],
                                              "Dividends are inside adjusted prices; no separate dividend cash flows (short legs pay them through price).",
                                              "Fractional adjusted shares; no rebate interest on short proceeds; flat cost model per scenario plus square-root impact.",
