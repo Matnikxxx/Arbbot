@@ -1,0 +1,135 @@
+{
+ "research": {
+  "universe": {
+   "source": "csv:configs/universes/us_largecap.csv",
+   "filters": {
+    "min_price": 5.0,
+    "min_dollar_volume": 20000000.0,
+    "min_history_days": 504,
+    "min_observations": 400,
+    "max_missing_pct": 0.02,
+    "include_sectors": [],
+    "exclude_sectors": [],
+    "max_size": 200
+   }
+  },
+  "periods": {
+   "train": {
+    "start": "2016-01-01",
+    "end": "2020-12-31"
+   },
+   "validation": {
+    "start": "2021-01-01",
+    "end": "2022-12-31"
+   },
+   "test": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+   },
+   "forward": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "warmup_days": 400
+  },
+  "initial_capital": 1000000.0,
+  "costs": {
+   "optimistic": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 1.0,
+    "slippage_bps": 0.5,
+    "impact_bps_at_1pct_adv": 2.0,
+    "borrow_bps_annual": 25.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   },
+   "base": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 2.0,
+    "slippage_bps": 1.0,
+    "impact_bps_at_1pct_adv": 5.0,
+    "borrow_bps_annual": 50.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   },
+   "conservative": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 4.0,
+    "slippage_bps": 3.0,
+    "impact_bps_at_1pct_adv": 10.0,
+    "borrow_bps_annual": 150.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   }
+  },
+  "selection_cost_scenario": "base",
+  "data": {
+   "adjust": "all",
+   "max_credits": 700,
+   "adjustment_probe_symbol": "KO"
+  },
+  "max_trials": 60,
+  "random_seed": 7
+ },
+ "pairs": {
+  "params": {
+   "formation_days": 252,
+   "trading_days": 126,
+   "group_by": "industry",
+   "min_return_corr": 0.5,
+   "coint_pvalue": 0.05,
+   "fdr": "bh",
+   "fdr_q": 0.1,
+   "half_life_min": 2.0,
+   "half_life_max": 40.0,
+   "max_beta_instability": 0.5,
+   "tradability_move_z": 1.5,
+   "min_edge_cost_ratio": 2.0,
+   "max_pairs": 20,
+   "max_pairs_per_stock": 2,
+   "hedge": "ols",
+   "rolling_window": 120,
+   "kalman_delta": 0.0001,
+   "zscore_window": 60,
+   "entry_z": 2.0,
+   "exit_z": 0.5,
+   "stop_z": 4.0,
+   "max_hold_halflives": 3.0,
+   "breakdown_check_days": 21,
+   "breakdown_window": 126,
+   "breakdown_pvalue": 0.2,
+   "vol_filter_mult": 2.0,
+   "regime_filter": false,
+   "pair_gross_alloc": 0.1,
+   "max_gross_leverage": 2.0,
+   "max_participation": 0.05
+  },
+  "search": {
+   "entry_z": [
+    1.5,
+    2.0,
+    2.5
+   ],
+   "exit_z": [
+    0.0,
+    0.5
+   ],
+   "zscore_window": [
+    40,
+    60
+   ],
+   "formation_days": [
+    252
+   ],
+   "hedge": [
+    "ols"
+   ]
+  },
+  "search_mode": "grid",
+  "experimental": {
+   "hedge": [
+    "kalman"
+   ]
+  }
+ }
+}

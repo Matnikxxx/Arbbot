@@ -1,0 +1,25 @@
+{
+ "run_id": "20261212T183019Z-00b0f1",
+ "strategy": "pairs",
+ "strategy_version": "1.0.0",
+ "code_version": "12e340d",
+ "started_at": "2026-12-12T18:30:19+00:00",
+ "status": "completed",
+ "results_location": "results/pairs/20261212T183019Z-00b0f1",
+ "errors": [],
+ "data_period": {
+  "first": "2014-11-28",
+  "last": "2026-12-10"
+ },
+ "classification": "Insufficient data",
+ "headline": {
+  "net_sharpe": {
+   "train": -0.4317638273327151,
+   "validation": 0.8225273380721841,
+   "test": 0.0,
+   "forward": -0.04677151340271207
+  },
+  "n_trials": 12
+ },
+ "finished_at": "2026-12-12T18:31:39+00:00"
+}
