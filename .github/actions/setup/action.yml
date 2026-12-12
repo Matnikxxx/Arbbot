@@ -1,0 +1,17 @@
+name: setup
+description: Python, pip cache and the restored price cache (data/prices is never committed).
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+    - run: pip install -r requirements.txt
+      shell: bash
+    # Newest cache wins through restore-keys; the job saves a new one under its own run id.
+    - uses: actions/cache@v4
+      with:
+        path: data/prices
+        key: prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: prices-v1-

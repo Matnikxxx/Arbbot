@@ -1,0 +1,65 @@
+name: research-comparison
+# Manual only. Compares the latest completed Pairs and Stat Arb runs side by side (never merged into one
+# number). With run_strategies, first runs each strategy's own research, one after the other, on the
+# same data and periods. No orders, no trading.
+on:
+  workflow_dispatch:
+    inputs:
+      run_strategies:
+        description: Run fresh Pairs and Stat Arb research first
+        type: boolean
+        default: false
+      universe:
+        description: "Universe source (blank = config)"
+        required: false
+        default: ""
+      periods:
+        description: "train,validation,test[,forward] as start/end ranges (blank = config)"
+        required: false
+        default: ""
+      research_override:
+        description: JSON merged over configs/research.json
+        required: false
+        default: ""
+      max_credits:
+        description: Twelve Data credit budget for the data update
+        type: number
+        default: 700
+      timeout_minutes:
+        description: Job time limit
+        type: number
+        default: 340
+permissions:
+  contents: write
+concurrency:
+  group: arbbot-results
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
+    env:
+      # Job-level so an exchange: universe source can list stocks in every step.
+      TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+      UNIVERSE: ${{ inputs.universe }}
+      PERIODS: ${{ inputs.periods }}
+      OVERRIDE: ${{ inputs.research_override }}
+      MAX_CREDITS: ${{ inputs.max_credits }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - if: inputs.run_strategies
+        name: Update data
+        run: python -m arbbot.cli ingest --universe "$UNIVERSE" --periods "$PERIODS" --override "$OVERRIDE" --max-credits "$MAX_CREDITS"
+      - if: inputs.run_strategies
+        name: Pairs research
+        run: python -m arbbot.cli pairs --universe "$UNIVERSE" --periods "$PERIODS" --override "$OVERRIDE"
+      - if: inputs.run_strategies && !cancelled()
+        name: Stat arb research
+        run: python -m arbbot.cli statarb --universe "$UNIVERSE" --periods "$PERIODS" --override "$OVERRIDE"
+      - if: ${{ !cancelled() }}
+        run: python -m arbbot.cli compare
+      - if: always()
+        uses: ./.github/actions/publish
+        with:
+          message: "results: comparison run ${{ github.run_id }}"

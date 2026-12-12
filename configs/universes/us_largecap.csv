@@ -1,0 +1,140 @@
+symbol,name,sector,industry
+GOOGL,Alphabet,Communication Services,Interactive Media & Services
+META,Meta Platforms,Communication Services,Interactive Media & Services
+NFLX,Netflix,Communication Services,Entertainment
+DIS,Walt Disney,Communication Services,Entertainment
+CMCSA,Comcast,Communication Services,Media
+CHTR,Charter Communications,Communication Services,Media
+T,AT&T,Communication Services,Diversified Telecommunication Services
+VZ,Verizon,Communication Services,Diversified Telecommunication Services
+TMUS,T-Mobile US,Communication Services,Wireless Telecommunication Services
+AMZN,Amazon,Consumer Discretionary,Broadline Retail
+HD,Home Depot,Consumer Discretionary,Specialty Retail
+LOW,Lowe's,Consumer Discretionary,Specialty Retail
+TJX,TJX Companies,Consumer Discretionary,Specialty Retail
+ROST,Ross Stores,Consumer Discretionary,Specialty Retail
+MCD,McDonald's,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+SBUX,Starbucks,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+YUM,Yum! Brands,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+BKNG,Booking Holdings,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+MAR,Marriott International,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+HLT,Hilton Worldwide,Consumer Discretionary,"Hotels, Restaurants & Leisure"
+NKE,Nike,Consumer Discretionary,"Textiles, Apparel & Luxury Goods"
+GM,General Motors,Consumer Discretionary,Automobiles
+F,Ford Motor,Consumer Discretionary,Automobiles
+TSLA,Tesla,Consumer Discretionary,Automobiles
+PG,Procter & Gamble,Consumer Staples,Household Products
+CL,Colgate-Palmolive,Consumer Staples,Household Products
+KMB,Kimberly-Clark,Consumer Staples,Household Products
+KO,Coca-Cola,Consumer Staples,Beverages
+PEP,PepsiCo,Consumer Staples,Beverages
+WMT,Walmart,Consumer Staples,Consumer Staples Distribution & Retail
+COST,Costco,Consumer Staples,Consumer Staples Distribution & Retail
+KR,Kroger,Consumer Staples,Consumer Staples Distribution & Retail
+MO,Altria,Consumer Staples,Tobacco
+PM,Philip Morris International,Consumer Staples,Tobacco
+MDLZ,Mondelez,Consumer Staples,Food Products
+GIS,General Mills,Consumer Staples,Food Products
+KHC,Kraft Heinz,Consumer Staples,Food Products
+HSY,Hershey,Consumer Staples,Food Products
+XOM,Exxon Mobil,Energy,"Oil, Gas & Consumable Fuels"
+CVX,Chevron,Energy,"Oil, Gas & Consumable Fuels"
+COP,ConocoPhillips,Energy,"Oil, Gas & Consumable Fuels"
+EOG,EOG Resources,Energy,"Oil, Gas & Consumable Fuels"
+OXY,Occidental Petroleum,Energy,"Oil, Gas & Consumable Fuels"
+PSX,Phillips 66,Energy,"Oil, Gas & Consumable Fuels"
+VLO,Valero Energy,Energy,"Oil, Gas & Consumable Fuels"
+MPC,Marathon Petroleum,Energy,"Oil, Gas & Consumable Fuels"
+SLB,Schlumberger,Energy,Energy Equipment & Services
+HAL,Halliburton,Energy,Energy Equipment & Services
+JPM,JPMorgan Chase,Financials,Banks
+BAC,Bank of America,Financials,Banks
+WFC,Wells Fargo,Financials,Banks
+C,Citigroup,Financials,Banks
+USB,U.S. Bancorp,Financials,Banks
+PNC,PNC Financial,Financials,Banks
+GS,Goldman Sachs,Financials,Capital Markets
+MS,Morgan Stanley,Financials,Capital Markets
+SCHW,Charles Schwab,Financials,Capital Markets
+BLK,BlackRock,Financials,Capital Markets
+AXP,American Express,Financials,Consumer Finance
+COF,Capital One,Financials,Consumer Finance
+MET,MetLife,Financials,Insurance
+PRU,Prudential Financial,Financials,Insurance
+AIG,American International Group,Financials,Insurance
+CB,Chubb,Financials,Insurance
+V,Visa,Financials,Financial Services
+MA,Mastercard,Financials,Financial Services
+JNJ,Johnson & Johnson,Health Care,Pharmaceuticals
+PFE,Pfizer,Health Care,Pharmaceuticals
+MRK,Merck,Health Care,Pharmaceuticals
+LLY,Eli Lilly,Health Care,Pharmaceuticals
+BMY,Bristol-Myers Squibb,Health Care,Pharmaceuticals
+ABBV,AbbVie,Health Care,Biotechnology
+AMGN,Amgen,Health Care,Biotechnology
+GILD,Gilead Sciences,Health Care,Biotechnology
+UNH,UnitedHealth,Health Care,Health Care Providers & Services
+CVS,CVS Health,Health Care,Health Care Providers & Services
+CI,Cigna,Health Care,Health Care Providers & Services
+ABT,Abbott Laboratories,Health Care,Health Care Equipment & Supplies
+MDT,Medtronic,Health Care,Health Care Equipment & Supplies
+SYK,Stryker,Health Care,Health Care Equipment & Supplies
+BSX,Boston Scientific,Health Care,Health Care Equipment & Supplies
+TMO,Thermo Fisher Scientific,Health Care,Life Sciences Tools & Services
+DHR,Danaher,Health Care,Life Sciences Tools & Services
+HON,Honeywell,Industrials,Industrial Conglomerates
+MMM,3M,Industrials,Industrial Conglomerates
+GE,GE Aerospace,Industrials,Aerospace & Defense
+RTX,RTX,Industrials,Aerospace & Defense
+LMT,Lockheed Martin,Industrials,Aerospace & Defense
+GD,General Dynamics,Industrials,Aerospace & Defense
+NOC,Northrop Grumman,Industrials,Aerospace & Defense
+BA,Boeing,Industrials,Aerospace & Defense
+CAT,Caterpillar,Industrials,Machinery
+DE,Deere,Industrials,Machinery
+UNP,Union Pacific,Industrials,Ground Transportation
+CSX,CSX,Industrials,Ground Transportation
+NSC,Norfolk Southern,Industrials,Ground Transportation
+UPS,United Parcel Service,Industrials,Air Freight & Logistics
+FDX,FedEx,Industrials,Air Freight & Logistics
+EMR,Emerson Electric,Industrials,Electrical Equipment
+ETN,Eaton,Industrials,Electrical Equipment
+AAPL,Apple,Information Technology,"Technology Hardware, Storage & Peripherals"
+MSFT,Microsoft,Information Technology,Software
+ORCL,Oracle,Information Technology,Software
+ADBE,Adobe,Information Technology,Software
+CRM,Salesforce,Information Technology,Software
+NVDA,Nvidia,Information Technology,Semiconductors & Semiconductor Equipment
+INTC,Intel,Information Technology,Semiconductors & Semiconductor Equipment
+AMD,Advanced Micro Devices,Information Technology,Semiconductors & Semiconductor Equipment
+TXN,Texas Instruments,Information Technology,Semiconductors & Semiconductor Equipment
+QCOM,Qualcomm,Information Technology,Semiconductors & Semiconductor Equipment
+AVGO,Broadcom,Information Technology,Semiconductors & Semiconductor Equipment
+MU,Micron Technology,Information Technology,Semiconductors & Semiconductor Equipment
+ADI,Analog Devices,Information Technology,Semiconductors & Semiconductor Equipment
+CSCO,Cisco Systems,Information Technology,Communications Equipment
+IBM,IBM,Information Technology,IT Services
+ACN,Accenture,Information Technology,IT Services
+LIN,Linde,Materials,Chemicals
+APD,Air Products,Materials,Chemicals
+SHW,Sherwin-Williams,Materials,Chemicals
+ECL,Ecolab,Materials,Chemicals
+NEM,Newmont,Materials,Metals & Mining
+FCX,Freeport-McMoRan,Materials,Metals & Mining
+NUE,Nucor,Materials,Metals & Mining
+AMT,American Tower,Real Estate,Specialized REITs
+CCI,Crown Castle,Real Estate,Specialized REITs
+PSA,Public Storage,Real Estate,Specialized REITs
+PLD,Prologis,Real Estate,Industrial REITs
+SPG,Simon Property Group,Real Estate,Retail REITs
+O,Realty Income,Real Estate,Retail REITs
+EQR,Equity Residential,Real Estate,Residential REITs
+AVB,AvalonBay Communities,Real Estate,Residential REITs
+NEE,NextEra Energy,Utilities,Electric Utilities
+DUK,Duke Energy,Utilities,Electric Utilities
+SO,Southern Company,Utilities,Electric Utilities
+AEP,American Electric Power,Utilities,Electric Utilities
+EXC,Exelon,Utilities,Electric Utilities
+XEL,Xcel Energy,Utilities,Electric Utilities
+D,Dominion Energy,Utilities,Multi-Utilities
+SRE,Sempra,Utilities,Multi-Utilities

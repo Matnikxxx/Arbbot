@@ -1,0 +1,53 @@
+{
+ "params": {
+  "model": "pca",
+  "estimation_window": 252,
+  "factor_rule": "fixed",
+  "n_factors": 5,
+  "residual_window": 60,
+  "max_ar_coef": 0.97,
+  "dead_band": 0.75,
+  "clip_s": 3.0,
+  "sizing": "signal",
+  "neutralize": [
+   "dollar",
+   "factors",
+   "sector"
+  ],
+  "gross_target": 1.0,
+  "max_weight": 0.05,
+  "vol_target": null,
+  "max_gross": 2.0,
+  "rebalance_days": 1,
+  "adjust_rate": 0.3,
+  "min_trade_weight": 0.0005,
+  "max_participation": 0.05
+ },
+ "search": {
+  "n_factors": [
+   3,
+   5,
+   8
+  ],
+  "residual_window": [
+   40,
+   60
+  ],
+  "dead_band": [
+   0.75,
+   1.25
+  ],
+  "adjust_rate": [
+   0.3
+  ]
+ },
+ "search_mode": "grid",
+ "experimental": {
+  "sizing": [
+   "inverse_vol"
+  ],
+  "factor_rule": [
+   "mp"
+  ]
+ }
+}

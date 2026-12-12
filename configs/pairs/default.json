@@ -1,0 +1,61 @@
+{
+ "params": {
+  "formation_days": 252,
+  "trading_days": 126,
+  "group_by": "industry",
+  "min_return_corr": 0.5,
+  "coint_pvalue": 0.05,
+  "fdr": "bh",
+  "fdr_q": 0.1,
+  "half_life_min": 2.0,
+  "half_life_max": 40.0,
+  "max_beta_instability": 0.5,
+  "tradability_move_z": 1.5,
+  "min_edge_cost_ratio": 2.0,
+  "max_pairs": 20,
+  "max_pairs_per_stock": 2,
+  "hedge": "ols",
+  "rolling_window": 120,
+  "kalman_delta": 0.0001,
+  "zscore_window": 60,
+  "entry_z": 2.0,
+  "exit_z": 0.5,
+  "stop_z": 4.0,
+  "max_hold_halflives": 3.0,
+  "breakdown_check_days": 21,
+  "breakdown_window": 126,
+  "breakdown_pvalue": 0.2,
+  "vol_filter_mult": 2.0,
+  "regime_filter": false,
+  "pair_gross_alloc": 0.1,
+  "max_gross_leverage": 2.0,
+  "max_participation": 0.05
+ },
+ "search": {
+  "entry_z": [
+   1.5,
+   2.0,
+   2.5
+  ],
+  "exit_z": [
+   0.0,
+   0.5
+  ],
+  "zscore_window": [
+   40,
+   60
+  ],
+  "formation_days": [
+   252
+  ],
+  "hedge": [
+   "ols"
+  ]
+ },
+ "search_mode": "grid",
+ "experimental": {
+  "hedge": [
+   "kalman"
+  ]
+ }
+}

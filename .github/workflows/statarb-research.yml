@@ -1,0 +1,74 @@
+name: statarb-research
+# Manual only. Research and historical backtest of Statistical Arbitrage alone (independent of Pairs).
+# Runs an incremental data update first (zero credits when the cache is current). No orders, no trading.
+on:
+  workflow_dispatch:
+    inputs:
+      universe:
+        description: "Universe source: csv:configs/universes/us_largecap.csv | symbols:KO,PEP | exchange:NASDAQ (blank = config)"
+        required: false
+        default: ""
+      periods:
+        description: "train,validation,test[,forward] as start/end ranges (blank = config)"
+        required: false
+        default: ""
+      capital:
+        description: Initial capital (blank = config)
+        required: false
+        default: ""
+      research_override:
+        description: JSON merged over configs/research.json (costs, filters, limits)
+        required: false
+        default: ""
+      strategy_config:
+        description: Strategy config file
+        required: false
+        default: configs/statarb/default.json
+      strategy_override:
+        description: JSON merged over the strategy config (parameters, search grid)
+        required: false
+        default: ""
+      max_credits:
+        description: Twelve Data credit budget for the data update
+        type: number
+        default: 700
+      timeout_minutes:
+        description: Job time limit
+        type: number
+        default: 180
+permissions:
+  contents: write
+concurrency:
+  group: arbbot-results
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
+    env:
+      # Inputs go through env, never interpolated into scripts (injection).
+      UNIVERSE: ${{ inputs.universe }}
+      PERIODS: ${{ inputs.periods }}
+      CAPITAL: ${{ inputs.capital }}
+      OVERRIDE: ${{ inputs.research_override }}
+      SCONFIG: ${{ inputs.strategy_config }}
+      SOVERRIDE: ${{ inputs.strategy_override }}
+      MAX_CREDITS: ${{ inputs.max_credits }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Validate configuration
+        run: python -m arbbot.cli validate-config --universe "$UNIVERSE" --periods "$PERIODS" ${CAPITAL:+--capital "$CAPITAL"} --override "$OVERRIDE" --strategy-config "$SCONFIG" --strategy-override "$SOVERRIDE"
+      - name: Update data
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python -m arbbot.cli ingest --universe "$UNIVERSE" --periods "$PERIODS" --override "$OVERRIDE" --max-credits "$MAX_CREDITS"
+      - name: Research
+        env:
+          # Needed only for an exchange: universe source (stock list lookup).
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: python -m arbbot.cli statarb --universe "$UNIVERSE" --periods "$PERIODS" ${CAPITAL:+--capital "$CAPITAL"} --override "$OVERRIDE" --strategy-config "$SCONFIG" --strategy-override "$SOVERRIDE"
+      - if: always()
+        uses: ./.github/actions/publish
+        with:
+          message: "results: statarb research run ${{ github.run_id }}"

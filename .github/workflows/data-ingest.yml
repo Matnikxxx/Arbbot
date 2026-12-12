@@ -1,0 +1,53 @@
+name: data-ingest
+# Manual only. Downloads daily OHLCV from Twelve Data into the cached data/prices (never committed),
+# runs data-quality checks and optional Alpaca (IEX feed) cross-validation. No orders, no trading.
+on:
+  workflow_dispatch:
+    inputs:
+      universe:
+        description: "Universe source: csv:configs/universes/us_largecap.csv | symbols:KO,PEP | exchange:NASDAQ (blank = config)"
+        required: false
+        default: ""
+      periods:
+        description: "train,validation,test[,forward] as start/end, e.g. 2016-01-01/2020-12-31,2021-01-01/2022-12-31,2023-01-01/2025-12-31 (blank = config)"
+        required: false
+        default: ""
+      research_override:
+        description: JSON merged over configs/research.json
+        required: false
+        default: ""
+      max_credits:
+        description: Twelve Data credit budget for this run (Basic plan, 800/day)
+        type: number
+        default: 700
+      timeout_minutes:
+        description: Job time limit
+        type: number
+        default: 120
+permissions:
+  contents: write
+concurrency:
+  group: arbbot-results
+  cancel-in-progress: false
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ fromJSON(inputs.timeout_minutes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Ingest
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
+          ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
+          # Inputs go through env, never interpolated into the script (injection).
+          UNIVERSE: ${{ inputs.universe }}
+          PERIODS: ${{ inputs.periods }}
+          OVERRIDE: ${{ inputs.research_override }}
+          MAX_CREDITS: ${{ inputs.max_credits }}
+        run: python -m arbbot.cli ingest --universe "$UNIVERSE" --periods "$PERIODS" --override "$OVERRIDE" --max-credits "$MAX_CREDITS"
+      - if: always()
+        uses: ./.github/actions/publish
+        with:
+          message: "data: ingest run ${{ github.run_id }}"

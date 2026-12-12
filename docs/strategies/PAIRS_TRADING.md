@@ -831,6 +831,8 @@ Prior $\hat\beta=1.90$, variance $P=0.0001$, $Q=0.00001$, $R=0.25$; today $x=42.
 
 The ratio $Q/R$ controls adaptiveness. A common parametrisation sets $Q=\frac{\delta}{1-\delta}I$ with a small $\delta$ (for example $10^{-4}$, used in Figure 3) and estimates $R$ from the data or by maximum likelihood. Choosing $\delta$ by looking at backtest profit is a form of over-fitting (Section 25); choose it by likelihood or on a separate validation window.
 
+**Implementation note (platform v1.0.0, `arbbot/pairs/stats.py`).** The platform scales the state noise by the observation noise: $Q=\frac{\delta}{1-\delta}R\,I$, with $R$ set to the formation-window OLS residual variance and $P_0$ set to the OLS coefficient covariance $R\,(X^\top X)^{-1}$. Reason: with log prices, residual variances are of order $10^{-4}$, so the absolute $Q=\frac{\delta}{1-\delta}I$ above is far larger than $R$; the filter then absorbs the spread into the intercept and almost no signal remains (in a synthetic check it gave close to zero trades). Making $Q$ relative to $R$ keeps $\delta$ meaning "state noise as a fraction of observation noise" on any price scale. Evidence: **[Experimental]** for this exact scaling (no source verified); the Kalman hedge is run only as an experimental variant next to the OLS baseline and is never auto-selected. Assumptions and limits are those of Section 21.5; $\delta$ is not tuned on test data.
+
 ### 21.5 Pros and cons
 
 - **Pro:** smooth, online, no arbitrary window length; handles drifting $\beta$; gives uncertainty ($P_t$).

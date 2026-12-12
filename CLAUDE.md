@@ -97,7 +97,9 @@ If the documents contain an error, say so, correct the document in a clearly des
 
 ## 7. Known open items (carry forward; remove when resolved)
 
-- **Vendor adjustment.** `arbbot/twelvedata.py` requests `adjust=all`, but its docstring says "split-adjusted". Confirm from the vendor's documentation exactly what is adjusted (splits, dividends or both) before any research relies on it (Pairs Section 18).
+- **Vendor adjustment.** `arbbot/twelvedata.py` requests `adjust=all` (the vendor documents `all | splits | dividends | none`, default `splits`). The vendor docs do not state plainly whether `all` includes dividends, so every ingest run checks it empirically (`arbbot.quality.probe_adjustment`: KO, `splits` versus `all`, 2018-2019) and stores the answer in `data/prices/_meta.json` and the run's `download_status.json`. Read that probe result before relying on dividend treatment (Pairs Section 18). The docstring has been corrected.
+- **Point-in-time universe.** The research universe (`configs/universes/us_largecap.csv`) is current large caps, not point-in-time constituents with delisted names. Every result is therefore survivorship-biased, is labelled so, and can at best be classified "Requires further research". A point-in-time constituent source is needed before any result can be "Promising".
+- **Kalman Q scaling.** The platform uses $Q=\frac{\delta}{1-\delta}R\,I$ rather than the absolute $Q$ of Pairs Section 21.4 (documented there as an implementation note, Experimental).
 - **Unverified specifics.** The following are flagged in each document's Appendix B as not link-verified: DOI-only references, book citations, the exact s-score and mean-reversion-filter details attributed to Avellaneda and Lee (2010), the 12-month/6-month Gatev et al. windows. Do not treat them as established until checked.
 - **Synthetic scripts.** The simulation scripts that produced the documents' charts are not in the repository. Reproduce from each Appendix A if needed.
 - **Real-data evidence.** Nothing in the documents shows either strategy is profitable net of costs on real data. The first real-data backtests are hypothesis tests, not confirmations.

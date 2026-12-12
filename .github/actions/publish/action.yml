@@ -1,0 +1,34 @@
+name: publish
+description: Rebuild dashboard data, commit results/ and site/data/ back to the branch, upload artifacts.
+inputs:
+  message:
+    description: commit message
+    required: true
+runs:
+  using: composite
+  steps:
+    - run: python -m arbbot.cli build-site
+      shell: bash
+    - name: Commit results
+      shell: bash
+      env:
+        MSG: ${{ inputs.message }}
+      run: |
+        git config user.name "arbbot-research[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add results site/data
+        if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+        git commit -q -m "$MSG"
+        for i in 1 2 3 4; do
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+          sleep $((i * 10))
+        done
+        echo "push failed after retries"; exit 1
+    - uses: actions/upload-artifact@v4
+      with:
+        name: arbbot-dashboard-${{ github.run_id }}
+        path: dist/arbbot-dashboard.html
+    - uses: actions/upload-artifact@v4
+      with:
+        name: arbbot-results-${{ github.run_id }}
+        path: results
