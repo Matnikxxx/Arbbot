@@ -113,6 +113,7 @@ site/                         static dashboard (index.html, app.js, style.css, d
 ## 5. Data notes and limits
 
 - **Provider.** Twelve Data daily bars, with `adjust=all`. Whether `all` includes dividends is checked by a probe and recorded in the data run. Alpaca IEX bars come from one venue, not the consolidated tape, so the comparison is a sanity check and not ground truth.
+- **Universes.** `configs/universes/us_largecap.csv`: 139 hand-curated large caps, `industry` = GICS industry. `configs/universes/sp500.csv`: 503 S&P 500 constituents from the public dataset `datasets/s-and-p-500-companies` (`data/constituents.csv`, downloaded 2026-12-12; the dataset's own update date was not verified). Its `industry` column is the GICS **sub-industry**, which is finer than GICS industry, so Pairs groups there are narrower. Neither list is point-in-time. Research on sp500 needs `{"universe":{"filters":{"max_size":600}}}`, because the default cap is 200 stocks.
 - **Survivorship bias.** The universe is current constituents. Delisted names are missing, so all results are survivorship-biased and labelled so.
 - **Calendar.** The trading calendar is the consensus of the downloaded symbols, not an exchange calendar.
 - **Intraday data.** It is not used. Both strategy documents specify daily signals with next-open execution, and the Basic plan's credit limits make multi-year intraday histories for 100+ symbols impractical.
