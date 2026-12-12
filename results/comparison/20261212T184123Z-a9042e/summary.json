@@ -1,0 +1,157 @@
+{
+ "run_id": "20261212T184123Z-a9042e",
+ "strategies": [
+  "pairs",
+  "statarb"
+ ],
+ "table": [
+  {
+   "criterion": "Train net Sharpe",
+   "pairs": -0.4317638273327151,
+   "statarb": -0.010249220272420152
+  },
+  {
+   "criterion": "Validation net Sharpe",
+   "pairs": 0.8225273380721841,
+   "statarb": -0.49525972029471715
+  },
+  {
+   "criterion": "Test net Sharpe",
+   "pairs": 0.0,
+   "statarb": -0.7629821162596025
+  },
+  {
+   "criterion": "Test gross Sharpe",
+   "pairs": 0.0,
+   "statarb": -0.13094460530177893
+  },
+  {
+   "criterion": "Test CAGR",
+   "pairs": 0.0,
+   "statarb": -0.019335359578008804
+  },
+  {
+   "criterion": "Test max drawdown",
+   "pairs": 0.0,
+   "statarb": -0.08834464494410732
+  },
+  {
+   "criterion": "Test Sortino",
+   "pairs": 0.0,
+   "statarb": -1.0618806255932756
+  },
+  {
+   "criterion": "Test volatility",
+   "pairs": 0.0,
+   "statarb": 0.025174037770233196
+  },
+  {
+   "criterion": "Test daily turnover",
+   "pairs": 0.0,
+   "statarb": 0.1757116174018628
+  },
+  {
+   "criterion": "Test avg gross exposure",
+   "pairs": 0.0,
+   "statarb": 0.8674841780447977
+  },
+  {
+   "criterion": "Test trading costs ($)",
+   "pairs": 0.0,
+   "statarb": 40100.706663985504
+  },
+  {
+   "criterion": "Test borrow costs ($)",
+   "pairs": 0.0,
+   "statarb": 6323.657782146718
+  },
+  {
+   "criterion": "Test trades / episodes",
+   "pairs": 0,
+   "statarb": 6008
+  }
+ ],
+ "details": {
+  "pairs": {
+   "run_id": "20261212T183019Z-00b0f1",
+   "classification": {
+    "classification": "Insufficient data",
+    "reasons": [
+     "test period has 752 days and 0 trades (need >= 250 days and >= 20 trades)"
+    ]
+   },
+   "break_even_cost_bps_test": null,
+   "conservative_cost_test_sharpe": 0.0,
+   "deflated_sharpe_test": null,
+   "n_trials": 12,
+   "parameter_robustness": {
+    "validation_sharpe_min": 0.6585553242737349,
+    "validation_sharpe_median": 0.9965135720160663,
+    "validation_sharpe_max": 1.1362923483244685,
+    "share_positive": 1.0
+   },
+   "regime_test": {
+    "calm": {
+     "days": 201,
+     "annual_return": 0.0,
+     "volatility": 0.0,
+     "sharpe": 0.0
+    },
+    "normal": {
+     "days": 457,
+     "annual_return": 0.0,
+     "volatility": 0.0,
+     "sharpe": 0.0
+    },
+    "stressed": {
+     "days": 94,
+     "annual_return": 0.0,
+     "volatility": 0.0,
+     "sharpe": 0.0
+    }
+   },
+   "capital_requirement_note": "Pairs: gross per pair x pairs held; Stat arb: gross target across the whole universe (more names, smaller positions, more borrow lines)."
+  },
+  "statarb": {
+   "run_id": "20261212T183307Z-d55f59",
+   "classification": {
+    "classification": "Rejected",
+    "reasons": [
+     "no edge out of sample even before costs (gross Sharpe -0.13, net -0.76)"
+    ]
+   },
+   "break_even_cost_bps_test": -1.2229465425047958,
+   "conservative_cost_test_sharpe": -1.6570337584623032,
+   "deflated_sharpe_test": 0.0017491485399820164,
+   "n_trials": 12,
+   "parameter_robustness": {
+    "validation_sharpe_min": -2.1374592158653707,
+    "validation_sharpe_median": -0.7237685462521056,
+    "validation_sharpe_max": -0.37034019694124626,
+    "share_positive": 0.0
+   },
+   "regime_test": {
+    "calm": {
+     "days": 201,
+     "annual_return": -0.01026063505249211,
+     "volatility": 0.025223227412305392,
+     "sharpe": -0.40679310719318823
+    },
+    "normal": {
+     "days": 457,
+     "annual_return": -0.04128137338936715,
+     "volatility": 0.02473971875383285,
+     "sharpe": -1.668627432677324
+    },
+    "stressed": {
+     "days": 94,
+     "annual_return": 0.06897931003954759,
+     "volatility": 0.02658841042570228,
+     "sharpe": 2.594337492732067
+    }
+   },
+   "capital_requirement_note": "Pairs: gross per pair x pairs held; Stat arb: gross target across the whole universe (more names, smaller positions, more borrow lines)."
+  }
+ },
+ "note": "Each strategy is classified on its own evidence; this comparison does not pick a winner."
+}
