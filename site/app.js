@@ -147,7 +147,7 @@ async function pagePairs(id) {
   return html;
 }
 function showPair(s, row) {
-  const c = s.spread_charts?.[row.pair]; const el = $("#pairdetail"); if (!el) return;
+  const c0 = s.spread_charts?.[row.pair], c = c0 && c0.dates ? c0 : null; const el = $("#pairdetail"); if (!el) return;
   const fields = Object.entries(row).filter(([k]) => !["pair", "y", "x"].includes(k));
   el.innerHTML = box(`Pair ${row.pair}`, `<div class="grid2"><div>${c ? canvasBox("sp", 220) + canvasBox("zz", 220) : '<p class="muted">Spread chart available for the top-ranked pairs only.</p>'}</div>
     <div class="tablewrap" style="max-height:460px"><table>${fields.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(typeof v === "number" ? num(v, 4) : typeof v === "object" ? JSON.stringify(v) : v)}</td></tr>`).join("")}</table></div></div>
