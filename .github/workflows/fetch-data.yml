@@ -1,0 +1,41 @@
+name: fetch-data
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: Comma-separated symbols, e.g. KO,PEP
+        required: true
+      start:
+        description: Start date YYYY-MM-DD
+        required: false
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch closes
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+          # Inputs go through env, never interpolated into the script (injection).
+          SYMBOLS: ${{ inputs.symbols }}
+          START: ${{ inputs.start }}
+        run: |
+          python - <<'PY'
+          import os
+          from arbbot.twelvedata import fetch_closes
+          syms = [s.strip().upper() for s in os.environ["SYMBOLS"].split(",") if s.strip()]
+          df = fetch_closes(syms, start=os.environ.get("START") or None)
+          os.makedirs("data", exist_ok=True)
+          df.to_csv("data/closes.csv")
+          print(f"{len(df)} rows x {len(df.columns)} symbols")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: closes
+          path: data/closes.csv
