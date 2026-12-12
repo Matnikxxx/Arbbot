@@ -79,7 +79,7 @@ def _walk(o):
 
 def test_no_secrets_or_raw_data_tracked():
     gi = (ROOT / ".gitignore").read_text().split()
-    assert "data/" in gi and ".env" in gi and ".env.*" in gi
+    assert "/data/" in gi and ".env" in gi and ".env.*" in gi
 
 
 def test_dashboard_build_publishes_results_without_secrets(tmp_path, monkeypatch):

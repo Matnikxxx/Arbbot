@@ -7,8 +7,22 @@ inputs:
 runs:
   using: composite
   steps:
+    # First, so a later failure cannot lose the downloaded prices (newest cache wins on restore).
+    - if: hashFiles('data/prices/_meta.json') != ''
+      uses: actions/cache/save@v4
+      with:
+        path: data/prices
+        key: prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
     - run: python -m arbbot.cli build-site
       shell: bash
+    - uses: actions/upload-artifact@v4
+      with:
+        name: arbbot-dashboard-${{ github.run_id }}
+        path: dist/arbbot-dashboard.html
+    - uses: actions/upload-artifact@v4
+      with:
+        name: arbbot-results-${{ github.run_id }}
+        path: results
     - name: Commit results
       shell: bash
       env:
@@ -24,11 +38,3 @@ runs:
           sleep $((i * 10))
         done
         echo "push failed after retries"; exit 1
-    - uses: actions/upload-artifact@v4
-      with:
-        name: arbbot-dashboard-${{ github.run_id }}
-        path: dist/arbbot-dashboard.html
-    - uses: actions/upload-artifact@v4
-      with:
-        name: arbbot-results-${{ github.run_id }}
-        path: results

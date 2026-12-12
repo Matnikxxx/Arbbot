@@ -9,8 +9,8 @@ runs:
         cache: pip
     - run: pip install -r requirements.txt
       shell: bash
-    # Newest cache wins through restore-keys; the job saves a new one under its own run id.
-    - uses: actions/cache@v4
+    # Restore only; the publish action saves, even when research fails, so downloads are never lost.
+    - uses: actions/cache/restore@v4
       with:
         path: data/prices
         key: prices-v1-${{ github.run_id }}-${{ github.run_attempt }}
