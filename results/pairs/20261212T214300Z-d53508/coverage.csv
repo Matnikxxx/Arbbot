@@ -1,0 +1,43 @@
+symbol,provider,adjust,first,last,observations,missing_sessions,missing_pct,quality_status,abnormal_moves,suspected_suspension,unavailable,used
+GOOGL,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+GOOG,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+FOXA,twelvedata,all,2019-03-12,2026-12-10,1950,0.0,0.0,ok,0,False,,True
+FOX,twelvedata,all,2019-03-13,2026-12-10,1949,0.0,0.0,ok,0,False,,True
+NWSA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+NWS,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+BRK.A,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+BRK.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+UAA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,5,False,,True
+UA,twelvedata,all,2016-03-23,2026-12-10,2696,0.0,0.0,ok,3,False,,True
+LBRDA,twelvedata,,,,0,,,missing,0,,time_series LBRDA: 400 Bad Request,False
+LBRDK,twelvedata,,,,0,,,missing,0,,time_series LBRDK: 400 Bad Request,False
+LEN,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+LEN.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,False
+HEI,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+HEI.A,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+BF.A,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,False
+BF.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+MKC,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+MKC.V,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,False
+MOG.A,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,True
+MOG.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,False
+GEF,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,False
+GEF.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,False
+Z,twelvedata,all,2015-08-03,2026-12-10,2857,0.0,0.0,ok,4,False,,True
+ZG,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,3,False,,True
+CWEN,twelvedata,all,2015-05-15,2026-12-10,2911,0.0,0.0,ok,0,False,,True
+CWEN.A,twelvedata,,,,0,,,missing,0,,time_series CWEN.A: 404 Not Found,False
+BIO,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+BIO.B,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,False
+RUSHA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+RUSHB,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,1,False,,False
+UHAL,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+UHAL.B,twelvedata,all,2022-11-10,2026-12-10,1024,0.0,0.0,ok,0,False,,True
+LBTYA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+LBTYK,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,0,False,,True
+FWONA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,2,False,,False
+FWONK,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,2,False,,True
+WLY,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,flagged,0,False,,False
+WLYB,twelvedata,all,2014-12-02,2026-12-10,2143,881.0,0.29133597883597884,ok,0,True,,False
+BELFA,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,2,False,,False
+BELFB,twelvedata,all,2014-11-28,2026-12-10,3026,0.0,0.0,ok,6,False,,True

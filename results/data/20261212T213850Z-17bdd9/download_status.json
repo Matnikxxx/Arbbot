@@ -1,0 +1,65 @@
+{
+ "requested": 42,
+ "to_fetch": 32,
+ "estimated_credits": 32,
+ "fetched": [
+  "BRK.A",
+  "UAA",
+  "UA",
+  "LEN.B",
+  "HEI",
+  "HEI.A",
+  "BF.A",
+  "MKC.V",
+  "MOG.A",
+  "MOG.B",
+  "GEF",
+  "GEF.B",
+  "Z",
+  "ZG",
+  "CWEN",
+  "BIO",
+  "BIO.B",
+  "RUSHA",
+  "RUSHB",
+  "UHAL",
+  "UHAL.B",
+  "LBTYA",
+  "LBTYK",
+  "FWONA",
+  "FWONK",
+  "WLY",
+  "WLYB",
+  "BELFA",
+  "BELFB"
+ ],
+ "failed": {
+  "LBRDA": "time_series LBRDA: 400 Bad Request",
+  "LBRDK": "time_series LBRDK: 400 Bad Request",
+  "CWEN.A": "time_series CWEN.A: 404 Not Found"
+ },
+ "skipped_budget": [],
+ "credits_used": 29,
+ "usage": {
+  "requests": 33,
+  "credits": 29,
+  "errors": 3,
+  "retries": 0
+ },
+ "vendor_usage_before": {
+  "timestamp": "2026-12-12 21:38:51",
+  "current_usage": 1,
+  "plan_limit": 8,
+  "daily_usage": 668,
+  "plan_daily_limit": 800,
+  "plan_category": "basic"
+ },
+ "vendor_usage_after": {
+  "timestamp": "2026-12-12 21:42:58",
+  "current_usage": 8,
+  "plan_limit": 8,
+  "daily_usage": 701,
+  "plan_daily_limit": 800,
+  "plan_category": "basic"
+ }
+}

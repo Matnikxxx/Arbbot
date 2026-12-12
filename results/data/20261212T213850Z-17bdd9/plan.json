@@ -1,0 +1,12 @@
+{
+ "universe": "csv:configs/universes/dual_class.csv",
+ "symbols": 42,
+ "to_fetch": 32,
+ "estimated_credits": 32,
+ "budget": 60,
+ "range": [
+  "2014-11-27",
+  "2026-12-11"
+ ],
+ "credits_per_minute": 8.0
+}
