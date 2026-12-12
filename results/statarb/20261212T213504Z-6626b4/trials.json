@@ -1,0 +1,124 @@
+{
+ "trials": [
+  {
+   "overrides": {
+    "adjust_rate": 0.3,
+    "dead_band": 1.5,
+    "n_factors": 8,
+    "rebalance_days": 10,
+    "residual_window": 60
+   },
+   "hash": "a843c78f22",
+   "train": {
+    "start": "2015-12-31",
+    "end": "2020-12-31",
+    "days": 1259,
+    "start_equity": 1000000.0,
+    "end_equity": 1022540.1559208963,
+    "net_profit": 22540.15592089633,
+    "total_return": 0.02254015592089642,
+    "annual_return": 0.00457355663934047,
+    "cagr": 0.00447148436266076,
+    "volatility": 0.014974209124018336,
+    "sharpe": 0.30542892792946075,
+    "sharpe_se": 0.4474325694689769,
+    "sharpe_t": 0.6826256038802689,
+    "psr": 0.753119052019853,
+    "sortino": 0.46908519577024554,
+    "max_drawdown": -0.02604902150689259,
+    "calmar": 0.17165651928528688,
+    "recovery_days": 560,
+    "skew": 0.3201423630470025,
+    "kurtosis": 4.0044122209131,
+    "worst_day": -0.00510772992268449,
+    "var_95": -0.0014751973076326695,
+    "es_95": -0.002059067021598944,
+    "avg_gross_exposure": 0.5567537792720834,
+    "avg_net_exposure": 0.0016012180800910184,
+    "avg_daily_turnover": 0.037312295498166205,
+    "trading_costs": 15139.690411999285,
+    "borrow_costs": 6928.987177254764,
+    "trades": 3197,
+    "win_rate": 0.5060994682514858,
+    "avg_win": 386.54150162603645,
+    "avg_loss": -381.8138022229487,
+    "expectancy": 7.050408483231457,
+    "profit_factor": 1.0373872190273008,
+    "avg_holding_days": 53.402877697841724,
+    "avg_abs_beta_exposure": 0.004043587586725324,
+    "max_abs_beta_exposure": 0.015819249867635287,
+    "avg_max_sector_net": 0.0019498591122168794
+   },
+   "train_daily_sharpe": 0.019240213964438646,
+   "validation": {
+    "start": "2020-12-31",
+    "end": "2022-12-30",
+    "days": 503,
+    "start_equity": 1000000.0,
+    "end_equity": 1043088.8891486104,
+    "net_profit": 43088.88914861041,
+    "total_return": 0.04308888914861031,
+    "annual_return": 0.021261573765962306,
+    "cagr": 0.021360061996011037,
+    "volatility": 0.015863852395706035,
+    "sharpe": 1.3402528739940436,
+    "sharpe_se": 0.7090695312628077,
+    "sharpe_t": 1.890157191787861,
+    "psr": 0.9714270663676826,
+    "sortino": 2.266756000088931,
+    "max_drawdown": -0.013996110215105606,
+    "calmar": 1.526142740213472,
+    "recovery_days": 27,
+    "skew": 0.193285375426846,
+    "kurtosis": 0.9475967326536536,
+    "worst_day": -0.003758965549133131,
+    "var_95": -0.001415602873304922,
+    "es_95": -0.0019296225529091614,
+    "avg_gross_exposure": 0.5460775301762899,
+    "avg_net_exposure": 0.004403016858209491,
+    "avg_daily_turnover": 0.0381968915801461,
+    "trading_costs": 6302.32190995588,
+    "borrow_costs": 2784.1742286400226,
+    "trades": 1387,
+    "win_rate": 0.5255948089401586,
+    "avg_win": 398.32742046594,
+    "avg_loss": -375.8234048192431,
+    "expectancy": 31.06625028738884,
+    "profit_factor": 1.174243096956524,
+    "avg_holding_days": 49.20475847152127,
+    "avg_abs_beta_exposure": 0.0056182351119841555,
+    "max_abs_beta_exposure": 0.014226448872200845,
+    "avg_max_sector_net": 0.0023812362858729916
+   },
+   "validation_daily_sharpe": 0.08442799520304349,
+   "stability_score": 0.30542892792946075
+  }
+ ],
+ "invalid": [],
+ "selected_index": 0,
+ "selected_overrides": {
+  "adjust_rate": 0.3,
+  "dead_band": 1.5,
+  "n_factors": 8,
+  "rebalance_days": 10,
+  "residual_window": 60
+ },
+ "sensitivity": {
+  "n_factors": {
+   "8": 1.3402528739940436
+  },
+  "residual_window": {
+   "60": 1.3402528739940436
+  },
+  "dead_band": {
+   "1.5": 1.3402528739940436
+  },
+  "adjust_rate": {
+   "0.3": 1.3402528739940436
+  },
+  "rebalance_days": {
+   "10": 1.3402528739940436
+  }
+ },
+ "selection_rule": "Strategy-neutral parameter search, stability-aware selection and test-set access control.\n\nSelection never sees the test period: the evaluator passed in only runs train and validation\nphases. A configuration's score is the median, over itself and its one-step grid neighbours, of\nmin(train net Sharpe, validation net Sharpe): it prefers stable regions over isolated winners."
+}

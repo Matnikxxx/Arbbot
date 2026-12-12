@@ -1,0 +1,12 @@
+{
+ "universe": "csv:configs/universes/us_largecap.csv",
+ "symbols": 139,
+ "to_fetch": 0,
+ "estimated_credits": 0,
+ "budget": 20,
+ "range": [
+  "2014-11-27",
+  "2026-12-11"
+ ],
+ "credits_per_minute": 8.0
+}
