@@ -1,0 +1,131 @@
+{
+ "research": {
+  "universe": {
+   "source": "csv:configs/universes/us_largecap.csv",
+   "filters": {
+    "min_price": 5.0,
+    "min_dollar_volume": 20000000.0,
+    "min_history_days": 504,
+    "min_observations": 400,
+    "max_missing_pct": 0.02,
+    "include_sectors": [],
+    "exclude_sectors": [],
+    "max_size": 200
+   }
+  },
+  "periods": {
+   "train": {
+    "start": "2016-01-01",
+    "end": "2020-12-31"
+   },
+   "validation": {
+    "start": "2021-01-01",
+    "end": "2022-12-31"
+   },
+   "test": {
+    "start": "2023-01-01",
+    "end": "2025-12-31"
+   },
+   "forward": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+   },
+   "warmup_days": 400
+  },
+  "initial_capital": 1000000.0,
+  "costs": {
+   "optimistic": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 1.0,
+    "slippage_bps": 0.5,
+    "impact_bps_at_1pct_adv": 2.0,
+    "borrow_bps_annual": 25.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   },
+   "base": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 2.0,
+    "slippage_bps": 1.0,
+    "impact_bps_at_1pct_adv": 5.0,
+    "borrow_bps_annual": 50.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   },
+   "conservative": {
+    "commission_per_share": 0.0,
+    "half_spread_bps": 4.0,
+    "slippage_bps": 3.0,
+    "impact_bps_at_1pct_adv": 10.0,
+    "borrow_bps_annual": 150.0,
+    "hard_to_borrow": {},
+    "not_shortable": []
+   }
+  },
+  "selection_cost_scenario": "base",
+  "data": {
+   "adjust": "all",
+   "max_credits": 700,
+   "adjustment_probe_symbol": "KO"
+  },
+  "max_trials": 60,
+  "random_seed": 7,
+  "evaluate_test": false
+ },
+ "statarb": {
+  "params": {
+   "model": "pca",
+   "estimation_window": 252,
+   "factor_rule": "fixed",
+   "n_factors": 5,
+   "residual_window": 60,
+   "max_ar_coef": 0.97,
+   "dead_band": 0.75,
+   "clip_s": 3.0,
+   "sizing": "signal",
+   "neutralize": [
+    "dollar",
+    "factors",
+    "sector"
+   ],
+   "gross_target": 1.0,
+   "max_weight": 0.05,
+   "vol_target": null,
+   "max_gross": 2.0,
+   "rebalance_days": 1,
+   "adjust_rate": 0.3,
+   "min_trade_weight": 0.0005,
+   "max_participation": 0.05
+  },
+  "search": {
+   "n_factors": [
+    5,
+    8
+   ],
+   "residual_window": [
+    60
+   ],
+   "dead_band": [
+    1.0,
+    1.5
+   ],
+   "adjust_rate": [
+    0.3,
+    0.6
+   ],
+   "rebalance_days": [
+    5,
+    10
+   ]
+  },
+  "search_mode": "grid",
+  "experimental": {
+   "sizing": [
+    "inverse_vol"
+   ],
+   "factor_rule": [
+    "mp"
+   ]
+  }
+ }
+}
