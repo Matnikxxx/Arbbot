@@ -39,3 +39,13 @@ def classify(train: dict, val: dict, test: dict, test_gross: dict, test_conserva
         reasons.append(f"positive but weak or not robust: test net Sharpe {s(test):.2f}, conservative {s(test_conservative):.2f}, "
                        f"DSR {dsr_test if dsr_test is not None else float('nan'):.2f}")
     return {"classification": "Requires further research", "reasons": reasons}
+
+
+def classify_development(train: dict, val: dict) -> dict:
+    """Verdict for a development run that stopped before the test period (evaluate_test=false)."""
+    s = lambda m: (m or {}).get("sharpe", 0.0) or 0.0  # noqa: E731
+    msg = f"development run, test period not evaluated: train net Sharpe {s(train):.2f}, validation {s(val):.2f}"
+    if s(val) <= 0:
+        return {"classification": "Rejected", "reasons": [msg + "; validation is not positive after costs"]}
+    return {"classification": "Requires further research",
+            "reasons": [msg + "; a single test-period evaluation is needed before any conclusion"]}

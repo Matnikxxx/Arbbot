@@ -96,6 +96,8 @@ class ResearchConfig(BaseModel):
     data: DataConfig = DataConfig()
     max_trials: int = Field(60, ge=1, le=2000, description="Cap on configurations evaluated per optimisation")
     random_seed: int = 7
+    evaluate_test: bool = Field(True, description="False = development run: train and validation only; "
+                                "the test and forward periods are not evaluated or logged as accessed")
 
     @model_validator(mode="after")
     def _costs(self):

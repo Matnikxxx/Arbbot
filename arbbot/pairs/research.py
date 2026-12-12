@@ -149,9 +149,10 @@ def run(rcfg: ResearchConfig, pcfg: PairsConfig, data: dict | None = None) -> Ru
                                   "sensitivity": optimize.sensitivity(trials, pcfg.search, best),
                                   "selection_rule": optimize.__doc__.strip()})
         # Selected configuration: full summaries. Test is evaluated here, once, after selection.
-        access = optimize.record_test_access("pairs", sel.model_dump(), run.id)
+        dev = not rcfg.evaluate_test
+        access = None if dev else optimize.record_test_access("pairs", sel.model_dump(), run.id)
         phases, raw = {}, {}
-        for ph in ("train", "validation", "test", "forward"):
+        for ph in ("train", "validation") if dev else ("train", "validation", "test", "forward"):
             p_ = getattr(per, ph)
             if md.closes.index.max() < pd.Timestamp(p_.start) + pd.Timedelta(days=30):
                 continue
@@ -178,7 +179,8 @@ def run(rcfg: ResearchConfig, pcfg: PairsConfig, data: dict | None = None) -> Ru
                 except Exception as e:
                     experimental[f"{k}={v}"] = {"error": str(e).splitlines()[0]}
                     continue
-                optimize.record_test_access("pairs", prm.model_dump(), run.id)
+                if not dev:
+                    optimize.record_test_access("pairs", prm.model_dump(), run.id)
                 experimental[f"{k}={v}"] = {ph: evaluate.summarise(_phase(md, prm, base_cost, rcfg, ph, regime, cache), series=False)["metrics"]
                                             for ph in ("validation", "test") if ph in phases}
         dsr = None
@@ -189,8 +191,9 @@ def run(rcfg: ResearchConfig, pcfg: PairsConfig, data: dict | None = None) -> Ru
         top = ptable.pair.head(8).tolist() if len(ptable) else []
         charts_data = {pk: spread_series(md, pk, raw.get("test", raw.get("validation")), sel) for pk in top}
         g = lambda ph, k: phases.get(ph, {}).get(k, {}).get("metrics", {})  # noqa: E731
-        verdict = classify.classify(g("train", "net"), g("validation", "net"), g("test", "net"), g("test", "gross"),
-                                    cost_sens.get("conservative", {}), dsr, trials[best]["stability_score"], True)
+        verdict = (classify.classify_development(g("train", "net"), g("validation", "net")) if dev else
+                   classify.classify(g("train", "net"), g("validation", "net"), g("test", "net"), g("test", "gross"),
+                                    cost_sens.get("conservative", {}), dsr, trials[best]["stability_score"], True))
         survivorship = SURVIVORSHIP_NOTE
         summary = {
             "run_id": run.id, "strategy": "pairs", "strategy_version": VERSION,
@@ -260,8 +263,9 @@ def _report(run, s, ptable, trials, best, md, data):
         ("Executive summary", f"**Classification: {v['classification']}.** " + " ".join(v["reasons"]) +
          f"\n\nSelected from {s['n_trials']} configurations ({s['n_invalid']} invalid combinations skipped). "
          f"Deflated Sharpe ratio on test (vs {s['n_trials']} trials): {report.fmt(s['deflated_sharpe_test'])}. "
-         f"Test-set evaluations recorded so far: {s['test_access']['test_evaluations_total']} "
-         f"({s['test_access']['distinct_configs_on_test']} distinct configurations)."),
+         + (f"Test-set evaluations recorded so far: {s['test_access']['test_evaluations_total']} "
+            f"({s['test_access']['distinct_configs_on_test']} distinct configurations)." if s["test_access"]
+            else "Development run: the test period was not evaluated.")),
         ("Research configuration", f"Selected overrides: `{s['selected_overrides']}`.\n\nFull parameters are in `summary.json` and `config.json`."),
         ("Data coverage", f"Data available {s['data_period']['first']} to {s['data_period']['last']}. "
          f"{int(cov.used.sum())} of {len(cov)} universe symbols used. Provider: Twelve Data, adjustment `{cov.adjust.dropna().unique().tolist()}`. "

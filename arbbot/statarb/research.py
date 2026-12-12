@@ -76,9 +76,10 @@ def run(rcfg: ResearchConfig, scfg: StatArbConfig, data: dict | None = None) -> 
                                   "selected_overrides": trials[best]["overrides"],
                                   "sensitivity": optimize.sensitivity(trials, scfg.search, best),
                                   "selection_rule": optimize.__doc__.strip()})
-        access = optimize.record_test_access("statarb", sel.model_dump(), run.id)
+        dev = not rcfg.evaluate_test
+        access = None if dev else optimize.record_test_access("statarb", sel.model_dump(), run.id)
         phases, raw = {}, {}
-        for ph in ("train", "validation", "test", "forward"):
+        for ph in ("train", "validation") if dev else ("train", "validation", "test", "forward"):
             p_ = getattr(per, ph)
             if md.closes.index.max() < pd.Timestamp(p_.start) + pd.Timedelta(days=30):
                 continue
@@ -105,22 +106,25 @@ def run(rcfg: ResearchConfig, scfg: StatArbConfig, data: dict | None = None) -> 
                 except Exception as e:
                     experimental[f"{k}={v}"] = {"error": str(e).splitlines()[0]}
                     continue
-                optimize.record_test_access("statarb", prm.model_dump(), run.id)
+                if not dev:
+                    optimize.record_test_access("statarb", prm.model_dump(), run.id)
                 experimental[f"{k}={v}"] = {ph: evaluate.summarise(_phase(md, prm, base_cost, rcfg, ph), series=False)["metrics"]
                                             for ph in ("validation", "test") if ph in phases}
         # Model comparison: the sector-regression factor model alongside the PCA baseline (or vice versa).
         alt = "sector" if sel.model == "pca" else "pca"
         experimental[f"model={alt}"] = {ph: evaluate.summarise(_phase(md, StatArbParams(**(sel.model_dump() | {"model": alt})), base_cost, rcfg, ph),
                                                               series=False)["metrics"] for ph in ("validation", "test") if ph in phases}
-        optimize.record_test_access("statarb", sel.model_dump() | {"model": alt}, run.id)
+        if not dev:
+            optimize.record_test_access("statarb", sel.model_dump() | {"model": alt}, run.id)
         dsr = None
         if "test" in raw:
             r = raw["test"]["equity"].pct_change().dropna()
             dsr = metrics.deflated_sharpe(r, [t["validation_daily_sharpe"] for t in trials])
         diag = _diagnostics(md, rcfg, sel)
         g = lambda ph, k: phases.get(ph, {}).get(k, {}).get("metrics", {})  # noqa: E731
-        verdict = classify.classify(g("train", "net"), g("validation", "net"), g("test", "net"), g("test", "gross"),
-                                    cost_sens.get("conservative", {}), dsr, trials[best]["stability_score"], True)
+        verdict = (classify.classify_development(g("train", "net"), g("validation", "net")) if dev else
+                   classify.classify(g("train", "net"), g("validation", "net"), g("test", "net"), g("test", "gross"),
+                                    cost_sens.get("conservative", {}), dsr, trials[best]["stability_score"], True))
         last = raw.get("test", raw.get("validation"))
         summary = {
             "run_id": run.id, "strategy": "statarb", "strategy_version": VERSION,
@@ -196,7 +200,8 @@ def _report(run, s, data):
     sections = [
         ("Executive summary", f"**Classification: {v['classification']}.** " + " ".join(v["reasons"]) +
          f"\n\nSelected from {s['n_trials']} configurations. Deflated Sharpe on test: {report.fmt(s['deflated_sharpe_test'])}. "
-         f"Test-set evaluations recorded so far: {s['test_access']['test_evaluations_total']}."),
+         + (f"Test-set evaluations recorded so far: {s['test_access']['test_evaluations_total']}." if s["test_access"]
+            else "Development run: the test period was not evaluated.")),
         ("Research configuration", f"Universe size {s['universe_size']}. Selected overrides: `{s['selected_overrides']}`. "
          f"Parameters: `{s['selected_params'].model_dump() if hasattr(s['selected_params'], 'model_dump') else s['selected_params']}`."),
         ("Data coverage", f"Data available {s['data_period']['first']} to {s['data_period']['last']}. {int(cov.used.sum())} of "

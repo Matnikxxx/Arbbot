@@ -36,3 +36,15 @@ def test_statarb_research_end_to_end(tmp_path, monkeypatch):
     cfg = StatArbConfig.model_validate({"params": {"rebalance_days": 5}, "search": {"n_factors": [3]}, "experimental": {}})
     run = statarb_research.run(synth.research_config(), cfg, data=synth.dataset(n_sectors=4, per_sector=6))
     _check(run, "statarb", tmp_path)
+
+
+def test_development_run_never_touches_test(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    cfg = StatArbConfig.model_validate({"params": {"rebalance_days": 5}, "search": {"n_factors": [3]}, "experimental": {}})
+    run = statarb_research.run(synth.research_config(evaluate_test=False), cfg, data=synth.dataset(n_sectors=4, per_sector=6))
+    assert run.manifest["status"] == "completed", run.manifest.get("errors")
+    s = json.loads((tmp_path / "results" / "statarb" / run.id / "summary.json").read_text())
+    assert set(s["phases"]) == {"train", "validation"} and s["cost_sensitivity"] == {} and s["test_access"] is None
+    assert all(set(v) <= {"validation"} for v in s["experimental"].values())
+    assert not (tmp_path / "results" / "statarb" / "test_access").exists()
+    assert s["classification"]["classification"] in ("Rejected", "Requires further research")
