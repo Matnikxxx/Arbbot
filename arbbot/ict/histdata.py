@@ -88,3 +88,17 @@ def session_break_probe(df: pd.DataFrame) -> dict:
         low = int(counts.idxmin())
         out[name] = f"{low // 60:02d}:{low % 60:02d}"
     return out
+
+
+def open_spike_probe(df: pd.DataFrame) -> dict:
+    """NY minute (08:00-11:00) with the largest mean absolute 1-minute move, winter vs summer.
+    The US cash open makes this 09:30 NY in both seasons if timestamps are converted correctly."""
+    ny = df.index.tz_convert("America/New_York")
+    m = pd.Series(ny.hour * 60 + ny.minute, index=df.index)
+    move = (df["close"] - df["open"]).abs()
+    out = {}
+    for name, months in (("winter", [1, 2, 12]), ("summer", [6, 7, 8])):
+        sel = ny.month.isin(months) & (m >= 480).to_numpy() & (m < 660).to_numpy()
+        top = int(move[sel].groupby(m[sel]).mean().idxmax())
+        out[name] = f"{top // 60:02d}:{top % 60:02d}"
+    return out

@@ -73,7 +73,8 @@ def run_test(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
         "data": {"bars": len(df), "first": str(df.index[0]), "last": str(df.index[-1]),
                  "median_spread": med_spread, "median_price": float(df["close"].median()),
                  "spread_is_measured": dc.get("source", "dukascopy") == "dukascopy",
-                 "session_break_probe_ny": histdata.session_break_probe(df)},
+                 "session_break_probe_ny": histdata.session_break_probe(df),
+                 "open_spike_probe_ny": histdata.open_spike_probe(df)},
         "evidence_label": "Experimental; survivorship not applicable (one index CFD); one broker feed",
         "amd": {}, "silver_bullet": {},
     }
@@ -122,6 +123,7 @@ def report(s: dict) -> str:
          if s["data"]["spread_is_measured"] else f"ASSUMED constant spread {s['config']['data'].get('assumed_spread')} points (not measured)")
          + ", plus slippage on stops. Trials in this run: " + str(s["trial_count"]) + ".", "",
          f"Session-break probe (fewest bars, NY time): {s['data']['session_break_probe_ny']}.", "",
+         f"Open-spike probe (largest mean 1-min move 08:00-11:00, NY time; 09:30 expected): {s['data']['open_spike_probe_ny']}.", "",
          f"Data: {s['data']['bars']} one-minute bars, {s['data']['first']} to {s['data']['last']}; "
          f"median spread {_f(s['data']['median_spread'])} points.", "", "## AMD hypothesis test", "",
          "| Trial | Period | Days | P(up) | Bull n | Bull hit | Bear n | Bear hit | Combined z | p | Bull net bps | Bear net bps |",
