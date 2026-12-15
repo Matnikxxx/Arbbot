@@ -1,5 +1,5 @@
 {
-  "label": "ICT day-trading search, pre-registered 2026-12-15 before any result: CEM sequence in every 60/30-min slot, 8 candidates (slot x hours x rr_min), learn-from-losses rule per candidate, selection on development only, holdout read once for the frozen choice. New trials: 8 candidates x 10 (9 rules + final) = 80; cumulative ICT trials 104. The holdout year was already read for the CEM (whose trades are a subset of these), so it is not fully clean.",
+  "label": "ICT day-trading search, pre-registered 2026-12-15 before any result: CEM sequence in every 60/30-min slot, 8 candidates (slot x hours x rr_min), learn-from-losses rule per candidate, selection on development only, holdout read once for the frozen choice. New trials: 8 candidates x 10 (9 rules + final) = 80; cumulative ICT trials 104. The holdout year was already read for the CEM (whose trades are a subset of these), so it is not fully clean. Development run 49670027640 chose s60_all_rr1.5 with no learned rules (2026-12-15); frozen here unchanged before the holdout was read.",
   "data": {
     "source": "histdata",
     "symbols": [
@@ -95,5 +95,8 @@
       "rr_min": 2.0
     }
   ],
-  "frozen": null
+  "frozen": {
+    "candidate": "s60_all_rr1.5",
+    "rules": []
+  }
 }
