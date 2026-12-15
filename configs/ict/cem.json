@@ -1,0 +1,81 @@
+{
+  "label": "ICT Complete Entry Model (course ch 25) on the strict Silver Bullet engine, with journal and learn-from-losses rule. Pre-registered 2026-12-15 before any CEM result was seen. Development 2021-12-01 to 2025-11-30 (already seen in earlier ICT runs for the base trades); holdout 2025-12-01 to 2026-11-30 (never used), evaluated once after rules are frozen. 9 candidate rules + 1 final = 10 new trials; cumulative ICT trials 24. Spreads assumed (HistData has no ask).",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          5000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2021-11-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2025-11-30"
+    ],
+    "holdout": [
+      "2025-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "windows": [
+    {
+      "name": "london",
+      "window": [
+        "03:00",
+        "04:00"
+      ],
+      "ref": [
+        "02:00",
+        "03:00"
+      ],
+      "exit": "09:30"
+    },
+    {
+      "name": "am",
+      "window": [
+        "10:00",
+        "11:00"
+      ],
+      "ref": [
+        "09:00",
+        "10:00"
+      ],
+      "exit": "16:00"
+    },
+    {
+      "name": "pm",
+      "window": [
+        "14:00",
+        "15:00"
+      ],
+      "ref": [
+        "13:00",
+        "14:00"
+      ],
+      "exit": "16:00"
+    }
+  ],
+  "frozen_rules": null
+}

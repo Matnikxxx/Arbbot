@@ -213,3 +213,23 @@ def test_histdata_keys_past_years_and_current_months():
     dc = {"start": "2025-06-01", "end": "2026-11-30"}
     assert run._years(dc, today=date(2026, 12, 15)) == [2025] + [(2026, m) for m in range(1, 12)]
     assert histdata._name((2026, 3)) == "202603" and histdata._name(2025) == "2025"
+
+
+def test_cem_journal_tags_and_learning_rule():
+    from arbbot.ict import cem
+    a, b = amd_day(), strict_long_day()
+    df = pd.concat([a[~a.index.isin(b.index)], b]).sort_index()
+    df["spread"] = 0.0
+    w = [{"name": "am", "window": ["10:00", "11:00"], "ref": ["09:00", "10:00"], "exit": "16:00"}]
+    j = cem.journal(df, w, {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0})
+    r = j.iloc[0]
+    assert len(j) == 1 and r["dir"] == 1 and r["net_r"] == pytest.approx(2.3 / 0.9)
+    assert r["bias"] == 0 and not r["bias_ok"]          # no full prior day -> no bias
+    assert r["amd_tag"] == "bull" and r["amd_ok"]       # fixture's London swept the Asia low
+    assert r["lesson"] == "win"
+    # A rule is kept only if the trades it removes lost on every market.
+    lose = j.assign(net_r=-1.0)
+    kept, _ = cem.learn({"A": lose, "B": lose})
+    assert "bias_aligned" in kept and "amd_aligned" not in kept   # amd removes nothing here
+    kept, _ = cem.learn({"A": lose, "B": j})
+    assert "bias_aligned" not in kept

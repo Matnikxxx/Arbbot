@@ -161,13 +161,17 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test"])
+    ap.add_argument("cmd", choices=["download", "test", "cem"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     dc = cfg["data"]
     if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
-        histdata.download(dc["symbol"], _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+        for sym in [m["symbol"] for m in dc["symbols"]] if "symbols" in dc else [dc["symbol"]]:
+            histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+    elif a.cmd == "cem":
+        from arbbot.ict import cem
+        print(cem.run(cfg))
     elif a.cmd == "download":
         dukascopy.download(dc["symbol"], _d(dc["start"]), _d(dc["end"]), Path(dc["cache"]), dc["pause_seconds"])
     else:

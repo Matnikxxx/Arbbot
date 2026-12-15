@@ -92,7 +92,7 @@ def _trade_long(o, h, l, c, a, ws, we, xe, rl, rh, p: SBParams):
             return None
     if fill is None:
         return None
-    return {"order_bar": f, "fill_bar": fill, "entry": entry, "stop": stop, "target": target,
+    return {"order_bar": f, "fill_bar": fill, "entry": entry, "stop": stop, "target": target, "zone_lo": zlo,
             **exit_long(h, l, c, fill, xe, entry, stop, target)}
 
 
@@ -140,7 +140,8 @@ def run(df: pd.DataFrame, p: SBParams) -> pd.DataFrame:
         # Mirror for shorts: negate prices, swap high/low, swap the range sides.
         t = _trade_long(-o, -l, -h, -c, a, ws, we, xe, -rh, -rl, p)
         if t:
-            t = {**t, "entry": -t["entry"], "stop": -t["stop"], "target": -t["target"], "exit": -t["exit"]}
+            t = {**t, "entry": -t["entry"], "stop": -t["stop"], "target": -t["target"], "exit": -t["exit"],
+                 "zone_lo": -t["zone_lo"]}
             cands.append((-1, t))
         if not cands:
             continue
@@ -154,6 +155,8 @@ def run(df: pd.DataFrame, p: SBParams) -> pd.DataFrame:
             "gross_r": side * (t["exit"] - t["entry"]) / risk,
             "spread_in": S[i[t["fill_bar"]]], "spread_out": S[i[t["exit_bar"]]],
             "fill_pos": int(i[t["fill_bar"]]), "exit_pos": int(i[xe - 1]) + 1,
+            # FVG: bar that completed it and its far edge (entry is the near edge); used by the CEM journal.
+            "order_pos": int(i[t["order_bar"]]), "zone_far": t["zone_lo"],
         })
     return pd.DataFrame(rows)
 

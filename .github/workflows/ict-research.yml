@@ -8,6 +8,9 @@ on:
       config:
         description: "Config file (configs/ict/*.json)"
         default: configs/ict/default.json
+      command:
+        description: "test (Silver Bullet and AMD trials) or cem (Complete Entry Model)"
+        default: test
 permissions:
   contents: read
 jobs:
@@ -37,8 +40,8 @@ jobs:
         with:
           path: data/ict
           key: ict-data-v1-${{ github.run_id }}
-      - env: {CONFIG: "${{ inputs.config }}"}
-        run: python -m arbbot.ict.run test --config "$CONFIG"
+      - env: {CONFIG: "${{ inputs.config }}", CMD: "${{ inputs.command }}"}
+        run: python -m arbbot.ict.run "$CMD" --config "$CONFIG"
       # Also print the results so they can be read from the job log.
       - run: cat results/ict/*/report.md results/ict/*/summary.json; tail -n 30 results/ict/*/*_trades.csv || true
       - uses: actions/upload-artifact@v4
