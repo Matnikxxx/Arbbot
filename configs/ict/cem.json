@@ -1,5 +1,5 @@
 {
-  "label": "ICT Complete Entry Model (course ch 25) on the strict Silver Bullet engine, with journal and learn-from-losses rule. Pre-registered 2026-12-15 before any CEM result was seen. Development 2021-12-01 to 2025-11-30 (already seen in earlier ICT runs for the base trades); holdout 2025-12-01 to 2026-11-30 (never used), evaluated once after rules are frozen. 9 candidate rules + 1 final = 10 new trials; cumulative ICT trials 24. Spreads assumed (HistData has no ask).",
+  "label": "ICT Complete Entry Model (course ch 25) on the strict Silver Bullet engine, with journal and learn-from-losses rule. Pre-registered 2026-12-15 before any CEM result was seen. Development 2021-12-01 to 2025-11-30 (already seen in earlier ICT runs for the base trades); holdout 2025-12-01 to 2026-11-30 (never used), evaluated once after rules are frozen. 9 candidate rules + 1 final = 10 new trials; cumulative ICT trials 24. Spreads assumed (HistData has no ask). Development run 49662792084 learned ['stop_after_daily_loss'] (2026-12-15); frozen here unchanged before the holdout was read.",
   "data": {
     "source": "histdata",
     "symbols": [
@@ -77,5 +77,7 @@
       "exit": "16:00"
     }
   ],
-  "frozen_rules": null
+  "frozen_rules": [
+    "stop_after_daily_loss"
+  ]
 }
