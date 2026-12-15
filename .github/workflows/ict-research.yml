@@ -1,0 +1,39 @@
+name: ict-research
+# Manual only. Downloads Dukascopy one-minute candles (polite pace, resumable cache) and runs the
+# pre-registered ICT trials in configs/ict/default.json. Research only: no orders, no schedule.
+# Raw data stays in the Actions cache, never in the repository; results are a run artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/ict
+          key: ict-dukascopy-v1-${{ github.run_id }}
+          restore-keys: ict-dukascopy-v1-
+      - name: Download (resumes from cache)
+        id: dl
+        timeout-minutes: 300
+        run: python -m arbbot.ict.run download
+      # Save whatever was fetched, even if the download timed out, so the next run resumes.
+      - if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/ict
+          key: ict-dukascopy-v1-${{ github.run_id }}
+      - run: python -m arbbot.ict.run test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ict-results
+          path: results/ict/
