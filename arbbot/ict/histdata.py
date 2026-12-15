@@ -21,6 +21,7 @@ import time
 import urllib.parse
 import urllib.request
 import zipfile
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -40,13 +41,18 @@ def download(pair: str, keys: list, cache: Path, pause: float = 5.0, log=print) 
     for k in keys:
         y = _name(k)
         p = cache / pair / f"{y}.zip"
-        if p.exists():
+        today = date.today()
+        recent = not isinstance(k, int) and today.year * 12 + today.month - (k[0] * 12 + k[1]) <= 1
+        if p.exists() and not recent:   # this and last month's files may still be growing: refetch
             continue
         page = PAGE.format(pair=pair.lower(), year=k if isinstance(k, int) else f"{k[0]}/{k[1]}")
         time.sleep(pause)
         html = urllib.request.urlopen(page, timeout=60).read().decode("utf-8", "replace")
         m = re.search(r'id="tk"[^>]*value="([^"]+)"', html) or re.search(r'value="([^"]+)"[^>]*id="tk"', html)
         if not m:
+            if recent:   # the current month may not be published yet
+                log(f"{pair} {y}: not published, skipped")
+                continue
             raise RuntimeError(f"no download token on {page}")
         form = urllib.parse.urlencode({"tk": m.group(1), "date": str(y), "datemonth": str(y),
                                        "platform": "ASCII", "timeframe": "M1", "fxpair": pair.upper()}).encode()
@@ -77,7 +83,10 @@ def parse(raw_csv: bytes) -> pd.DataFrame:
 def load(pair: str, keys: list, cache: Path, spread: float, price_range: tuple[float, float]) -> pd.DataFrame:
     parts = []
     for k in keys:
-        with zipfile.ZipFile(cache / pair / f"{_name(k)}.zip") as z:
+        f = cache / pair / f"{_name(k)}.zip"
+        if not f.exists() and not isinstance(k, int):
+            continue   # shortcut: an unpublished month is skipped; the report's last-bar time shows the gap
+        with zipfile.ZipFile(f) as z:
             name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
             parts.append(parse(z.read(name)))
     df = pd.concat(parts).sort_index()

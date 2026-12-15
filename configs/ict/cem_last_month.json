@@ -1,0 +1,83 @@
+{
+  "label": "CEM forward check requested by the user: the frozen CEM (rules from cem.json) from 2026-11-15 to 2026-12-15 on both indices. One month, a handful of trades: anecdote, not evidence; not a new trial. Development period here is only context warm-up.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          5000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2026-10-15",
+    "end": "2026-12-15",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2026-10-20",
+      "2026-11-14"
+    ],
+    "holdout": [
+      "2026-11-15",
+      "2026-12-15"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "windows": [
+    {
+      "name": "london",
+      "window": [
+        "03:00",
+        "04:00"
+      ],
+      "ref": [
+        "02:00",
+        "03:00"
+      ],
+      "exit": "09:30"
+    },
+    {
+      "name": "am",
+      "window": [
+        "10:00",
+        "11:00"
+      ],
+      "ref": [
+        "09:00",
+        "10:00"
+      ],
+      "exit": "16:00"
+    },
+    {
+      "name": "pm",
+      "window": [
+        "14:00",
+        "15:00"
+      ],
+      "ref": [
+        "13:00",
+        "14:00"
+      ],
+      "exit": "16:00"
+    }
+  ],
+  "frozen_rules": [
+    "stop_after_daily_loss"
+  ]
+}
