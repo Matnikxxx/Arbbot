@@ -1,0 +1,34 @@
+{
+  "label": "ICT first test: Silver Bullet and AMD on the Dukascopy Nasdaq-100 CFD. Pre-registered 2026-12-15 before any data was loaded; parameters are fixed, not tuned.",
+  "data": {
+    "symbol": "USA100IDXUSD",
+    "divisor": 1000,
+    "price_range": [5000, 40000],
+    "start": "2020-01-01",
+    "end": "2025-11-28",
+    "cache": "data/ict/dukascopy",
+    "pause_seconds": 2.0
+  },
+  "periods": {
+    "train": ["2020-01-01", "2022-12-31"],
+    "validation": ["2023-01-01", "2023-12-31"],
+    "test": ["2024-01-01", "2025-11-28"]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "coin_flip_seeds": 20,
+  "amd": [
+    {"name": "amd_asia_20_00", "asia_min": [-240, 0], "manip_min": [120, 300], "dist_min": [510, 960], "close_back_min": 60},
+    {"name": "amd_asia_19_22", "asia_min": [-300, -120], "manip_min": [120, 300], "dist_min": [510, 960], "close_back_min": 60}
+  ],
+  "silver_bullet": [
+    {"name": "sb_am_strict", "window": ["10:00", "11:00"], "ref": ["09:00", "10:00"], "exit": "16:00", "variant": "strict"},
+    {"name": "sb_am_simple", "window": ["10:00", "11:00"], "ref": ["09:00", "10:00"], "exit": "16:00", "variant": "simple"},
+    {"name": "sb_london_strict", "window": ["03:00", "04:00"], "ref": ["02:00", "03:00"], "exit": "09:30", "variant": "strict"},
+    {"name": "sb_london_simple", "window": ["03:00", "04:00"], "ref": ["02:00", "03:00"], "exit": "09:30", "variant": "simple"},
+    {"name": "sb_pm_strict", "window": ["14:00", "15:00"], "ref": ["13:00", "14:00"], "exit": "16:00", "variant": "strict"},
+    {"name": "sb_pm_simple", "window": ["14:00", "15:00"], "ref": ["13:00", "14:00"], "exit": "16:00", "variant": "simple"}
+  ]
+}

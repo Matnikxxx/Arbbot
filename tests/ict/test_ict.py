@@ -1,0 +1,176 @@
+"""Offline tests for arbbot.ict on hand-built synthetic bars (no market data)."""
+import lzma
+import struct
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from arbbot.ict import amd, detect, dukascopy, silver_bullet as sb
+
+NY = "America/New_York"
+
+
+def bars(day: str, start: str, end: str, o=100.3, h=100.4, l=100.2, c=100.3) -> pd.DataFrame:
+    """Flat 1-minute bars between NY times [start, end) on `day`, indexed in UTC."""
+    idx = pd.date_range(f"{day} {start}", f"{day} {end}", freq="1min", inclusive="left", tz=NY)
+    df = pd.DataFrame({"open": o, "high": h, "low": l, "close": c, "volume": 1.0, "spread": 0.01}, index=idx)
+    return df.tz_convert("UTC")
+
+
+def setbar(df, day, t, o, h, l, c):
+    df.loc[pd.Timestamp(f"{day} {t}", tz=NY).tz_convert("UTC"), ["open", "high", "low", "close"]] = [o, h, l, c]
+
+
+DAY = "2024-03-05"
+
+
+def strict_long_day() -> pd.DataFrame:
+    df = bars(DAY, "09:00", "16:00")
+    setbar(df, DAY, "09:10", 100.3, 102.5, 100.2, 100.3)   # reference high (target)
+    setbar(df, DAY, "09:20", 100.3, 100.4, 99.5, 100.3)    # reference low
+    setbar(df, DAY, "10:01", 100.3, 100.6, 100.2, 100.3)   # swing high (k=2)
+    setbar(df, DAY, "10:02", 100.3, 100.3, 100.2, 100.25)
+    setbar(df, DAY, "10:03", 100.25, 100.2, 100.0, 100.0)
+    setbar(df, DAY, "10:04", 100.0, 100.0, 99.3, 99.4)     # sweep below 99.5
+    setbar(df, DAY, "10:05", 99.4, 99.85, 99.38, 99.8)     # close back inside; FVG candle 1
+    setbar(df, DAY, "10:06", 99.8, 100.85, 99.78, 100.8)   # displacement + MSS (close > 100.6)
+    setbar(df, DAY, "10:07", 100.8, 100.95, 100.2, 100.9)  # FVG candle 3: zone [99.85, 100.2]
+    setbar(df, DAY, "10:08", 100.9, 100.95, 100.5, 100.6)
+    setbar(df, DAY, "10:09", 100.6, 100.7, 100.1, 100.5)   # trades through 100.2 -> fill
+    df.loc[df.index > pd.Timestamp(f"{DAY} 10:09", tz=NY), ["open", "high", "low", "close"]] = [100.6, 100.7, 100.5, 100.6]
+    setbar(df, DAY, "10:30", 100.6, 102.6, 100.5, 102.4)   # target
+    return df
+
+
+P = sb.SBParams(window=("10:00", "11:00"), ref=("09:00", "10:00"), exit="16:00", variant="strict")
+
+
+def test_decode_roundtrip():
+    recs = [(0, 100123, 100200, 100000, 100300, 5.0), (60, 100200, 100100, 100050, 100250, 0.0)]
+    raw = lzma.compress(b"".join(struct.pack(">5If", *r) for r in recs), format=lzma.FORMAT_ALONE)
+    df = dukascopy.decode(raw, date(2024, 1, 3), 1000)
+    assert list(df.columns) == ["open", "high", "low", "close", "volume"]
+    assert df.iloc[0].tolist() == pytest.approx([100.123, 100.3, 100.0, 100.2, 5.0])
+    assert df.index[1] == pd.Timestamp("2024-01-03 00:01", tz="UTC")
+    assert dukascopy.decode(b"", date(2024, 1, 3), 1000).empty
+
+
+def test_fvg_is_a_gap_not_a_higher_low():
+    h = np.array([10.0, 11.0, 12.0])
+    assert detect.fvg(h, np.array([9.0, 9.5, 10.5]), 2) == (1, 10.0, 10.5)
+    assert detect.fvg(h, np.array([9.0, 9.5, 9.8]), 2) is None   # higher low only (R4's bug)
+
+
+def test_strict_long_trade():
+    tr = sb.run(strict_long_day(), P)
+    assert len(tr) == 1
+    t = tr.iloc[0]
+    assert (t["dir"], t["entry"], t["stop"], t["target"], t["reason"]) == (1, 100.2, 99.3, 102.5, "target")
+    assert t["fill_time"] == pd.Timestamp(f"{DAY} 10:09", tz=NY)
+    assert t["gross_r"] == pytest.approx(2.3 / 0.9)
+
+
+def test_short_is_mirror_of_long():
+    df = strict_long_day()
+    m = df.copy()
+    m["open"], m["close"] = 200 - df["open"], 200 - df["close"]
+    m["high"], m["low"] = 200 - df["low"], 200 - df["high"]
+    t = sb.run(m, P).iloc[0]
+    assert (t["dir"], t["entry"], t["stop"], t["target"]) == (-1, pytest.approx(99.8), pytest.approx(100.7), pytest.approx(97.5))
+    assert t["gross_r"] == pytest.approx(2.3 / 0.9)
+
+
+def test_no_lookahead_future_bars_do_not_change_the_entry():
+    a = sb.run(strict_long_day(), P).iloc[0]
+    df = strict_long_day()
+    after = df.index > pd.Timestamp(f"{DAY} 10:09", tz=NY)
+    df.loc[after, ["open", "high", "low", "close"]] = [90.0, 90.1, 89.9, 90.0]   # crash after the fill
+    b = sb.run(df, P).iloc[0]
+    assert (a["fill_time"], a["entry"], a["stop"]) == (b["fill_time"], b["entry"], b["stop"])
+    assert b["reason"] == "stop" and b["gross_r"] == pytest.approx(-1.0)
+
+
+def test_same_bar_stop_and_target_counts_as_stop():
+    df = strict_long_day()
+    setbar(df, DAY, "10:30", 100.6, 102.6, 99.0, 100.0)
+    assert sb.run(df, P).iloc[0]["reason"] == "stop"
+
+
+def test_stop_on_fill_bar():
+    df = strict_long_day()
+    setbar(df, DAY, "10:09", 100.6, 100.7, 99.2, 100.5)
+    t = sb.run(df, P).iloc[0]
+    assert t["reason"] == "stop" and t["fill_time"] == t["exit_time"]
+
+
+def test_net_r_charges_spread_and_stop_slippage():
+    tr = pd.DataFrame({"gross_r": [2.0, -1.0], "risk": [1.0, 1.0], "entry": [100.0, 100.0],
+                       "reason": ["target", "stop"], "spread_in": [0.1, 0.1], "spread_out": [0.1, np.nan]})
+    assert sb.net_r(tr, 1.0, 0.0, 0.2).tolist() == pytest.approx([1.9, -1.0 - 0.15 - 0.2])
+
+
+def amd_day(low_bar=(99.7, 99.8), back_close=100.0, end_close=101.0):
+    asia = bars("2024-03-04", "20:00", "23:59", 100.0, 100.1, 99.9, 100.0)
+    asia = pd.concat([asia, bars("2024-03-04", "23:59", "23:59:59", 100.0, 100.1, 99.9, 100.0)])
+    day = bars(DAY, "00:00", "16:00", 100.0, 100.05, 99.95, 100.0)
+    setbar(day, DAY, "02:30", 100.0, 100.0, low_bar[0], low_bar[1])
+    setbar(day, DAY, "02:40", 99.8, back_close, 99.8, back_close)
+    setbar(day, DAY, "15:59", 100.5, end_close, 100.5, end_close)
+    return pd.concat([asia, day])
+
+
+def test_amd_bull_day_and_outcome():
+    d = amd.classify_days(amd_day(), amd.AMDParams())
+    r = d[d["date"] == date(2024, 3, 5)].iloc[0]
+    assert r["kind"] == "bull" and r["delta"] == pytest.approx(1.0)
+
+
+def test_amd_breakout_without_close_back():
+    df = amd_day(back_close=99.85)
+    hold = (df.index >= pd.Timestamp(f"{DAY} 02:30", tz=NY)) & (df.index < pd.Timestamp(f"{DAY} 03:40", tz=NY))
+    df.loc[hold, ["high", "close"]] = [99.88, 99.85]   # stays below the Asia low (99.9) for over 60 min
+    d = amd.classify_days(df, amd.AMDParams())
+    assert d.iloc[-1]["kind"] == "breakout_down"
+
+
+def test_ict_package_is_independent_of_other_strategies():
+    src = "".join(p.read_text() for p in Path("arbbot/ict").glob("*.py"))
+    for other in ("arbbot.pairs", "arbbot.statarb"):
+        assert f"from {other}" not in src and f"import {other}" not in src
+
+
+def _write_cache(df: pd.DataFrame, root: Path, sym: str, divisor: float):
+    for side, add in (("BID", 0.0), ("ASK", 0.01)):
+        for d, g in df.groupby(df.index.date):
+            t0 = pd.Timestamp(d, tz="UTC")
+            recs = [struct.pack(">5If", int((ts - t0).total_seconds()),
+                                *(int(round((r[k] + add) * divisor)) for k in ("open", "close", "low", "high")), 1.0)
+                    for ts, r in g.iterrows()]
+            p = root / sym / side / f"{d.isoformat()}.bi5"
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(lzma.compress(b"".join(recs), format=lzma.FORMAT_ALONE))
+
+
+def test_run_test_end_to_end(tmp_path):
+    from arbbot.ict import run
+    a, b = amd_day(), strict_long_day()
+    _write_cache(pd.concat([a[~a.index.isin(b.index)], b]).sort_index(), tmp_path / "cache", "SYN", 1000)
+    cfg = {
+        "label": "synthetic", "coin_flip_seeds": 3,
+        "data": {"symbol": "SYN", "divisor": 1000, "price_range": [50, 150], "start": "2024-03-04",
+                 "end": "2024-03-05", "cache": str(tmp_path / "cache"), "pause_seconds": 0},
+        "periods": {"train": ["2024-01-01", "2024-12-31"], "validation": ["2025-01-01", "2025-06-30"],
+                    "test": ["2025-07-01", "2025-12-31"]},
+        "costs": {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0},
+        "amd": [{"name": "a", "asia_min": [-240, 0], "manip_min": [120, 300], "dist_min": [510, 960], "close_back_min": 60}],
+        "silver_bullet": [{"name": "s", "window": ["10:00", "11:00"], "ref": ["09:00", "10:00"], "exit": "16:00", "variant": "strict"}],
+    }
+    out = run.run_test(cfg, tmp_path / "results")
+    import json
+    s = json.loads((out / "summary.json").read_text())
+    assert s["silver_bullet"]["s"]["train"]["n"] == 1
+    assert s["silver_bullet"]["s"]["train"]["mean_r_net"] < s["silver_bullet"]["s"]["train"]["mean_r_gross"]
+    assert (out / "report.md").read_text().startswith("# ICT research run")

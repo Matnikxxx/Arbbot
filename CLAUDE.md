@@ -62,12 +62,17 @@ arbbot/
   twelvedata.py, ...      shared infrastructure only (see below)
   pairs/                  Pairs Trading code only
   statarb/                Statistical Arbitrage code only
+  ict/                    ICT research code only (rules in research/ICT/)
 configs/pairs/            Pairs parameters
 configs/statarb/          Stat arb parameters
+configs/ict/              ICT parameters (pre-registered trials)
 results/pairs/            Pairs research and backtest outputs
 results/statarb/          Stat arb research and backtest outputs
-tests/pairs/, tests/statarb/
+results/ict/              ICT research outputs
+tests/pairs/, tests/statarb/, tests/ict/
 ```
+
+ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from Dukascopy one-minute CFD candles cached under `data/` (licence not verified; never committed).
 
 Rules:
 
