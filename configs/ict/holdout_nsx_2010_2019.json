@@ -1,0 +1,69 @@
+{
+  "label": "ICT holdout: NSXUSD 2010-2019. Pre-registered 2026-12-15 after the 2020-2025 run, before any of this data was loaded. The three strict Silver Bullet trials exactly as in default.json (no parameter changed); the simple variants and AMD are dropped because they failed there. One untouched holdout period, read once. Cumulative ICT trial count: 8 (default.json) + 3 + 3 = 14. Assumed spread 1.5 points as in default.json (conservative at 2010s prices: about 4-8 bp).",
+  "data": {
+    "source": "histdata",
+    "symbol": "NSXUSD",
+    "assumed_spread": 1.5,
+    "price_range": [
+      1000,
+      40000
+    ],
+    "start": "2010-01-01",
+    "end": "2019-12-31",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "holdout": [
+      "2010-01-01",
+      "2019-12-31"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "coin_flip_seeds": 20,
+  "amd": [],
+  "silver_bullet": [
+    {
+      "name": "sb_am_strict",
+      "window": [
+        "10:00",
+        "11:00"
+      ],
+      "ref": [
+        "09:00",
+        "10:00"
+      ],
+      "exit": "16:00",
+      "variant": "strict"
+    },
+    {
+      "name": "sb_london_strict",
+      "window": [
+        "03:00",
+        "04:00"
+      ],
+      "ref": [
+        "02:00",
+        "03:00"
+      ],
+      "exit": "09:30",
+      "variant": "strict"
+    },
+    {
+      "name": "sb_pm_strict",
+      "window": [
+        "14:00",
+        "15:00"
+      ],
+      "ref": [
+        "13:00",
+        "14:00"
+      ],
+      "exit": "16:00",
+      "variant": "strict"
+    }
+  ]
+}

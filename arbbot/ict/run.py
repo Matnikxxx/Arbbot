@@ -139,7 +139,7 @@ def report(s: dict) -> str:
           "| Trial | Period | Trades | /yr | Win% | Mean R gross | Mean R net | 95% CI net | t | PF net | Max DD (R) | Break-even cost × | Coin-flip R gross |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, per in s["silver_bullet"].items():
-        for k in ("train", "validation", "test"):
+        for k in s["config"]["periods"]:
             r = per.get(k, {"n": 0})
             if not r.get("n"):
                 L.append(f"| {name} | {k} | 0 | | | | | | | | | | |")

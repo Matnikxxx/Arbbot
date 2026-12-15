@@ -1,9 +1,13 @@
 name: ict-research
 # Manual only. Downloads one-minute bars (source in the config) (polite pace, resumable cache) and runs the
-# pre-registered ICT trials in configs/ict/default.json. Research only: no orders, no schedule.
+# pre-registered ICT trials in the chosen config (default configs/ict/default.json). Research only: no orders, no schedule.
 # Raw data stays in the Actions cache, never in the repository; results are a run artifact.
 on:
   workflow_dispatch:
+    inputs:
+      config:
+        description: "Config file (configs/ict/*.json)"
+        default: configs/ict/default.json
 permissions:
   contents: read
 jobs:
@@ -25,14 +29,16 @@ jobs:
       - name: Download (resumes from cache)
         id: dl
         timeout-minutes: 300
-        run: python -m arbbot.ict.run download
+        env: {CONFIG: "${{ inputs.config }}"}
+        run: python -m arbbot.ict.run download --config "$CONFIG"
       # Save whatever was fetched, even if the download timed out, so the next run resumes.
       - if: always()
         uses: actions/cache/save@v4
         with:
           path: data/ict
           key: ict-data-v1-${{ github.run_id }}
-      - run: python -m arbbot.ict.run test
+      - env: {CONFIG: "${{ inputs.config }}"}
+        run: python -m arbbot.ict.run test --config "$CONFIG"
       # Also print the results so they can be read from the job log.
       - run: cat results/ict/*/report.md results/ict/*/summary.json
       - uses: actions/upload-artifact@v4
