@@ -89,7 +89,8 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
                    for r in tr.itertuples()]
     tr["planned_rr"] = (tr["target"] - tr["entry"]).abs() / tr["risk"]
     tr["rr3_ok"] = tr["planned_rr"] >= 3
-    kinds = amd.classify_days(df, amd.AMDParams()).set_index("date")["kind"]
+    days = amd.classify_days(df, amd.AMDParams())
+    kinds = days.set_index("date")["kind"] if len(days) else pd.Series(dtype=object)   # no Asia session (ETFs)
     am_sign = tr["date"].map(kinds).map({"bull": 1, "bear": -1}).fillna(0)
     london = tr["window"] == "london"
     # London trades fill before the AMD label is known (manipulation runs to 05:00 + 60 min close-back).
