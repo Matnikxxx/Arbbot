@@ -65,7 +65,8 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     yrs = {k: (b - a).days / 365.25 for k, (a, b) in per.items()}
     data = {}
     for m in dc["symbols"]:
-        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        df = (cem._twelvedata(m, dc) if dc["source"] == "twelvedata" else
+              histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"])))
         data[m["symbol"]] = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
     part = lambda j, k: j[(j["date"] >= per[k][0]) & (j["date"] <= per[k][1])]
     frozen = cfg.get("frozen")

@@ -1,0 +1,102 @@
+{
+  "label": "Independent-vendor check of the frozen day-trading choice s60_all_rr1.5: QQQ and SPY ETF 1-minute bars from Twelve Data, 2025-12-01 to 2026-12-15, same rules, nothing tuned. US session only, so only the 10:00-16:00 slots can trade (earlier slots lack bars; the 10:00 slot's 09:00-10:00 reference has 30 bars and is skipped by min_ref_bars 45). Assumed spread 1 cent. Not a new trial; a data-robustness check.",
+  "data": {
+    "source": "twelvedata",
+    "symbols": [
+      {
+        "symbol": "QQQ",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      },
+      {
+        "symbol": "SPY",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      }
+    ],
+    "start": "2025-11-17",
+    "end": "2026-12-15",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2025-11-17",
+      "2025-11-30"
+    ],
+    "holdout": [
+      "2025-12-01",
+      "2026-12-15"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_trades_per_year": 150,
+    "min_break_even_cost_x": 2.0,
+    "min_t": 3.0,
+    "holdout_min_pooled_t": 2.0
+  },
+  "candidates": [
+    {
+      "name": "s60_killzones_rr1.5",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_killzones_rr2.0",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s60_all_rr1.5",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_all_rr2.0",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_killzones_rr1.5",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_killzones_rr2.0",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_all_rr1.5",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_all_rr2.0",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 2.0
+    }
+  ],
+  "frozen": {
+    "candidate": "s60_all_rr1.5",
+    "rules": []
+  }
+}
