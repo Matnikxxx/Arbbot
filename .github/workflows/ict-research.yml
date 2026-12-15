@@ -40,7 +40,8 @@ jobs:
         with:
           path: data/ict
           key: ict-data-v1-${{ github.run_id }}
-      - env: {CONFIG: "${{ inputs.config }}", CMD: "${{ inputs.command }}"}
+      # The Twelve Data key is used only by configs with source twelvedata; never printed.
+      - env: {CONFIG: "${{ inputs.config }}", CMD: "${{ inputs.command }}", TWELVE_DATA_API_KEY: "${{ secrets.TWELVE_DATA_API_KEY }}"}
         run: python -m arbbot.ict.run "$CMD" --config "$CONFIG"
       # Also print the results so they can be read from the job log.
       - run: cat results/ict/*/report.md results/ict/*/summary.json; tail -n 30 results/ict/*/*_trades.csv || true; cat results/ict/*/journal_*.csv || true

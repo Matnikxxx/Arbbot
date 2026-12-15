@@ -67,7 +67,8 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
     med = float(df["spread"].median())
     parts = []
     for w in windows:
-        p = sb.SBParams(window=tuple(w["window"]), ref=tuple(w["ref"]), exit=w["exit"], variant="strict")
+        p = sb.SBParams(window=tuple(w["window"]), ref=tuple(w["ref"]), exit=w["exit"], variant="strict",
+                        min_ref_bars=w.get("min_ref_bars", 45))
         tr = sb.run(df, p)
         if len(tr):
             parts.append(tr.assign(window=w["name"]))
@@ -156,7 +157,8 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
     js = {}
     for m in dc["symbols"]:
-        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        df = (_twelvedata(m, dc) if dc["source"] == "twelvedata" else
+              histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"])))
         df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
         j = journal(df, cfg["windows"], cfg["costs"])
         j.insert(0, "market", m["symbol"])
@@ -184,6 +186,28 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     (out / "report.md").write_text(report(summary, js, dev, part))
     return out
+
+
+def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
+    """1-minute US-session bars from Twelve Data (key from env only), fetched a week per request
+    to stay under the 5000-bar page; vendor times are New York wall-clock."""
+    from arbbot import twelvedata   # shared, strategy-neutral data client
+    parts = []
+    for a in pd.date_range(dc["start"], dc["end"], freq="7D"):
+        b = min(a + pd.Timedelta(days=7), pd.Timestamp(dc["end"]) + pd.Timedelta(days=1))
+        try:
+            parts.append(twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval="1min", adjust="none"))
+        except twelvedata.TwelveDataError:
+            continue   # a week with no bars (holiday) is not an error
+    df = pd.concat(parts).sort_index()
+    df = df[~df.index.duplicated()][["open", "high", "low", "close"]]
+    df.index = df.index.tz_localize(detect.NY, ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
+    df = df[df.index.notna()]
+    med = float(df["close"].median())
+    if not m["price_range"][0] <= med <= m["price_range"][1]:
+        raise ValueError(f"{m['symbol']}: median price {med} outside {m['price_range']}")
+    df["spread"] = float(m["assumed_spread"])   # assumed constant, not measured
+    return df
 
 
 def report(s: dict, js, dev, part) -> str:

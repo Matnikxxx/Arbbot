@@ -1,0 +1,72 @@
+{
+  "label": "CEM proxy forward check requested by the user: the frozen CEM rules on QQQ and SPY ETF 1-minute bars (Twelve Data), 2026-11-15 to 2026-12-15, because HistData has no index CFD bars after 2026-11-13. A PROXY, not the tested instrument: US session only (London window impossible), AM reference range is 09:30-10:00 (30 bars, so min_ref_bars 30 instead of 45), assumed spread 1 cent. Anecdote, not evidence; not a new trial. Development period is warm-up only.",
+  "data": {
+    "source": "twelvedata",
+    "symbols": [
+      {
+        "symbol": "QQQ",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      },
+      {
+        "symbol": "SPY",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      }
+    ],
+    "start": "2026-11-02",
+    "end": "2026-12-15",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2026-11-02",
+      "2026-11-14"
+    ],
+    "holdout": [
+      "2026-11-15",
+      "2026-12-15"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "windows": [
+    {
+      "name": "am",
+      "window": [
+        "10:00",
+        "11:00"
+      ],
+      "ref": [
+        "09:00",
+        "10:00"
+      ],
+      "exit": "16:00",
+      "min_ref_bars": 30
+    },
+    {
+      "name": "pm",
+      "window": [
+        "14:00",
+        "15:00"
+      ],
+      "ref": [
+        "13:00",
+        "14:00"
+      ],
+      "exit": "16:00"
+    }
+  ],
+  "frozen_rules": [
+    "stop_after_daily_loss"
+  ]
+}

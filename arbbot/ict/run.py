@@ -172,6 +172,8 @@ def main(argv=None):
     elif a.cmd == "cem":
         from arbbot.ict import cem
         print(cem.run(cfg))
+    elif a.cmd == "download" and dc.get("source") == "twelvedata":
+        pass   # fetched live by the cem command; nothing to cache
     elif a.cmd == "download":
         dukascopy.download(dc["symbol"], _d(dc["start"]), _d(dc["end"]), Path(dc["cache"]), dc["pause_seconds"])
     else:
