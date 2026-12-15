@@ -45,3 +45,34 @@ and in 8 of 9 NSX years and 13 of 16 SPX years.
   result is sensitive to the real spread and slippage at 10:00-11:00.
 - Status: **requires further research**, not a validated strategy. Next evidence needed: measured
   bid/ask costs (a second data source) and forward paper observation without orders.
+
+## Run 3: Complete Entry Model (CEM), 2021-12 to 2026-11, NSXUSD and SPXUSD
+
+The ICT course's six-step model (context, kill zone, sweep, structure shift on displacement, FVG entry,
+stop beyond the sweep, target the opposing liquidity, RR >= 2) on the strict Silver Bullet engine in three
+kill-zone hours (London 03-04, NY AM 10-11, NY PM 14-15), with every trade journaled against the course's
+context checks: daily-structure bias, premium/discount of the previous day's range, OB+FVG overlap,
+RR >= 3, AMD (London sweep of the Asia range), and a daily loss stop. Code `arbbot/ict/cem.py`, config
+`configs/ict/cem.json`. 10 new trials; cumulative ICT trials 24.
+
+**Learning from losses (development 2021-12 to 2025-11 only).** Pre-registered rule: keep a filter only
+if the trades it removes lost money on both indices. Result: the course's context filters (bias,
+premium/discount, OB overlap, RR >= 3, AMD) and dropping any single window all removed trades that were
+profitable on average (mean +0.03R to +1.69R). Only "stop after a losing trade that day" removed losing
+trades (3 trades). Lesson: in this data the losses are not explained by missing context checks; most
+losses passed or failed the checks at about the same rate as wins. That rule was frozen, then the holdout
+was run once.
+
+| Market | Development (in-sample for the rule) | Holdout 2025-12-01 to 2026-11-12 (read once) |
+|---|---|---|
+| NSXUSD | 107 trades, +0.58R, total +61.8R, t 2.39, max DD -6.7R | 35 trades, +0.88R, total +30.6R, t 2.02, max DD -9.1R |
+| SPXUSD | 103 trades, +0.97R, total +99.8R, t 3.22, max DD -11.6R | 30 trades, +1.48R, total +44.3R, t 3.86, max DD -4.4R |
+
+Holdout: every month positive on the two indices combined; 30 targets, 29 stops, 6 time exits. The edge
+survives up to about 6x (NSX) and 8x (SPX) the assumed cost on the holdout, about 4x on development.
+Longest losing streak 7 trades on each index over the five years.
+
+Limits: the base Silver Bullet trades of 2021-2025 had been seen in runs 1-2, so only the holdout is
+clean; one year of holdout (65 trades); costs assumed; one broker feed; NSX and SPX are correlated;
+fills assume trade-through and no latency; the filters are applied after the engine picks a trade (a
+filtered setup is not replaced). Status: requires further research. Journal: `CEM_JOURNAL.md`.
