@@ -1,0 +1,57 @@
+# ICT strategy research library
+
+This folder holds documentation-only research into ten Inner Circle Trader (ICT) strategies. It contains no backtests and no trading code. It does not touch Arbbot's Pairs or Statistical Arbitrage work, and it makes no claim that any strategy is profitable.
+
+## Start here
+
+| File | Purpose |
+|---|---|
+| `ICT_RESEARCH_FINAL_REPORT.md` | Findings, limitations and the next-phase shortlist |
+| `ICT_STRATEGY_COMPARISON.md` | Comparison table, overlaps and the shared parametric core |
+| `RESEARCH_METHODOLOGY.md` | How the research was done; source labels A-E; metrics; validation pitfalls |
+| `SOURCES.md` | Every source, with its label and access status |
+| `COMMON_DEFINITIONS.md` | Swing, pool, sweep, displacement, FVG, MSS, OB, breaker, OTE, killzones: qualitative rule plus proposed measurable rule |
+| `REPOSITORY_REVIEW.md` | Analysis of the six GitHub implementations, with file and line references |
+| `MARKETS.md` | Instruments, venue types, sessions and data requirements |
+
+## Strategy folders
+
+Each strategy folder contains five files:
+
+| File | Content |
+|---|---|
+| `strategy.md` | Overview, theory, HTF/LTF analysis, sessions, bias, examples, weaknesses, failure conditions, coding difficulties, objective and subjective rules |
+| `entry_rules.md` | Entry, invalidation and no-trade conditions |
+| `exit_rules.md` | Stop, target and R:R |
+| `mathematical_definitions.md` | Proposed measurable rules (D) with configurable parameters |
+| `sources.md` | Claim-by-claim sources, implementations, disagreements and open items |
+
+The ten folders:
+
+- `01_ICT_2022_MODEL`
+- `02_SILVER_BULLET`
+- `03_JUDAS_SWING`
+- `04_UNICORN_MODEL`
+- `05_TURTLE_SOUP`
+- `06_OTE`
+- `07_POWER_OF_THREE`
+- `08_LONDON_KILL_ZONE`
+- `09_NEW_YORK_AM`
+- `10_AMD`
+
+### Where the 25 required topics are
+
+| Topic numbers | Topic | File |
+|---|---|---|
+| 1, 3-9, 16-18, 21-25 | Overview, history, theory, analysis, sessions, bias, examples, weaknesses, rules | `strategy.md` |
+| 10, 14, 15 | Entry, invalidation, no-trade conditions | `entry_rules.md` |
+| 11-13 | Stop, target, R:R | `exit_rules.md` |
+| 2, 19, 20 | Original explanation, GitHub and TradingView implementations | `sources.md` (summary in `strategy.md` §2) |
+| 24 in measurable form | Objective rules as maths | `mathematical_definitions.md` |
+
+## Key caveats
+
+- **No original ICT material was inspected.** YouTube and other primary sites were blocked by this session's network policy. "ICT's rule" always means "a community or code source reports it as ICT's rule".
+- **Every numeric threshold is either a repository's own choice or this library's proposal.** None is presented as official ICT.
+- **All example charts are schematic and hypothetical.** No real prices are used.
+- **The coded real-data tests found** (R1, R2, R5, R6) were negative or inconclusive after costs.
