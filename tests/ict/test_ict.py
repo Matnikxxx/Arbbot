@@ -174,3 +174,34 @@ def test_run_test_end_to_end(tmp_path):
     assert s["silver_bullet"]["s"]["train"]["n"] == 1
     assert s["silver_bullet"]["s"]["train"]["mean_r_net"] < s["silver_bullet"]["s"]["train"]["mean_r_gross"]
     assert (out / "report.md").read_text().startswith("# ICT research run")
+
+
+def test_histdata_parse_fixed_est_to_utc():
+    from arbbot.ict import histdata
+    df = histdata.parse(b"20240705 120000;100.1;100.5;99.9;100.2;0\n20240105 120000;1;2;0.5;1.5;0\n")
+    # Fixed EST (UTC-5) all year: noon -> 17:00 UTC in July and in January.
+    assert list(df.index) == [pd.Timestamp("2024-07-05 17:00", tz="UTC"), pd.Timestamp("2024-01-05 17:00", tz="UTC")]
+    assert df.iloc[0][["open", "high", "low", "close"]].tolist() == [100.1, 100.5, 99.9, 100.2]
+
+
+def test_run_test_histdata_source(tmp_path):
+    import io, json, zipfile
+    from arbbot.ict import run
+    a, b = amd_day(), strict_long_day()
+    df = pd.concat([a[~a.index.isin(b.index)], b]).sort_index()
+    est = df.index.tz_convert("UTC").tz_localize(None) - pd.Timedelta(hours=5)
+    lines = "".join(f"{t:%Y%m%d %H%M%S};{r.open};{r.high};{r.low};{r.close};0\n" for t, r in zip(est, df.itertuples()))
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("DAT_ASCII_SYN_M1_2024.csv", lines)
+    (tmp_path / "c" / "SYN").mkdir(parents=True)
+    (tmp_path / "c" / "SYN" / "2024.zip").write_bytes(buf.getvalue())
+    cfg = json.loads(Path("configs/ict/default.json").read_text())
+    cfg["data"].update({"symbol": "SYN", "cache": str(tmp_path / "c"), "price_range": [50, 150],
+                        "start": "2024-03-04", "end": "2024-03-05"})
+    cfg["periods"]["train"] = ["2024-01-01", "2024-12-31"]
+    cfg["coin_flip_seeds"] = 2
+    s = json.loads((run.run_test(cfg, tmp_path / "r") / "summary.json").read_text())
+    t = s["silver_bullet"]["sb_am_strict"]["train"]
+    assert t["n"] == 1 and t["mean_cost_r"] == pytest.approx(1.5 / 0.9)   # one assumed 1.5-point spread
+    assert s["data"]["spread_is_measured"] is False

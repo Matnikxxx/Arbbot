@@ -16,11 +16,15 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from arbbot.ict import amd, dukascopy, silver_bullet as sb
+from arbbot.ict import amd, dukascopy, histdata, silver_bullet as sb
 
 
 def _d(s: str) -> date:
     return date.fromisoformat(s)
+
+
+def _years(dc: dict) -> list[int]:
+    return list(range(_d(dc["start"]).year, _d(dc["end"]).year + 1))
 
 
 def r_stats(r: pd.Series, gross: pd.Series, cost_r: pd.Series, years: float) -> dict:
@@ -53,8 +57,12 @@ def r_stats(r: pd.Series, gross: pd.Series, cost_r: pd.Series, years: float) -> 
 
 def run_test(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     dc = cfg["data"]
-    df = dukascopy.load(dc["symbol"], _d(dc["start"]), _d(dc["end"]), Path(dc["cache"]),
-                        dc["divisor"], tuple(dc["price_range"]))
+    if dc.get("source", "dukascopy") == "histdata":
+        df = histdata.load(dc["symbol"], _years(dc), Path(dc["cache"]), dc["assumed_spread"], tuple(dc["price_range"]))
+        df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+    else:
+        df = dukascopy.load(dc["symbol"], _d(dc["start"]), _d(dc["end"]), Path(dc["cache"]),
+                            dc["divisor"], tuple(dc["price_range"]))
     med_spread = float(df["spread"].median())
     h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:6]
     out = out_root / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-{h}"
@@ -63,7 +71,9 @@ def run_test(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     summary = {
         "label": cfg["label"], "config": cfg, "trial_count": len(cfg["amd"]) + len(cfg["silver_bullet"]),
         "data": {"bars": len(df), "first": str(df.index[0]), "last": str(df.index[-1]),
-                 "median_spread": med_spread, "median_price": float(df["close"].median())},
+                 "median_spread": med_spread, "median_price": float(df["close"].median()),
+                 "spread_is_measured": dc.get("source", "dukascopy") == "dukascopy",
+                 "session_break_probe_ny": histdata.session_break_probe(df)},
         "evidence_label": "Experimental; survivorship not applicable (one index CFD); one broker feed",
         "amd": {}, "silver_bullet": {},
     }
@@ -108,8 +118,10 @@ def _f(x, nd=3):
 
 def report(s: dict) -> str:
     L = [f"# ICT research run: {s['config']['data']['symbol']}", "",
-         "Experimental. One broker CFD feed. Costs: measured BID/ASK spread per minute, "
-         "plus slippage on stops. Trials in this run: " + str(s["trial_count"]) + ".", "",
+         "Experimental. One broker CFD feed. Costs: " + ("measured BID/ASK spread per minute"
+         if s["data"]["spread_is_measured"] else f"ASSUMED constant spread {s['config']['data'].get('assumed_spread')} points (not measured)")
+         + ", plus slippage on stops. Trials in this run: " + str(s["trial_count"]) + ".", "",
+         f"Session-break probe (fewest bars, NY time): {s['data']['session_break_probe_ny']}.", "",
          f"Data: {s['data']['bars']} one-minute bars, {s['data']['first']} to {s['data']['last']}; "
          f"median spread {_f(s['data']['median_spread'])} points.", "", "## AMD hypothesis test", "",
          "| Trial | Period | Days | P(up) | Bull n | Bull hit | Bear n | Bear hit | Combined z | p | Bull net bps | Bear net bps |",
@@ -144,7 +156,9 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     dc = cfg["data"]
-    if a.cmd == "download":
+    if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
+        histdata.download(dc["symbol"], _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+    elif a.cmd == "download":
         dukascopy.download(dc["symbol"], _d(dc["start"]), _d(dc["end"]), Path(dc["cache"]), dc["pause_seconds"])
     else:
         print(run_test(cfg))
