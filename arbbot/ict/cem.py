@@ -93,7 +93,7 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
     kinds = days.set_index("date")["kind"] if len(days) else pd.Series(dtype=object)   # no Asia session (ETFs)
     am_sign = tr["date"].map(kinds).map({"bull": 1, "bear": -1}).fillna(0)
     # Fills before 06:00 NY come before the AMD label is known (manipulation runs to 05:00 + 60 min close-back).
-    london = pd.to_datetime(tr["fill_time"].astype(str)).map(lambda t: t.hour < 6).to_numpy()
+    london = (pd.to_datetime(tr["fill_time"].astype(str), utc=True).dt.tz_convert(detect.NY).dt.hour < 6).to_numpy()
     tr["amd_ok"] = london | (am_sign == tr["dir"])
     tr["amd_tag"] = np.where(london, "n/a", tr["date"].map(kinds).fillna("none"))
     tr["no_prior_loss"] = no_prior_loss(tr)
