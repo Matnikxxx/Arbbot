@@ -52,12 +52,18 @@ def decode(raw: bytes, day: date, divisor: float) -> pd.DataFrame:
 def _fetch(u: str, pause: float, max_tries: int = 8) -> bytes:
     """GET with a fixed pause before each request and exponential backoff on 429/5xx/timeouts.
     A 404 means no file for that day and returns b''."""
-    wait = pause
+    wait, empties = pause, 0
     for _ in range(max_tries):
         time.sleep(wait)
         try:
             with urllib.request.urlopen(u, timeout=60) as r:
-                return r.read()
+                body = r.read()
+            # An empty 200 may be a throttled reply; retry twice before accepting it as 'no data'.
+            if body or empties >= 2:
+                return body
+            empties += 1
+            wait = min(wait * 2 + 5, 600)
+            continue
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return b""
