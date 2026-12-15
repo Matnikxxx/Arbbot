@@ -205,3 +205,11 @@ def test_run_test_histdata_source(tmp_path):
     t = s["silver_bullet"]["sb_am_strict"]["train"]
     assert t["n"] == 1 and t["mean_cost_r"] == pytest.approx(1.5 / 0.9)   # one assumed 1.5-point spread
     assert s["data"]["spread_is_measured"] is False
+
+
+def test_histdata_keys_past_years_and_current_months():
+    from datetime import date
+    from arbbot.ict import histdata, run
+    dc = {"start": "2025-06-01", "end": "2026-11-30"}
+    assert run._years(dc, today=date(2026, 12, 15)) == [2025] + [(2026, m) for m in range(1, 12)]
+    assert histdata._name((2026, 3)) == "202603" and histdata._name(2025) == "2025"

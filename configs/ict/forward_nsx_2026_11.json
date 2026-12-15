@@ -1,0 +1,43 @@
+{
+  "label": "ICT forward check: NSXUSD November 2026 only, sb_am_strict unchanged. Requested by the user as a one-month look; about one trade expected, so it is anecdote, not evidence, and is not counted as a new trial. Assumed spread as in earlier configs.",
+  "data": {
+    "source": "histdata",
+    "symbol": "NSXUSD",
+    "assumed_spread": 1.5,
+    "price_range": [
+      5000,
+      60000
+    ],
+    "start": "2026-11-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "november_2026": [
+      "2026-11-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "coin_flip_seeds": 20,
+  "amd": [],
+  "silver_bullet": [
+    {
+      "name": "sb_am_strict",
+      "window": [
+        "10:00",
+        "11:00"
+      ],
+      "ref": [
+        "09:00",
+        "10:00"
+      ],
+      "exit": "16:00",
+      "variant": "strict"
+    }
+  ]
+}

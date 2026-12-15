@@ -29,13 +29,20 @@ PAGE = "https://www.histdata.com/download-free-forex-historical-data/?/ascii/1-m
 GET = "https://www.histdata.com/get.php"
 
 
-def download(pair: str, years: list[int], cache: Path, pause: float = 5.0, log=print) -> None:
-    """Fetch DAT_ASCII_{PAIR}_M1_{YEAR}.zip for each past year not yet cached."""
-    for y in years:
+def _name(k) -> str:
+    """Cache/file key: a past year (int) or a current-year month ((year, month))."""
+    return str(k) if isinstance(k, int) else f"{k[0]}{k[1]:02d}"
+
+
+def download(pair: str, keys: list, cache: Path, pause: float = 5.0, log=print) -> None:
+    """Fetch one zip per key not yet cached: whole past years (int), or months of the current
+    year ((year, month)), which HistData serves only per month."""
+    for k in keys:
+        y = _name(k)
         p = cache / pair / f"{y}.zip"
         if p.exists():
             continue
-        page = PAGE.format(pair=pair.lower(), year=y)
+        page = PAGE.format(pair=pair.lower(), year=k if isinstance(k, int) else f"{k[0]}/{k[1]}")
         time.sleep(pause)
         html = urllib.request.urlopen(page, timeout=60).read().decode("utf-8", "replace")
         m = re.search(r'id="tk"[^>]*value="([^"]+)"', html) or re.search(r'value="([^"]+)"[^>]*id="tk"', html)
@@ -67,10 +74,10 @@ def parse(raw_csv: bytes) -> pd.DataFrame:
     return df[df.index.notna()]
 
 
-def load(pair: str, years: list[int], cache: Path, spread: float, price_range: tuple[float, float]) -> pd.DataFrame:
+def load(pair: str, keys: list, cache: Path, spread: float, price_range: tuple[float, float]) -> pd.DataFrame:
     parts = []
-    for y in years:
-        with zipfile.ZipFile(cache / pair / f"{y}.zip") as z:
+    for k in keys:
+        with zipfile.ZipFile(cache / pair / f"{_name(k)}.zip") as z:
             name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
             parts.append(parse(z.read(name)))
     df = pd.concat(parts).sort_index()

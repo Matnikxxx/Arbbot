@@ -23,8 +23,16 @@ def _d(s: str) -> date:
     return date.fromisoformat(s)
 
 
-def _years(dc: dict) -> list[int]:
-    return list(range(_d(dc["start"]).year, _d(dc["end"]).year + 1))
+def _years(dc: dict, today: date | None = None) -> list:
+    """HistData keys: whole past years, and (year, month) for the current year."""
+    s, e, now = _d(dc["start"]), _d(dc["end"]), today or date.today()
+    out = []
+    for y in range(s.year, e.year + 1):
+        if y < now.year:
+            out.append(y)
+        else:
+            out += [(y, m) for m in range(s.month if y == s.year else 1, (e.month if y == e.year else 12) + 1)]
+    return out
 
 
 def r_stats(r: pd.Series, gross: pd.Series, cost_r: pd.Series, years: float) -> dict:
