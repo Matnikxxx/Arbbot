@@ -33,6 +33,8 @@ jobs:
           path: data/ict
           key: ict-data-v1-${{ github.run_id }}
       - run: python -m arbbot.ict.run test
+      # Also print the results so they can be read from the job log.
+      - run: cat results/ict/*/report.md results/ict/*/summary.json
       - uses: actions/upload-artifact@v4
         with:
           name: ict-results
