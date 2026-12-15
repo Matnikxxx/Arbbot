@@ -176,11 +176,11 @@ def test_run_test_end_to_end(tmp_path):
     assert (out / "report.md").read_text().startswith("# ICT research run")
 
 
-def test_histdata_parse_fixed_est_to_utc():
+def test_histdata_parse_ny_local_to_utc():
     from arbbot.ict import histdata
     df = histdata.parse(b"20240705 120000;100.1;100.5;99.9;100.2;0\n20240105 120000;1;2;0.5;1.5;0\n")
-    # Fixed EST (UTC-5) all year: noon -> 17:00 UTC in July and in January.
-    assert list(df.index) == [pd.Timestamp("2024-07-05 17:00", tz="UTC"), pd.Timestamp("2024-01-05 17:00", tz="UTC")]
+    # NY local time with DST: noon -> 16:00 UTC in July (EDT), 17:00 UTC in January (EST).
+    assert list(df.index) == [pd.Timestamp("2024-07-05 16:00", tz="UTC"), pd.Timestamp("2024-01-05 17:00", tz="UTC")]
     assert df.iloc[0][["open", "high", "low", "close"]].tolist() == [100.1, 100.5, 99.9, 100.2]
 
 
@@ -189,7 +189,7 @@ def test_run_test_histdata_source(tmp_path):
     from arbbot.ict import run
     a, b = amd_day(), strict_long_day()
     df = pd.concat([a[~a.index.isin(b.index)], b]).sort_index()
-    est = df.index.tz_convert("UTC").tz_localize(None) - pd.Timedelta(hours=5)
+    est = df.index.tz_convert("America/New_York").tz_localize(None)
     lines = "".join(f"{t:%Y%m%d %H%M%S};{r.open};{r.high};{r.low};{r.close};0\n" for t, r in zip(est, df.itertuples()))
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:

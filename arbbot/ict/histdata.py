@@ -4,9 +4,11 @@ Download method follows the open-source `histdata` package (PyPI, v1.1, api.py):
 to read the hidden form token `tk`, then POST it to /get.php with the page as Referer.
 
 Assumptions and limits (see research/ICT/MARKETS.md):
-- Rows are `YYYYMMDD HHMMSS;open;high;low;close;volume`, timestamps in fixed EST (UTC-5, no
-  daylight saving) as HistData's documentation is commonly quoted. Not verified from the site in
-  this session; run_test reports a session-break probe that would expose a wrong assumption.
+- Rows are `YYYYMMDD HHMMSS;open;high;low;close;volume`. HistData is commonly quoted as fixed EST
+  (UTC-5, no DST), but for NSXUSD that is wrong: under fixed EST the 09:30 cash-open spike sat at
+  10:30 NY in summer (first run, 2026-12-15). Timestamps are read as NY local time with DST, which
+  puts the spike at 09:30 in both seasons. Correction from a data check, not tuning; run_test
+  still reports both probes.
 - One broker feed, quote side not stated (assumed bid); no ask prices, so the spread is an
   assumed constant from the config, not a measurement. Licence terms not verified; raw files
   stay under data/ (git-ignored).
@@ -58,8 +60,11 @@ def parse(raw_csv: bytes) -> pd.DataFrame:
     df = pd.read_csv(io.BytesIO(raw_csv), sep=";", header=None,
                      names=["ts", "open", "high", "low", "close", "volume"])
     t = pd.to_datetime(df.pop("ts"), format="%Y%m%d %H%M%S")
-    df.index = (t + pd.Timedelta(hours=5)).dt.tz_localize("UTC")   # fixed EST (UTC-5) -> UTC
-    return df
+    # NY local time with daylight saving: the 09:30 cash-open spike sits at 09:30 in winter and summer
+    # only under this reading (a fixed-EST reading put it at 10:30 in summer). DST-change hours are dropped.
+    t = t.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT")
+    df.index = pd.DatetimeIndex(t).tz_convert("UTC")
+    return df[df.index.notna()]
 
 
 def load(pair: str, years: list[int], cache: Path, spread: float, price_range: tuple[float, float]) -> pd.DataFrame:
@@ -99,6 +104,9 @@ def open_spike_probe(df: pd.DataFrame) -> dict:
     out = {}
     for name, months in (("winter", [1, 2, 12]), ("summer", [6, 7, 8])):
         sel = ny.month.isin(months) & (m >= 480).to_numpy() & (m < 660).to_numpy()
+        if not sel.any():
+            out[name] = None
+            continue
         top = int(move[sel].groupby(m[sel]).mean().idxmax())
         out[name] = f"{top // 60:02d}:{top % 60:02d}"
     return out
