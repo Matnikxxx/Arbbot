@@ -76,3 +76,23 @@ Limits: the base Silver Bullet trades of 2021-2025 had been seen in runs 1-2, so
 clean; one year of holdout (65 trades); costs assumed; one broker feed; NSX and SPX are correlated;
 fills assume trade-through and no latency; the filters are applied after the engine picks a trade (a
 filtered setup is not replaced). Status: requires further research. Journal: `CEM_JOURNAL.md`.
+
+## Run 4: day-trading search (CEM sequence in every slot), 2021-12 to 2026-11
+
+Pre-registered grid of 8 candidates (slot 60 or 30 min x kill-zone hours or all hours 01-16 NY x minimum RR
+1.5 or 2), each with the learn-from-losses rule; selection on development only (>= 150 trades/yr, mean R > 0,
+break-even cost >= 2x, t >= 3 on both indices; highest minimum t wins). 80 new trials; cumulative ICT 104.
+
+- Development: all 8 candidates were profitable net of assumed costs on both indices (t 3.9 to 7.2). Two passed
+  every criterion; `s60_all_rr1.5` won (minimum t 4.69). No loss filter was kept.
+- Holdout (read once): NSXUSD 179 trades, +0.95R, +170R, t 4.3; SPXUSD 181 trades, +0.90R, +163R, t 4.0;
+  pooled 360 trades, +0.93R, t 5.9. Pre-registered success test passed.
+- Independent vendor: QQQ and SPY 1-minute bars from Twelve Data over the same year (US session slots only):
+  QQQ 64 trades +0.71R (t 2.1), SPY 66 trades +1.52R (t 3.4).
+- Fix found during this run: the CEM daily-loss flag could see a loss not yet closed at the next fill
+  (look-ahead). Fixed in `cem.no_prior_loss`; it changed no CEM holdout trade.
+
+Limits: costs assumed (break-even about 3.8-6.5x on the CFD holdout); the holdout year had already been read for
+the CEM, whose trades are a subset of these; 104 trials in total; fills assume trade-through with no queue or
+latency, which matters more for many short-stop trades; one CFD vendor plus one ETF vendor; no live or paper
+record yet. Status: requires further research. Card: `12_DAY_TRADING_SLOTS/strategy.md`.
