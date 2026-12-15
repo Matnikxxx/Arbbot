@@ -233,3 +233,21 @@ def test_cem_journal_tags_and_learning_rule():
     assert "bias_aligned" in kept and "amd_aligned" not in kept   # amd removes nothing here
     kept, _ = cem.learn({"A": lose, "B": j})
     assert "bias_aligned" not in kept
+
+
+def test_cem_daily_loss_rule_only_sees_closed_losses():
+    from arbbot.ict import cem
+    t = lambda s: pd.Timestamp(f"2024-03-05 {s}", tz=NY)
+    tr = pd.DataFrame({"date": [date(2024, 3, 5)] * 3, "net_r": [-1.0, 2.0, 1.0],
+                       "fill_time": [t("10:05"), t("11:00"), t("15:00")],
+                       "exit_time": [t("14:00"), t("12:00"), t("15:30")]})
+    # The 11:00 trade filled while the loser was still open; the 15:00 trade came after it closed.
+    assert cem.no_prior_loss(tr).tolist() == [True, True, False]
+
+
+def test_daytrade_windows_use_previous_slot_as_reference():
+    from arbbot.ict import daytrade
+    w = daytrade.windows(30, "killzones", 1.5)
+    assert w[0]["window"] == ["02:00", "02:30"] and w[0]["ref"] == ["01:30", "02:00"] and w[0]["min_ref_bars"] == 22
+    assert {x["session"] for x in w} == {"london", "am", "pm"} and w[-1]["window"] == ["15:30", "16:00"]
+    assert len(daytrade.windows(60, "all", 2.0)) == 15

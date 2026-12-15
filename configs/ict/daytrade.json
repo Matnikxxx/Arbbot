@@ -1,0 +1,99 @@
+{
+  "label": "ICT day-trading search, pre-registered 2026-12-15 before any result: CEM sequence in every 60/30-min slot, 8 candidates (slot x hours x rr_min), learn-from-losses rule per candidate, selection on development only, holdout read once for the frozen choice. New trials: 8 candidates x 10 (9 rules + final) = 80; cumulative ICT trials 104. The holdout year was already read for the CEM (whose trades are a subset of these), so it is not fully clean.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          5000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2021-11-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2025-11-30"
+    ],
+    "holdout": [
+      "2025-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_trades_per_year": 150,
+    "min_break_even_cost_x": 2.0,
+    "min_t": 3.0,
+    "holdout_min_pooled_t": 2.0
+  },
+  "candidates": [
+    {
+      "name": "s60_killzones_rr1.5",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_killzones_rr2.0",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s60_all_rr1.5",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_all_rr2.0",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_killzones_rr1.5",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_killzones_rr2.0",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_all_rr1.5",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_all_rr2.0",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 2.0
+    }
+  ],
+  "frozen": null
+}

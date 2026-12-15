@@ -68,10 +68,10 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
     parts = []
     for w in windows:
         p = sb.SBParams(window=tuple(w["window"]), ref=tuple(w["ref"]), exit=w["exit"], variant="strict",
-                        min_ref_bars=w.get("min_ref_bars", 45))
+                        min_ref_bars=w.get("min_ref_bars", 45), rr_min=w.get("rr_min", 2.0))
         tr = sb.run(df, p)
         if len(tr):
-            parts.append(tr.assign(window=w["name"]))
+            parts.append(tr.assign(window=w["name"], session=w.get("session", w["name"])))
     if not parts:
         return pd.DataFrame()
     tr = pd.concat(parts).sort_values("fill_time").reset_index(drop=True)
@@ -92,13 +92,12 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
     days = amd.classify_days(df, amd.AMDParams())
     kinds = days.set_index("date")["kind"] if len(days) else pd.Series(dtype=object)   # no Asia session (ETFs)
     am_sign = tr["date"].map(kinds).map({"bull": 1, "bear": -1}).fillna(0)
-    london = tr["window"] == "london"
-    # London trades fill before the AMD label is known (manipulation runs to 05:00 + 60 min close-back).
+    # Fills before 06:00 NY come before the AMD label is known (manipulation runs to 05:00 + 60 min close-back).
+    london = pd.to_datetime(tr["fill_time"].astype(str)).map(lambda t: t.hour < 6).to_numpy()
     tr["amd_ok"] = london | (am_sign == tr["dir"])
     tr["amd_tag"] = np.where(london, "n/a", tr["date"].map(kinds).fillna("none"))
-    lost = (tr["net_r"] < 0).astype(int)
-    tr["no_prior_loss"] = lost.groupby(tr["date"]).cumsum().sub(lost).eq(0)
-    tr["not_london"], tr["not_am"], tr["not_pm"] = ~london, tr["window"] != "am", tr["window"] != "pm"
+    tr["no_prior_loss"] = no_prior_loss(tr)
+    tr["not_london"], tr["not_am"], tr["not_pm"] = (tr["session"] != x for x in ("london", "am", "pm"))
     tr["lesson"] = [_lesson(r) for r in tr.itertuples()]
     return tr
 
@@ -138,14 +137,23 @@ def learn(dev: dict[str, pd.DataFrame]) -> tuple[list[str], list[dict]]:
     return kept, rows
 
 
+def no_prior_loss(tr: pd.DataFrame) -> np.ndarray:
+    """True if no trade on the same date had already closed at a loss when this one filled."""
+    ft, et = pd.to_datetime(tr["fill_time"].astype(str), utc=True), pd.to_datetime(tr["exit_time"].astype(str), utc=True)
+    out = np.ones(len(tr), bool)
+    for _, idx in tr.groupby("date").indices.items():
+        for i in idx:
+            out[i] = not any(tr["net_r"].iat[k] < 0 and et.iat[k] <= ft.iat[i] for k in idx if k != i)
+    return out
+
+
 def apply(j: pd.DataFrame, rules: list[str]) -> pd.DataFrame:
     keep = np.ones(len(j), bool)
     for rule in rules:
         keep &= j[RULES[rule]].to_numpy()
     out = j[keep].copy()
     if "stop_after_daily_loss" in rules:   # recompute after the other filters: only taken trades count
-        lost = (out["net_r"] < 0).astype(int)
-        out = out[lost.groupby(out["date"]).cumsum().sub(lost).eq(0)]
+        out = out[no_prior_loss(out.reset_index(drop=True))]
     return out
 
 

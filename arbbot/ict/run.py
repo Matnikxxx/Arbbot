@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -169,6 +169,9 @@ def main(argv=None):
     if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
         for sym in [m["symbol"] for m in dc["symbols"]] if "symbols" in dc else [dc["symbol"]]:
             histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+    elif a.cmd == "daytrade":
+        from arbbot.ict import daytrade
+        print(daytrade.run(cfg))
     elif a.cmd == "cem":
         from arbbot.ict import cem
         print(cem.run(cfg))
