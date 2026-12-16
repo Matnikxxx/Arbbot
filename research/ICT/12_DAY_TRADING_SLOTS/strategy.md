@@ -39,6 +39,6 @@ longest losing streak 9; average win +3.7R, average loss -1.3R; median planned r
 | NSXUSD CFD | 2026-10-01 to 2026-11-13 | 19 | 37 | +5.4 | -3.6 |
 | SPXUSD CFD | 2026-10-01 to 2026-11-13 | 25 | 44 | +19.2 | -7.3 |
 | Both CFDs | 2026-10-01 to 2026-11-13 | 44 | 41 | +24.6 | -9.5 |
-| QQQ + SPY ETFs (11:00-16:00 slots only) | 2026-11-15 to 2026-12-15 | 9 | 44 | +6.95 | -4.1 |
+| QQQ + SPY ETFs (11:00-16:00 slots only) | 2026-11-15 to 2026-12-15 | 9 | 44 | +6.95 | -5.0 |
 
 HistData has no index CFD bars after 2026-11-13 (December not yet published), so the last month uses the ETF proxy.
