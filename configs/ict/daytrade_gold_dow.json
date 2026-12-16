@@ -1,0 +1,103 @@
+{
+  "label": "Frozen day-trading strategy s60_all_rr1.5 (rules unchanged) on two new markets requested by the user: gold (HistData XAUUSD CFD, assumed spread 0.35 USD) and the Dow via the DIA ETF (Twelve Data 1-minute, US session only so only the 11:00-16:00 slots trade; HistData has no Dow series; assumed spread 1 cent). Nothing tuned; +2 trials (cumulative ICT 106).",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "XAUUSD",
+        "assumed_spread": 0.35,
+        "price_range": [
+          1000,
+          10000
+        ]
+      },
+      {
+        "symbol": "DIA",
+        "source": "twelvedata",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      }
+    ],
+    "start": "2021-11-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2025-11-30"
+    ],
+    "holdout": [
+      "2025-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_trades_per_year": 150,
+    "min_break_even_cost_x": 2.0,
+    "min_t": 3.0,
+    "holdout_min_pooled_t": 2.0
+  },
+  "candidates": [
+    {
+      "name": "s60_killzones_rr1.5",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_killzones_rr2.0",
+      "slot": 60,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s60_all_rr1.5",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s60_all_rr2.0",
+      "slot": 60,
+      "hours": "all",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_killzones_rr1.5",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_killzones_rr2.0",
+      "slot": 30,
+      "hours": "killzones",
+      "rr_min": 2.0
+    },
+    {
+      "name": "s30_all_rr1.5",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 1.5
+    },
+    {
+      "name": "s30_all_rr2.0",
+      "slot": 30,
+      "hours": "all",
+      "rr_min": 2.0
+    }
+  ],
+  "frozen": {
+    "candidate": "s60_all_rr1.5",
+    "rules": []
+  }
+}

@@ -167,7 +167,8 @@ def main(argv=None):
     cfg = json.loads(Path(a.config).read_text())
     dc = cfg["data"]
     if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
-        for sym in [m["symbol"] for m in dc["symbols"]] if "symbols" in dc else [dc["symbol"]]:
+        for sym in ([m["symbol"] for m in dc["symbols"] if m.get("source", dc["source"]) == "histdata"]
+                    if "symbols" in dc else [dc["symbol"]]):
             try:
                 histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
             except RuntimeError as e:   # report and continue; the test step fails later if data is missing
