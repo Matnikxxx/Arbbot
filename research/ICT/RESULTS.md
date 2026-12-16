@@ -96,3 +96,17 @@ Limits: costs assumed (break-even about 3.8-6.5x on the CFD holdout); the holdou
 the CEM, whose trades are a subset of these; 104 trials in total; fills assume trade-through with no queue or
 latency, which matters more for many short-stop trades; one CFD vendor plus one ETF vendor; no live or paper
 record yet. Status: requires further research. Card: `12_DAY_TRADING_SLOTS/strategy.md`.
+
+## Run 5: frozen day-trading strategy on gold and the Dow (run 49771865783)
+
+Rules unchanged (`configs/ict/daytrade_gold_dow.json`); +2 trials, cumulative ICT 106. HistData has no Dow series,
+so the Dow uses the DIA ETF (Twelve Data, US session only, 11:00-16:00 slots). Gold: HistData XAUUSD CFD,
+assumed spread 0.35 USD; its timestamp convention was not probed (assumed NY local like NSXUSD).
+
+| Market | Dev 2021-12 to 2025-11 | Holdout 2025-12 to 2026-11 | 2026-10-01 to 11-13 |
+|---|---|---|---|
+| XAUUSD | 809 trades, +0.34R, +276R, t 3.6, max DD -64.8R, break-even cost 1.6x | 198, +0.97R, +192R, t 5.0, DD -10.6R | 30, +12.9R, DD -9.7R |
+| DIA | 326, +1.18R, +384R, t 5.9, DD -8.9R | 71, +0.43R, +31R, t 1.5, DD -10.9R | 11, +9.7R, DD -2.2R |
+
+Gold is profitable but fragile on development: a -65R drawdown and an edge that disappears at 1.6x the assumed
+spread. DIA holdout is positive but not significant (t 1.5).

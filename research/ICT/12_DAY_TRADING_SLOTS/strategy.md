@@ -29,6 +29,8 @@ Markets: Nasdaq-100 and S&P 500 index CFDs, 1-minute bars, New York time.
 | QQQ ETF (Twelve Data) | 2025-12 to 2026-12-15, US session only | 64 | +0.71 | +46 | 2.1 |
 | SPY ETF (Twelve Data) | same | 66 | +1.52 | +100 | 3.4 |
 
+Other markets (frozen rules): gold and Dow (DIA) in `../RESULTS.md` Run 5.
+
 Holdout: about 1.9 trades a day across the two indices; 11 of 12 months positive; worst drawdown -11.2R;
 longest losing streak 9; average win +3.7R, average loss -1.3R; median planned reward-to-risk 3.6.
 
