@@ -1,0 +1,44 @@
+{
+  "label": "probe: which HistData code serves the Dow (US30). Download only; no test.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "XAUUSD",
+        "assumed_spread": 1,
+        "price_range": [
+          1,
+          100000
+        ]
+      },
+      {
+        "symbol": "DJIUSD",
+        "assumed_spread": 1,
+        "price_range": [
+          1,
+          100000
+        ]
+      },
+      {
+        "symbol": "UDXUSD",
+        "assumed_spread": 1,
+        "price_range": [
+          1,
+          100000
+        ]
+      },
+      {
+        "symbol": "US30USD",
+        "assumed_spread": 1,
+        "price_range": [
+          1,
+          100000
+        ]
+      }
+    ],
+    "start": "2024-01-01",
+    "end": "2024-12-31",
+    "cache": "data/ict/probe",
+    "pause_seconds": 5.0
+  }
+}

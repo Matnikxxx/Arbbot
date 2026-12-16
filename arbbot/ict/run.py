@@ -168,7 +168,10 @@ def main(argv=None):
     dc = cfg["data"]
     if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
         for sym in [m["symbol"] for m in dc["symbols"]] if "symbols" in dc else [dc["symbol"]]:
-            histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+            try:
+                histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
+            except RuntimeError as e:   # report and continue; the test step fails later if data is missing
+                print(f"{sym}: download failed: {e}")
     elif a.cmd == "daytrade":
         from arbbot.ict import daytrade
         print(daytrade.run(cfg))
