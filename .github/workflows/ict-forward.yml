@@ -7,6 +7,9 @@ on:
       date:
         description: "New York trading date, YYYY-MM-DD"
         required: true
+      config:
+        description: "Forward-test config"
+        default: configs/ict/forward.json
 permissions:
   contents: read
 jobs:
@@ -21,8 +24,8 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       # The key is used only by the data client and is never printed.
-      - env: {DAY: "${{ inputs.date }}", TWELVE_DATA_API_KEY: "${{ secrets.TWELVE_DATA_API_KEY }}"}
+      - env: {DAY: "${{ inputs.date }}", CONFIG: "${{ inputs.config }}", TWELVE_DATA_API_KEY: "${{ secrets.TWELVE_DATA_API_KEY }}"}
         run: |
           echo "=== TRADES CSV ==="
-          python -m arbbot.ict.forward signals --date "$DAY"
+          python -m arbbot.ict.forward signals --date "$DAY" --config "$CONFIG"
           echo "=== END ==="

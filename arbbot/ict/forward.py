@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from arbbot.ict import cem, daytrade
+from arbbot.ict import cem, daytrade, dukascopy
 
 CFG = Path("configs/ict/forward.json")
 LEDGER = Path("forward/ledger.csv")
@@ -36,7 +36,13 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []
     for m in cfg["markets"]:
-        df = cem._twelvedata(m, dc)
+        if m.get("source") == "dukascopy":   # 24-hour index CFDs with measured bid/ask spread
+            cache = Path("data/ict/dukascopy")
+            # NY slots 01:00-16:00 fall inside UTC day d; UTC day d-1 is the ATR warm-up.
+            dukascopy.download(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, cfg.get("pause_seconds", 5.0))
+            df = dukascopy.load(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, m["divisor"], tuple(m["price_range"]))
+        else:
+            df = cem._twelvedata(m, dc)
         day_bars = df[df.index.tz_convert("America/New_York").date == d.date()]
         print(f"{m['name']}: {len(day_bars)} bars on {day}, "
               f"{day_bars.index.min().tz_convert('America/New_York') if len(day_bars) else '-'} to "
@@ -83,8 +89,9 @@ def main(argv=None):
     ap.add_argument("cmd", choices=["signals", "ledger"])
     ap.add_argument("arg", nargs="?")
     ap.add_argument("--date")
+    ap.add_argument("--config", default=str(CFG))
     a = ap.parse_args(argv)
-    cfg = json.loads(CFG.read_text())
+    cfg = json.loads(Path(a.config).read_text())
     if a.cmd == "signals":
         signals(a.date, cfg).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
     else:
