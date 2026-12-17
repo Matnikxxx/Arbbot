@@ -17,6 +17,6 @@ frozen day-trading strategy (`research/ICT/12_DAY_TRADING_SLOTS/strategy.md`, ru
 1. Run the `ict-forward` workflow with `date` = the New York trading date to check:
    `gh api -X POST repos/matnikxxx/arbbot/actions/workflows/ict-forward.yml/dispatches -f ref=claude/youthful-cray-ybro3d -f inputs[date]=YYYY-MM-DD`
 2. Copy the CSV between `=== TRADES CSV ===` and `=== END ===` from the job log to a scratch file.
-3. `python -m arbbot.ict.forward ledger <file>` appends the trades to `ledger.csv` and compounds the balance
-   (it refuses a date already booked). A day with no trades is recorded in `days.csv` with 0 trades.
+3. `python -m arbbot.ict.forward ledger <file> --date YYYY-MM-DD` appends the trades to `ledger.csv`,
+   compounds the balance and adds the day to `days.csv` (also with 0 trades). It refuses a date already booked.
 4. Commit `forward/` and report each entry, its result and the new balance.

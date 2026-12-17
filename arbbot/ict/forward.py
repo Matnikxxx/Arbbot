@@ -4,7 +4,7 @@ Simulation only: no orders. Kept apart from backtests (ledger in forward/). Rule
 configs/ict/daytrade.json (s60_all_rr1.5, no filters); markets and costs in configs/ict/forward.json.
 
   python -m arbbot.ict.forward signals --date YYYY-MM-DD > trades.csv   (needs TWELVE_DATA_API_KEY; GitHub)
-  python -m arbbot.ict.forward ledger trades.csv                        (local; updates forward/ledger.csv)
+  python -m arbbot.ict.forward ledger trades.csv --date YYYY-MM-DD      (local; updates forward/ledger.csv, days.csv)
 
 Balance: starts at the config's start_balance; each trade risks risk_pct of the balance at the time
 the trade is booked, trades booked in fill order. shortcut: overlapping trades are booked one after
@@ -23,6 +23,7 @@ from arbbot.ict import cem, daytrade
 
 CFG = Path("configs/ict/forward.json")
 LEDGER = Path("forward/ledger.csv")
+DAYS = Path("forward/days.csv")
 COLS = ["date", "market", "slot", "side", "fill_time", "entry", "stop", "target", "exit_time", "exit", "reason",
         "net_r", "risk_usd", "pnl_usd", "balance"]
 
@@ -45,13 +46,15 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     return pd.concat(out).sort_values("fill_time")
 
 
-def ledger(trades: pd.DataFrame, cfg: dict, path: Path = LEDGER) -> pd.DataFrame:
-    """Append one day's trades to the ledger and compound the balance. Refuses a day already booked."""
+def ledger(trades: pd.DataFrame, cfg: dict, day: str, path: Path = LEDGER, days_path: Path = DAYS) -> pd.DataFrame:
+    """Book one day's trades (possibly none): append to the ledger, compound the balance, add a days row.
+    Refuses a day already booked."""
     old = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLS)
-    days = set(trades["date"].astype(str))
-    if days & set(old["date"].astype(str)):
-        raise SystemExit(f"already booked: {sorted(days & set(old['date'].astype(str)))}")
-    bal = float(old["balance"].iloc[-1]) if len(old) else float(cfg["start_balance"])
+    dd = pd.read_csv(days_path) if days_path.exists() else pd.DataFrame(columns=["date", "trades", "day_pnl_usd", "balance"])
+    if day in set(dd["date"].astype(str)) | set(old["date"].astype(str)):
+        raise SystemExit(f"already booked: {day}")
+    trades = trades[trades["date"].astype(str) == day] if len(trades) else trades
+    bal0 = bal = float(dd["balance"].iloc[-1]) if len(dd) else float(cfg["start_balance"])
     rows = []
     for r in trades.sort_values("fill_time").itertuples():
         risk = bal * cfg["risk_pct"] / 100
@@ -65,6 +68,9 @@ def ledger(trades: pd.DataFrame, cfg: dict, path: Path = LEDGER) -> pd.DataFrame
     new = pd.concat([old, pd.DataFrame(rows, columns=COLS)]) if rows else old
     path.parent.mkdir(parents=True, exist_ok=True)
     new.to_csv(path, index=False)
+    dd = pd.concat([dd, pd.DataFrame([{"date": day, "trades": len(rows), "day_pnl_usd": round(bal - bal0, 2),
+                                         "balance": round(bal, 2)}])])
+    dd.to_csv(days_path, index=False)
     return pd.DataFrame(rows, columns=COLS)
 
 
@@ -78,7 +84,7 @@ def main(argv=None):
     if a.cmd == "signals":
         signals(a.date, cfg).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
     else:
-        print(ledger(pd.read_csv(a.arg), cfg).to_string(index=False))
+        print(ledger(pd.read_csv(a.arg), cfg, a.date).to_string(index=False))
 
 
 if __name__ == "__main__":

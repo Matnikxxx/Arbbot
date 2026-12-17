@@ -260,8 +260,10 @@ def test_forward_ledger_compounds_and_refuses_rebooking(tmp_path):
                        "dir": [1, -1], "fill_time": [t("11:05"), t("14:10")], "exit_time": [t("11:30"), t("14:40")],
                        "entry": [100.0, 50.0], "stop": [99.0, 51.0], "target": [103.0, 47.0], "exit": [103.0, 51.0],
                        "reason": ["target", "stop"], "net_r": [3.0, -1.0]})
-    p = tmp_path / "ledger.csv"
-    out = forward.ledger(tr, {"start_balance": 1000, "risk_pct": 1.0}, p)
+    p, dp, cfg = tmp_path / "ledger.csv", tmp_path / "days.csv", {"start_balance": 1000, "risk_pct": 1.0}
+    out = forward.ledger(tr, cfg, "2026-12-16", p, dp)
     assert out["balance"].tolist() == [1030.0, 1019.7]   # +3% of 1000, then -1% of 1030
     with pytest.raises(SystemExit):
-        forward.ledger(tr, {"start_balance": 1000, "risk_pct": 1.0}, p)
+        forward.ledger(tr, cfg, "2026-12-16", p, dp)
+    forward.ledger(tr.iloc[0:0], cfg, "2026-12-17", p, dp)    # no-trade day still recorded
+    assert pd.read_csv(dp)["balance"].tolist() == [1019.7, 1019.7]
