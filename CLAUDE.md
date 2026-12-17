@@ -72,7 +72,7 @@ results/ict/              ICT research outputs
 tests/pairs/, tests/statarb/, tests/ict/
 ```
 
-ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread.
+ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread. A daily forward test (simulation, no orders) of the frozen ICT day-trading strategy runs from `forward/`; follow `forward/README.md` and never change its rules mid-test.
 
 Rules:
 

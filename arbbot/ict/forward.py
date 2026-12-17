@@ -1,0 +1,85 @@
+"""Daily forward test of the frozen day-trading strategy (research/ICT/12_DAY_TRADING_SLOTS). [Experimental]
+
+Simulation only: no orders. Kept apart from backtests (ledger in forward/). Rules frozen in
+configs/ict/daytrade.json (s60_all_rr1.5, no filters); markets and costs in configs/ict/forward.json.
+
+  python -m arbbot.ict.forward signals --date YYYY-MM-DD > trades.csv   (needs TWELVE_DATA_API_KEY; GitHub)
+  python -m arbbot.ict.forward ledger trades.csv                        (local; updates forward/ledger.csv)
+
+Balance: starts at the config's start_balance; each trade risks risk_pct of the balance at the time
+the trade is booked, trades booked in fill order. shortcut: overlapping trades are booked one after
+another, not with the balance at their exact fill time; switch to an event queue if overlaps matter.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+from arbbot.ict import cem, daytrade
+
+CFG = Path("configs/ict/forward.json")
+LEDGER = Path("forward/ledger.csv")
+COLS = ["date", "market", "slot", "side", "fill_time", "entry", "stop", "target", "exit_time", "exit", "reason",
+        "net_r", "risk_usd", "pnl_usd", "balance"]
+
+
+def signals(day: str, cfg: dict) -> pd.DataFrame:
+    frozen = json.loads(Path("configs/ict/daytrade.json").read_text())["frozen"]
+    cand = next(c for c in json.loads(Path("configs/ict/daytrade.json").read_text())["candidates"] if c["name"] == frozen["candidate"])
+    w = daytrade.windows(cand["slot"], cand["hours"], cand["rr_min"])
+    d = pd.Timestamp(day)
+    dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
+    out = []
+    for m in cfg["markets"]:
+        df = cem._twelvedata(m, dc)
+        j = cem.journal(df, w, cfg["costs"])
+        if len(j):
+            j = cem.apply(j[j["date"] == d.date()], frozen["rules"])
+            out.append(j.assign(market=m["name"]))
+    if not out:
+        return pd.DataFrame(columns=["date", "market"])
+    return pd.concat(out).sort_values("fill_time")
+
+
+def ledger(trades: pd.DataFrame, cfg: dict, path: Path = LEDGER) -> pd.DataFrame:
+    """Append one day's trades to the ledger and compound the balance. Refuses a day already booked."""
+    old = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLS)
+    days = set(trades["date"].astype(str))
+    if days & set(old["date"].astype(str)):
+        raise SystemExit(f"already booked: {sorted(days & set(old['date'].astype(str)))}")
+    bal = float(old["balance"].iloc[-1]) if len(old) else float(cfg["start_balance"])
+    rows = []
+    for r in trades.sort_values("fill_time").itertuples():
+        risk = bal * cfg["risk_pct"] / 100
+        pnl = risk * r.net_r
+        bal += pnl
+        rows.append({"date": str(r.date), "market": r.market, "slot": r.window, "side": "long" if r.dir == 1 else "short",
+                     "fill_time": str(r.fill_time)[11:16], "entry": round(r.entry, 2), "stop": round(r.stop, 2),
+                     "target": round(r.target, 2), "exit_time": str(r.exit_time)[11:16], "exit": round(r.exit, 2),
+                     "reason": r.reason, "net_r": round(r.net_r, 2), "risk_usd": round(risk, 2),
+                     "pnl_usd": round(pnl, 2), "balance": round(bal, 2)})
+    new = pd.concat([old, pd.DataFrame(rows, columns=COLS)]) if rows else old
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new.to_csv(path, index=False)
+    return pd.DataFrame(rows, columns=COLS)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="arbbot.ict.forward")
+    ap.add_argument("cmd", choices=["signals", "ledger"])
+    ap.add_argument("arg", nargs="?")
+    ap.add_argument("--date")
+    a = ap.parse_args(argv)
+    cfg = json.loads(CFG.read_text())
+    if a.cmd == "signals":
+        signals(a.date, cfg).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
+    else:
+        print(ledger(pd.read_csv(a.arg), cfg).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

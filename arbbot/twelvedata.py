@@ -73,17 +73,20 @@ def _get(path, params, retries=4, _open=urllib.request.urlopen, credits=1):
         return body
 
 
-def fetch_prices(symbol, start=None, end=None, interval="1day", adjust="all", _open=urllib.request.urlopen):
+def fetch_prices(symbol, start=None, end=None, interval="1day", adjust="all", _open=urllib.request.urlopen, timezone=None):
     """OHLCV DataFrame for one symbol, ascending, DatetimeIndex.
 
     `adjust` is passed to Twelve Data unchanged (all | splits | dividends | none; vendor default
     is splits). What "all" includes is checked empirically by arbbot.quality.probe_adjustment.
-    Pages backwards by end_date when the range exceeds MAX_BARS.
+    Pages backwards by end_date when the range exceeds MAX_BARS. `timezone` (IANA name) is passed to
+    the vendor when given; otherwise times are in the exchange's zone (vendor default).
     """
     frames = []
     cur_end = end
     while True:
         params = {"symbol": symbol, "interval": interval, "outputsize": MAX_BARS, "order": "asc", "adjust": adjust}
+        if timezone:
+            params["timezone"] = timezone
         if start:
             params["start_date"] = start
         if cur_end:

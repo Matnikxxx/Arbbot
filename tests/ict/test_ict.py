@@ -251,3 +251,17 @@ def test_daytrade_windows_use_previous_slot_as_reference():
     assert w[0]["window"] == ["02:00", "02:30"] and w[0]["ref"] == ["01:30", "02:00"] and w[0]["min_ref_bars"] == 22
     assert {x["session"] for x in w} == {"london", "am", "pm"} and w[-1]["window"] == ["15:30", "16:00"]
     assert len(daytrade.windows(60, "all", 2.0)) == 15
+
+
+def test_forward_ledger_compounds_and_refuses_rebooking(tmp_path):
+    from arbbot.ict import forward
+    t = lambda s: pd.Timestamp(f"2026-12-16 {s}", tz=NY)
+    tr = pd.DataFrame({"date": [date(2026, 12, 16)] * 2, "market": ["A", "B"], "window": ["11:00", "14:00"],
+                       "dir": [1, -1], "fill_time": [t("11:05"), t("14:10")], "exit_time": [t("11:30"), t("14:40")],
+                       "entry": [100.0, 50.0], "stop": [99.0, 51.0], "target": [103.0, 47.0], "exit": [103.0, 51.0],
+                       "reason": ["target", "stop"], "net_r": [3.0, -1.0]})
+    p = tmp_path / "ledger.csv"
+    out = forward.ledger(tr, {"start_balance": 1000, "risk_pct": 1.0}, p)
+    assert out["balance"].tolist() == [1030.0, 1019.7]   # +3% of 1000, then -1% of 1030
+    with pytest.raises(SystemExit):
+        forward.ledger(tr, {"start_balance": 1000, "risk_pct": 1.0}, p)

@@ -1,0 +1,12 @@
+{
+  "label": "Daily forward test (simulation, no orders) of the frozen day-trading strategy s60_all_rr1.5, started 2026-12-17 at the user's request. Twelve Data 1-minute bars: QQQ (Nasdaq-100), SPY (S&P 500), DIA (US30/Dow) are US-session ETFs, so only the 11:00-16:00 NY slots can trade; XAU/USD (gold) trades all slots. Spreads assumed, not measured.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0},
+  "markets": [
+    {"name": "US100 (QQQ)", "symbol": "QQQ", "assumed_spread": 0.01, "price_range": [100, 2000]},
+    {"name": "US500 (SPY)", "symbol": "SPY", "assumed_spread": 0.01, "price_range": [100, 2000]},
+    {"name": "US30 (DIA)", "symbol": "DIA", "assumed_spread": 0.01, "price_range": [100, 2000]},
+    {"name": "GOLD (XAU/USD)", "symbol": "XAU/USD", "assumed_spread": 0.35, "price_range": [1000, 10000]}
+  ]
+}
