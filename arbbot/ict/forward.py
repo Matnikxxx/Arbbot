@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import urllib.request
 from pathlib import Path
 
 import pandas as pd
@@ -28,6 +29,24 @@ COLS = ["date", "market", "slot", "side", "fill_time", "entry", "stop", "target"
         "net_r", "risk_usd", "pnl_usd", "balance"]
 
 
+def _yahoo(m: dict, d: pd.Timestamp) -> pd.DataFrame:
+    """1-minute bars from Yahoo Finance's public chart endpoint (futures trade ~23 h/day; Yahoo keeps
+    1-minute history for about 30 days). Unofficial endpoint, no key; spread assumed."""
+    a = int(pd.Timestamp(d - pd.Timedelta(days=1), tz="UTC").timestamp())
+    b = int(pd.Timestamp(d + pd.Timedelta(days=1), tz="UTC").timestamp())
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{m['symbol']}?interval=1m&period1={a}&period2={b}"
+    req = urllib.request.Request(u, headers={"User-Agent": "arbbot-research/1.0 (daily forward test)"})
+    r = json.load(urllib.request.urlopen(req, timeout=60))["chart"]["result"][0]
+    q = r["indicators"]["quote"][0]
+    df = pd.DataFrame({k: q[k] for k in ("open", "high", "low", "close")},
+                      index=pd.to_datetime(r["timestamp"], unit="s", utc=True)).dropna()
+    med = float(df["close"].median())
+    if not m["price_range"][0] <= med <= m["price_range"][1]:
+        raise ValueError(f"{m['symbol']}: median price {med} outside {m['price_range']}")
+    df["spread"] = float(m["assumed_spread"])
+    return df
+
+
 def signals(day: str, cfg: dict) -> pd.DataFrame:
     frozen = json.loads(Path("configs/ict/daytrade.json").read_text())["frozen"]
     cand = next(c for c in json.loads(Path("configs/ict/daytrade.json").read_text())["candidates"] if c["name"] == frozen["candidate"])
@@ -36,7 +55,9 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []
     for m in cfg["markets"]:
-        if m.get("source") == "dukascopy":   # 24-hour index CFDs with measured bid/ask spread
+        if m.get("source") == "yahoo":
+            df = _yahoo(m, d)
+        elif m.get("source") == "dukascopy":   # 24-hour index CFDs with measured bid/ask spread
             cache = Path("data/ict/dukascopy")
             # NY slots 01:00-16:00 fall inside UTC day d; UTC day d-1 is the ATR warm-up.
             dukascopy.download(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, cfg.get("pause_seconds", 5.0))
