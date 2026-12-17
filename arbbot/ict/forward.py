@@ -37,6 +37,10 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     out = []
     for m in cfg["markets"]:
         df = cem._twelvedata(m, dc)
+        day_bars = df[df.index.tz_convert("America/New_York").date == d.date()]
+        print(f"{m['name']}: {len(day_bars)} bars on {day}, "
+              f"{day_bars.index.min().tz_convert('America/New_York') if len(day_bars) else '-'} to "
+              f"{day_bars.index.max().tz_convert('America/New_York') if len(day_bars) else '-'} NY", file=sys.stderr)
         j = cem.journal(df, w, cfg["costs"])
         if len(j):
             j = cem.apply(j[j["date"] == d.date()], frozen["rules"])
