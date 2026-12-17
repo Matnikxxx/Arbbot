@@ -1,12 +1,50 @@
 {
-  "label": "Daily forward test (simulation, no orders) of the frozen day-trading strategy s60_all_rr1.5, started 2026-12-17 at the user's request. Twelve Data 1-minute bars: QQQ (Nasdaq-100), SPY (S&P 500), DIA (US30/Dow) are US-session ETFs, so only the 11:00-16:00 NY slots can trade; XAU/USD (gold) trades all slots. Spreads assumed, not measured.",
+  "label": "Daily forward test (simulation, no orders) of the frozen day-trading strategy s60_all_rr1.5, started 2026-12-17 at the user's request. Twelve Data 1-minute bars: QQQ (Nasdaq-100), SPY (S&P 500), DIA (US30/Dow) are US-session ETFs, so only the 11:00-16:00 NY slots can trade; XAU/USD (gold) trades all slots. Spreads assumed, not measured. Change 2026-12-17 (user request, applies from the 2026-12-17 trading day; 2026-12-16 stays booked on the ETFs): US100/US500/US30 switch from the QQQ/SPY/DIA ETFs to Yahoo Finance 1-minute front-month futures NQ=F/ES=F/YM=F, which trade about 23 hours a day, so all 01:00-16:00 NY slots run as in the backtest. Strategy rules and risk unchanged. Assumed spreads: NQ 0.5, ES 0.25, YM 1.0 points. Yahoo's endpoint is unofficial (no key, no service guarantee); futures roll days can show a price jump.",
   "start_balance": 1000,
   "risk_pct": 1.0,
-  "costs": {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0},
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
   "markets": [
-    {"name": "US100 (QQQ)", "symbol": "QQQ", "assumed_spread": 0.01, "price_range": [100, 2000]},
-    {"name": "US500 (SPY)", "symbol": "SPY", "assumed_spread": 0.01, "price_range": [100, 2000]},
-    {"name": "US30 (DIA)", "symbol": "DIA", "assumed_spread": 0.01, "price_range": [100, 2000]},
-    {"name": "GOLD (XAU/USD)", "symbol": "XAU/USD", "assumed_spread": 0.35, "price_range": [1000, 10000]}
+    {
+      "name": "US100 (NQ=F)",
+      "source": "yahoo",
+      "symbol": "NQ=F",
+      "assumed_spread": 0.5,
+      "price_range": [
+        5000,
+        60000
+      ]
+    },
+    {
+      "name": "US500 (ES=F)",
+      "source": "yahoo",
+      "symbol": "ES=F",
+      "assumed_spread": 0.25,
+      "price_range": [
+        1000,
+        15000
+      ]
+    },
+    {
+      "name": "US30 (YM=F)",
+      "source": "yahoo",
+      "symbol": "YM=F",
+      "assumed_spread": 1.0,
+      "price_range": [
+        10000,
+        100000
+      ]
+    },
+    {
+      "name": "GOLD (XAU/USD)",
+      "symbol": "XAU/USD",
+      "assumed_spread": 0.35,
+      "price_range": [
+        1000,
+        10000
+      ]
+    }
   ]
 }
