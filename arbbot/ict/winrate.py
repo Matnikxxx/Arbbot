@@ -111,7 +111,7 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     tab = pd.DataFrame(rows)
     mk = [m["symbol"] for m in dc["symbols"]]
     sel = []
-    for v in cfg["variants"]:
+    for v in (cfg["variants"] if "development" in per else []):   # replays without a development period skip selection
         d = tab[(tab.variant == v["name"]) & (tab.period == "development")]
         ok = all((d["mean_r"] > 0) & (d["t"].fillna(0) >= cfg["selection"]["min_t"]))
         pooled = pd.concat([res[(v["name"], m, "development")] for m in mk])
