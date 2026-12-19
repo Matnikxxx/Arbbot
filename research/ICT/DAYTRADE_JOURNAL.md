@@ -389,3 +389,11 @@ Lessons:
 - Win rate is bought with R. Every variant that raised the win rate cut the mean R. The 70%+ variants (fixed 1R) lost money in 2018-2022 and earn a quarter of the base R since 2023.
 - Halfway partial plus breakeven is the only variant that kept a clearly positive edge on the indices in both periods (win rate about 56-60%, mean R about two thirds of base). Post hoc only on indices; not adopted, because the pre-registered rule required all three markets.
 - Skipping the first Friday (NFP) changed nothing material.
+
+## Halfway-partial replay, 2026-11-01 to 2026-12-18 (user request 2026-12-19), [Experimental]
+
+The frozen strategy is shelved (kept unchanged in `configs/ict/daytrade.json`). User asked to replay the halfway-partial exit (`tp_half_be`) on US100 and US500. Two data sources, because none covers the whole range:
+- HistData CFD bars (NSXUSD, SPXUSD) for November, published only to mid-month: NSX 5 trades, 5 wins, +8.1R; SPX 6 trades, 5 wins, +6.4R (frozen exit on the same trades: +6.5R and +3.9R). Run 50482590890.
+- Yahoo NQ=F / ES=F futures from 2026-11-23 (Yahoo keeps 1-minute bars about 30 days; 11-13 to 11-20 returned no data): US100 15 trades, 53% wins, +3.3R; US500 13 trades, 77% wins, +8.1R. Run 50482445991, config `configs/ict/forward_halfway.json`.
+- Gap with no data: about 2026-11-14 to 2026-11-20.
+Combined: 39 trades, 28 wins (72%), about +26R. Assumed spreads; sample far too small to confirm a win rate.
