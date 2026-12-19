@@ -424,3 +424,9 @@ Card `research/ICT/13_ICT_INDEX_GOLD/strategy.md`, config `configs/ict/ict_index
 - US30 2026-11-02 to 12-18 (run 50508619379): YM=F futures from 11-25 only (Yahoo): 12 trades, 41.7% wins, -1.5R. DIA ETF for the whole range (US session only): 17 trades, 52.9% wins, +15.8R.
 - DIA 2021-12 to 2026-11 (run 50508617207): halfway exit 397 trades, 55.4% wins, +0.94R mean, t 7.4; frozen exit 40.1% wins, +1.04R.
 - Last week 2026-12-14 to 12-18, all four markets (run 50508626711): 14 trades, 8 wins, +2.3R (US100 -1.7, US500 +5.6, US30 +0.4, gold -1.9).
+
+## Forex search (2026-12-19), [Experimental], +9 trials (cumulative ICT 126)
+
+Round 1 (`configs/ict/winrate_fx.json`, run 50516987514): four exits on EURUSD/GBPUSD/USDJPY/AUDUSD; none positive with t >= 2 on every pair in 2018-2022. Round 2 (`configs/ict/ict_filters_fx.json`, run 50518961089): EURUSD/GBPUSD with the halfway exit; forex kill zones adopted, SMT / daily bias / min-risk not. Result card: `research/ICT/14_ICT_FOREX/strategy.md`. Nov-Dec 2026 replay: 17 trades, 59% wins, +0.66R. HistData FX timestamps verified as New York time with DST (08:30 spike and 17:00 rollover in both seasons).
+
+US30 leg of the Index and Gold Strategy switched to DIA (US hours only) at the user's request after YM=F lost in the Nov-Dec check.
