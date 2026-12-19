@@ -69,6 +69,9 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
               f"{day_bars.index.min().tz_convert('America/New_York') if len(day_bars) else '-'} to "
               f"{day_bars.index.max().tz_convert('America/New_York') if len(day_bars) else '-'} NY", file=sys.stderr)
         j = cem.journal(df, w, cfg["costs"])
+        if len(j) and cfg.get("exit_variant"):   # alternative exit management (winrate.py), same entries
+            from arbbot.ict import winrate
+            j["net_r"] = winrate.variant_r(df, j, cfg["exit_variant"], cfg["costs"]["slippage_spread_mult_on_stops"])
         if len(j):
             j = cem.apply(j[j["date"] == d.date()], frozen["rules"])
             out.append(j.assign(market=m["name"]))
@@ -114,7 +117,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     if a.cmd == "signals":
-        signals(a.date, cfg).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
+        out = []
+        for day in a.date.split(","):   # comma-separated dates for a multi-day replay
+            try:
+                out.append(signals(day, cfg))
+            except Exception as e:   # e.g. Yahoo keeps 1-minute bars only ~30 days
+                print(f"{day}: no data ({type(e).__name__}: {e})", file=sys.stderr)
+        pd.concat(out).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
     else:
         print(ledger(pd.read_csv(a.arg), cfg, a.date).to_string(index=False))
 

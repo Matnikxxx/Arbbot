@@ -1,0 +1,36 @@
+{
+  "label": "Shelved alternative to the frozen strategy (user request 2026-12-19): same s60_all_rr1.5 entries on US100/US500 futures, exit = close half halfway to the target, stop to entry plus one spread, rest to target (winrate.py tp_half_be). [Experimental]; did not pass the pre-registered win-rate study rule (gold failed); indices only.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "US100 (NQ=F)",
+      "source": "yahoo",
+      "symbol": "NQ=F",
+      "assumed_spread": 0.5,
+      "price_range": [
+        5000,
+        60000
+      ]
+    },
+    {
+      "name": "US500 (ES=F)",
+      "source": "yahoo",
+      "symbol": "ES=F",
+      "assumed_spread": 0.25,
+      "price_range": [
+        1000,
+        15000
+      ]
+    }
+  ],
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  }
+}
