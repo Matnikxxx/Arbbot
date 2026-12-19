@@ -83,6 +83,9 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
         if len(j) and cfg.get("exit_variant"):   # alternative exit management (winrate.py), same entries
             from arbbot.ict import winrate
             j["net_r"] = winrate.variant_r(df, j, cfg["exit_variant"], cfg["costs"]["slippage_spread_mult_on_stops"])
+        if len(j) and cfg.get("learned_rules"):   # rules adopted by winrate.run_learn
+            from arbbot.ict import winrate
+            j = j[winrate.features(j)[cfg["learned_rules"]].all(axis=1)]
         if len(j):
             j = cem.apply(j[j["date"] == d.date()], frozen["rules"])
             out.append(j.assign(market=m["name"]))

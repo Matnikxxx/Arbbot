@@ -335,3 +335,93 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
+
+
+# ---- learn from losses (forex round 4, pre-registered 2026-12-19) ----
+
+def features(j: pd.DataFrame) -> pd.DataFrame:
+    """Pre-trade rule columns (True = keep). Uses only what is known when the order is placed."""
+    ft = pd.to_datetime(j["fill_time"].astype(str), utc=True).dt.tz_convert(NY)
+    m, wd = ft.dt.hour * 60 + ft.dt.minute, ft.dt.weekday
+    f = pd.DataFrame(index=j.index)
+    f["risk_3sp"] = j["risk"] >= 3 * j["spread_in"]
+    f["risk_5sp"] = j["risk"] >= 5 * j["spread_in"]
+    f["daily_bias"] = j["bias_ok"].astype(bool)
+    f["premium_discount"] = j["pd_ok"].astype(bool)
+    f["ob_overlap"] = j["ob_ok"].astype(bool)
+    f["amd"] = j["amd_ok"].astype(bool)
+    f["no_monday"] = wd != 0
+    f["no_friday"] = wd != 4
+    f["fx_killzones"] = ((m >= 120) & (m < 300)) | ((m >= 420) & (m < 600))
+    f["rr_ge_2"] = j["planned_rr"] >= 2.0
+    return f
+
+
+def run_learn(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
+    from arbbot.ict.run import _years
+    dc = cfg["data"]
+    h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:6]
+    out = out_root / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-learn-{h}"
+    out.mkdir(parents=True)
+    per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
+    w = daytrade.windows(60, "all", cfg["rr_min"])
+    J = {}
+    for m in dc["symbols"]:
+        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+        j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
+        j["net_r"] = variant_r(df, j, cfg["exit"], cfg["costs"]["slippage_spread_mult_on_stops"])
+        J[m["symbol"]] = pd.concat([j, features(j)], axis=1)
+        J[m["symbol"]].drop(columns=["fill_pos", "exit_pos", "order_pos"]).to_csv(out / f"journal_{m['symbol']}.csv", index=False)
+
+    def part(j, k):
+        return j[(j["date"] >= per[k][0]) & (j["date"] <= per[k][1])]
+
+    def st(r):
+        n = len(r)
+        return {"n": n, "win": round(float((r > 0).mean()), 3) if n else None, "mean_r": round(float(r.mean()), 3) if n else None,
+                "total_r": round(float(r.sum()), 1), "t": round(float(r.mean() / r.std(ddof=1) * np.sqrt(n)), 2) if n > 2 else None}
+
+    lessons, adopted = [], []
+    for f in cfg["rules"]:
+        row, ok = {"rule": f}, True
+        for s, j in J.items():
+            d = part(j, "development")
+            rem, kept = d[~d[f]]["net_r"], d[d[f]]["net_r"]
+            row[s] = {"removed_n": len(rem), "removed_mean_r": round(float(rem.mean()), 3) if len(rem) else None,
+                      "kept_win": round(float((kept > 0).mean()), 3) if len(kept) else None}
+            ok &= bool(len(rem) >= cfg["min_removed"] and rem.mean() < 0 and (kept > 0).mean() >= (d["net_r"] > 0).mean())
+        row["adopted"] = ok
+        lessons.append(row)
+        if ok:
+            adopted.append(f)
+    rows, pairs, yearly = [], [], []
+    for s, j in J.items():
+        jj = j[j[adopted].all(axis=1)] if adopted else j
+        for name, x in (("all trades", j), ("learned rules", jj)):
+            for k in per:
+                rows.append({"variant": name, "market": s, "period": k, **st(part(x, k)["net_r"])})
+        d = st(part(jj, "development")["net_r"])
+        if d["n"] > 2 and d["mean_r"] > 0 and d["t"] >= cfg["min_t"]:
+            pairs.append(s)
+            for y, g in jj.groupby(pd.to_datetime(jj["date"]).dt.year):
+                yearly.append({"market": s, "year": int(y), **st(g["net_r"])})
+    pooled = []
+    if pairs:
+        allj = pd.concat([J[s][J[s][adopted].all(axis=1)] if adopted else J[s] for s in pairs])
+        pooled = [{"period": k, **st(part(allj, k)["net_r"])} for k in per]
+    summary = {"label": cfg["label"], "lessons": lessons, "adopted": adopted, "pairs": pairs, "pooled": pooled, "table": rows, "yearly": yearly}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    syms = list(J)
+    L = ["# Learn from losses", "", "Experimental. HistData CFD, assumed spreads, net R.", "", "## Lessons (2018-2022): removed trades' mean R by pair", "",
+         "| Rule | " + " | ".join(syms) + " | Adopted |", "|---" * (len(syms) + 2) + "|"]
+    L += [f"| {r['rule']} | " + " | ".join(f"{r[s]['removed_n']} / {r[s]['removed_mean_r']}" for s in syms) + f" | {r['adopted']} |" for r in lessons]
+    L += ["", f"Adopted: {adopted}", f"Pairs passing 2018-2022 with the learned rules: {pairs}", "",
+          "## Chosen pairs pooled", "", "| Period | Trades | Win% | Mean R | Total R | t |", "|---|---|---|---|---|---|"]
+    L += [f"| {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} |" for r in pooled]
+    L += ["", "## By pair", "", "| Variant | Market | Period | Trades | Win% | Mean R | Total R | t |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r['variant']} | {r['market']} | {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} |" for r in rows]
+    L += ["", "## Chosen pairs by year", "", "| Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|"]
+    L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    return out

@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -173,6 +173,9 @@ def main(argv=None):
                 histdata.download(sym, _years(dc), Path(dc["cache"]), dc["pause_seconds"])
             except RuntimeError as e:   # report and continue; the test step fails later if data is missing
                 print(f"{sym}: download failed: {e}")
+    elif a.cmd == "learn":
+        from arbbot.ict import winrate
+        print(winrate.run_learn(cfg))
     elif a.cmd == "grid":
         from arbbot.ict import winrate
         print(winrate.run_grid(cfg))
