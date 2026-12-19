@@ -1,0 +1,161 @@
+{
+  "label": "Forex round 3, pre-registered 2026-12-19 before any result, after the user rejected round 2 (EURUSD/GBPUSD hourly kill-zone model: 2023-2026 mean +0.27R, 60% wins). Hypothesis [Experimental]: ICT session raids with larger reference ranges, so stops are wider in pips and costs matter less. Window sets: LN1 = London raid of the midnight-02:00 range (window 02-05) + New York raid of the London range 02:00-07:00 (window 07-10), exit 12:00 (mentorship Ep 8, Ep 21: no holds past lunch); LN2 = London raid + New York raid of the midnight-08:30 range (window 08:30-11, Ep 2/3/19), exit 12:00. x min RR {1.5, 2.0} x exit {frozen full target, halfway partial + breakeven}. Selection on 2018-2022 only: pair eligible if mean R > 0 and t >= 2; candidate needs >= 2 eligible pairs and pooled win rate >= 55%; choose highest pooled t. 2023-2026-11 read once. Beat-the-incumbent check (reported, not used for selection): 2023-2026 pooled mean R above +0.27. +8 trials, cumulative ICT 134.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "EURUSD",
+        "assumed_spread": 0.0001,
+        "price_range": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "symbol": "GBPUSD",
+        "assumed_spread": 0.00015,
+        "price_range": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "symbol": "USDJPY",
+        "assumed_spread": 0.012,
+        "price_range": [
+          80,
+          200
+        ]
+      },
+      {
+        "symbol": "AUDUSD",
+        "assumed_spread": 0.00012,
+        "price_range": [
+          0.5,
+          1.1
+        ]
+      }
+    ],
+    "start": "2017-12-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "recent": [
+      "2023-01-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "window_sets": {
+    "LN1": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "02:00",
+        "07:00",
+        "07:00",
+        "10:00",
+        "12:00"
+      ]
+    ],
+    "LN2": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "00:00",
+        "08:30",
+        "08:30",
+        "11:00",
+        "12:00"
+      ]
+    ]
+  },
+  "exits": {
+    "half": {
+      "tp1": "half",
+      "part": 0.5
+    }
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_pairs": 2,
+    "min_win": 0.55
+  },
+  "candidates": [
+    {
+      "name": "LN1_rr1.5_base",
+      "windows": "LN1",
+      "rr": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "LN1_rr1.5_half",
+      "windows": "LN1",
+      "rr": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "LN1_rr2.0_base",
+      "windows": "LN1",
+      "rr": 2.0,
+      "exit": "base"
+    },
+    {
+      "name": "LN1_rr2.0_half",
+      "windows": "LN1",
+      "rr": 2.0,
+      "exit": "half"
+    },
+    {
+      "name": "LN2_rr1.5_base",
+      "windows": "LN2",
+      "rr": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "LN2_rr1.5_half",
+      "windows": "LN2",
+      "rr": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "LN2_rr2.0_base",
+      "windows": "LN2",
+      "rr": 2.0,
+      "exit": "base"
+    },
+    {
+      "name": "LN2_rr2.0_half",
+      "windows": "LN2",
+      "rr": 2.0,
+      "exit": "half"
+    }
+  ]
+}

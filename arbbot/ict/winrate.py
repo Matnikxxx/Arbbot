@@ -252,3 +252,86 @@ def run_filters(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
+
+
+# ---- session-range grid (forex round 3, pre-registered 2026-12-19) ----
+
+def _session_windows(spec: list, rr: float) -> list:
+    """spec rows: [name, ref_start, ref_end, win_start, win_end, exit]."""
+    out = []
+    for name, rs, re_, ws, we, ex in spec:
+        ref_min = (int(re_[:2]) * 60 + int(re_[3:])) - (int(rs[:2]) * 60 + int(rs[3:]))
+        out.append({"name": name, "ref": [rs, re_], "window": [ws, we], "exit": ex, "rr_min": rr,
+                    "min_ref_bars": int(0.75 * ref_min), "session": name})
+    return out
+
+
+def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
+    """Candidates = session-window set x minimum RR x exit. Selection on the development period only:
+    a pair is eligible for a candidate if mean R > 0 and t >= min_t there; a candidate needs >= min_pairs
+    eligible pairs and a pooled win rate >= min_win; choose the highest pooled t over its eligible pairs."""
+    from arbbot.ict.run import _years
+    dc = cfg["data"]
+    h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:6]
+    out = out_root / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-grid-{h}"
+    out.mkdir(parents=True)
+    per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
+    slip = cfg["costs"]["slippage_spread_mult_on_stops"]
+    dfs = {}
+    for m in dc["symbols"]:
+        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        dfs[m["symbol"]] = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+
+    def st(r):
+        n = len(r)
+        return {"n": n, "win": round(float((r > 0).mean()), 3) if n else None, "mean_r": round(float(r.mean()), 3) if n else None,
+                "total_r": round(float(r.sum()), 1), "t": round(float(r.mean() / r.std(ddof=1) * np.sqrt(n)), 2) if n > 2 else None,
+                "avg_win": round(float(r[r > 0].mean()), 2) if (r > 0).any() else None,
+                "avg_loss": round(float(r[r <= 0].mean()), 2) if (r <= 0).any() else None}
+
+    R, rows = {}, []
+    for c in cfg["candidates"]:
+        w = _session_windows(cfg["window_sets"][c["windows"]], c["rr"])
+        for s, df in dfs.items():
+            j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
+            if c["exit"] != "base":
+                j["net_r"] = variant_r(df, j, cfg["exits"][c["exit"]], slip)
+            R[(c["name"], s)] = j[["date", "window", "net_r"]]
+            for k, (a, b) in per.items():
+                rows.append({"candidate": c["name"], "market": s, "period": k, **st(j[(j["date"] >= a) & (j["date"] <= b)]["net_r"])})
+    tab = pd.DataFrame(rows)
+    sel, sc = cfg["selection"], []
+    for c in cfg["candidates"]:
+        d = tab[(tab.candidate == c["name"]) & (tab.period == "development")]
+        pairs = d[(d["mean_r"] > 0) & (d["t"].fillna(0) >= sel["min_t"])]["market"].tolist()
+        pooled = pd.concat([R[(c["name"], s)] for s in pairs]) if pairs else pd.DataFrame(columns=["date", "net_r"])
+        a, b = per["development"]
+        x = pooled[(pooled["date"] >= a) & (pooled["date"] <= b)]["net_r"] if len(pooled) else pd.Series(dtype=float)
+        s_ = st(x)
+        ok = len(pairs) >= sel["min_pairs"] and (s_["win"] or 0) >= sel["min_win"]
+        sc.append({"candidate": c["name"], "pairs": pairs, "eligible": ok, **{f"dev_{k}": v for k, v in s_.items()}})
+    el = [x for x in sc if x["eligible"]]
+    chosen = max(el, key=lambda x: x["dev_t"])["candidate"] if el else None
+    yearly, pooled_rows = [], []
+    if chosen:
+        pairs = next(x["pairs"] for x in sc if x["candidate"] == chosen)
+        for s in pairs:
+            j = R[(chosen, s)]
+            for y, g in j.groupby(pd.to_datetime(j["date"]).dt.year):
+                yearly.append({"market": s, "year": int(y), **st(g["net_r"])})
+        allj = pd.concat([R[(chosen, s)] for s in pairs])
+        for k, (a, b) in per.items():
+            pooled_rows.append({"period": k, **st(allj[(allj["date"] >= a) & (allj["date"] <= b)]["net_r"])})
+    summary = {"label": cfg["label"], "selection": sc, "chosen": chosen, "pooled_chosen": pooled_rows, "table": rows, "yearly": yearly}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    L = ["# Session-range grid", "", "Experimental. HistData CFD, assumed spreads, net R.", "", "## Selection (development only)", "",
+         "| Candidate | Eligible pairs | Eligible | Dev trades | Dev win% | Dev mean R | Dev t |", "|---|---|---|---|---|---|---|"]
+    L += [f"| {x['candidate']} | {','.join(x['pairs'])} | {x['eligible']} | {x['dev_n']} | {100*(x['dev_win'] or 0):.1f} | {x['dev_mean_r']} | {x['dev_t']} |" for x in sc]
+    L += ["", f"Chosen: {chosen}", "", "## Chosen, pooled over its pairs", "", "| Period | Trades | Win% | Mean R | Total R | t | Avg win | Avg loss |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} | {r['avg_win']} | {r['avg_loss']} |" for r in pooled_rows]
+    L += ["", "## All candidates by pair", "", "| Candidate | Market | Period | Trades | Win% | Mean R | Total R | t |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r['candidate']} | {r['market']} | {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} |" for r in rows]
+    L += ["", "## Chosen by year", "", "| Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|"]
+    L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    return out
