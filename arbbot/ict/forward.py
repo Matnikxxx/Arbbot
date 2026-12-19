@@ -65,7 +65,7 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     w = daytrade.windows(cand["slot"], cand["hours"], cand["rr_min"])
     if cfg.get("session_windows"):   # a strategy with its own session windows (winrate.run_grid)
         from arbbot.ict import winrate
-        w = winrate._session_windows(cfg["session_windows"], cfg["rr_min"])
+        w = winrate._session_windows(cfg["session_windows"], cfg["rr_min"], cfg.get("bar_minutes", 1))
     d = pd.Timestamp(day)
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []
@@ -75,6 +75,9 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
         except Exception as e:   # one market without data must not drop the others
             print(f"{m['name']}: no data on {day} ({type(e).__name__}: {e})", file=sys.stderr)
             continue
+        if cfg.get("bar_minutes", 1) > 1:
+            from arbbot.ict import winrate
+            df = winrate.resample(df, cfg["bar_minutes"])
         day_bars = df[df.index.tz_convert("America/New_York").date == d.date()]
         print(f"{m['name']}: {len(day_bars)} bars on {day}, "
               f"{day_bars.index.min().tz_convert('America/New_York') if len(day_bars) else '-'} to "

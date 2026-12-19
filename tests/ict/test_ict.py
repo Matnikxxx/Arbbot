@@ -289,3 +289,13 @@ def test_winrate_manage_keep_initial_stop():
     h, l, c = np.array([100.2, 101.2, 100.5]), np.array([99.5, 100.4, 98.9]), np.array([100, 101, 99])
     # half at +1R, initial stop kept: the rest stops at 99 (-1R) -> 0.5 - 0.5 = 0
     assert winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, 101.0, 0.5, 1.0, be=False) == pytest.approx(0.0)
+
+
+def test_winrate_resample_5m():
+    import numpy as np
+    from arbbot.ict import winrate
+    idx = pd.date_range("2024-01-02 14:00", periods=10, freq="1min", tz="UTC")
+    df = pd.DataFrame({"open": np.arange(10.0), "high": np.arange(10.0) + 1, "low": np.arange(10.0) - 1,
+                       "close": np.arange(10.0) + 0.5, "spread": 0.1}, index=idx)
+    r = winrate.resample(df, 5)
+    assert len(r) == 2 and r["open"].iloc[1] == 5 and r["high"].iloc[0] == 5 and r["low"].iloc[1] == 4 and r["close"].iloc[0] == 4.5

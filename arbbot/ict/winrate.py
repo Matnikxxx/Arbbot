@@ -256,13 +256,22 @@ def run_filters(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
 
 # ---- session-range grid (forex round 3, pre-registered 2026-12-19) ----
 
-def _session_windows(spec: list, rr: float) -> list:
+def resample(df: pd.DataFrame, minutes: int) -> pd.DataFrame:
+    """1-minute bars to N-minute bars (left-labelled); spread = the bar's maximum."""
+    if minutes <= 1:
+        return df
+    r = df.resample(f"{minutes}min", label="left", closed="left")
+    return pd.DataFrame({"open": r["open"].first(), "high": r["high"].max(), "low": r["low"].min(),
+                         "close": r["close"].last(), "spread": r["spread"].max()}).dropna()
+
+
+def _session_windows(spec: list, rr: float, bar_minutes: int = 1) -> list:
     """spec rows: [name, ref_start, ref_end, win_start, win_end, exit]."""
     out = []
     for name, rs, re_, ws, we, ex in spec:
         ref_min = (int(re_[:2]) * 60 + int(re_[3:])) - (int(rs[:2]) * 60 + int(rs[3:]))
         out.append({"name": name, "ref": [rs, re_], "window": [ws, we], "exit": ex, "rr_min": rr,
-                    "min_ref_bars": int(0.75 * ref_min), "session": name})
+                    "min_ref_bars": int(0.75 * ref_min / bar_minutes), "session": name})
     return out
 
 
@@ -280,7 +289,8 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     dfs = {}
     for m in dc["symbols"]:
         df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
-        dfs[m["symbol"]] = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+        df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+        dfs[m["symbol"]] = resample(df, cfg.get("bar_minutes", 1))
 
     def st(r):
         n = len(r)
@@ -291,7 +301,7 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
 
     R, rows = {}, []
     for c in cfg["candidates"]:
-        w = _session_windows(cfg["window_sets"][c["windows"]], c["rr"])
+        w = _session_windows(cfg["window_sets"][c["windows"]], c["rr"], cfg.get("bar_minutes", 1))
         for s, df in dfs.items():
             j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
             if c["exit"] != "base":
