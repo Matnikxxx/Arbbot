@@ -1,0 +1,81 @@
+{
+  "label": "Win-rate study, pre-registered 2026-12-19 before any result: exit-management variants from the SMC guide on the frozen day-trading entries (s60_all_rr1.5). Selection on 2018-2022; 2023-2026-11 reported once (already seen for the base strategy, so not clean). +5 trials, cumulative ICT 111.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      },
+      {
+        "symbol": "XAUUSD",
+        "assumed_spread": 0.35,
+        "price_range": [
+          1000,
+          10000
+        ]
+      }
+    ],
+    "start": "2017-12-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "recent": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_t": 3.0
+  },
+  "variants": [
+    {
+      "name": "base",
+      "tp1": null,
+      "part": 0.0
+    },
+    {
+      "name": "tp1r_be",
+      "tp1": "1r",
+      "part": 0.5
+    },
+    {
+      "name": "tp_half_be",
+      "tp1": "half",
+      "part": 0.5
+    },
+    {
+      "name": "fixed_1r",
+      "tp1": "1r",
+      "part": 1.0
+    },
+    {
+      "name": "tp1r_be_nonfp",
+      "tp1": "1r",
+      "part": 0.5,
+      "skip_nfp": true
+    }
+  ]
+}

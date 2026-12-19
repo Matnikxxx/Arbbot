@@ -267,3 +267,17 @@ def test_forward_ledger_compounds_and_refuses_rebooking(tmp_path):
         forward.ledger(tr, cfg, "2026-12-16", p, dp)
     forward.ledger(tr.iloc[0:0], cfg, "2026-12-17", p, dp)    # no-trade day still recorded
     assert pd.read_csv(dp)["balance"].tolist() == [1019.7, 1019.7]
+
+
+def test_winrate_manage_partial_then_breakeven():
+    import numpy as np
+    from arbbot.ict import winrate
+    # entry 100, stop 99 (risk 1), target 103, no spread. Bar 1 reaches +1R, bar 2 falls back to entry.
+    h, l, c = np.array([100.2, 101.2, 100.5]), np.array([99.5, 100.4, 99.9]), np.array([100, 101, 100])
+    r = winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, 101.0, 0.5, 1.0)
+    assert r == pytest.approx(0.5)            # half banked at +1R, rest stopped at breakeven
+    r = winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, 101.0, 1.0, 1.0)
+    assert r == pytest.approx(1.0)            # fixed 1R
+    r = winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, None, 0.0, 1.0)
+    assert r == pytest.approx(0.0)            # base: time exit at the last close (100)
+    assert winrate.first_friday("2026-11-06") and not winrate.first_friday("2026-11-13")
