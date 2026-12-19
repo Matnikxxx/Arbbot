@@ -1,0 +1,50 @@
+{
+  "label": "ICT Index and Gold Strategy exit (tp_half_be) vs frozen exit on the DIA ETF (US30 proxy; HistData has no Dow series), Twelve Data 1-minute, 2021-12 to 2026-11, by year. Replay at the user's request, not a selection.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "DIA",
+        "source": "twelvedata",
+        "assumed_spread": 0.01,
+        "price_range": [
+          100,
+          2000
+        ]
+      }
+    ],
+    "start": "2021-11-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "all": [
+      "2021-12-01",
+      "2026-11-30"
+    ],
+    "recent_2023_on": [
+      "2023-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_t": 3.0
+  },
+  "variants": [
+    {
+      "name": "base",
+      "tp1": null,
+      "part": 0.0
+    },
+    {
+      "name": "tp_half_be",
+      "tp1": "half",
+      "part": 0.5
+    }
+  ]
+}

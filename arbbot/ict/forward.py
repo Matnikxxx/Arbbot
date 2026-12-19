@@ -47,6 +47,18 @@ def _yahoo(m: dict, d: pd.Timestamp) -> pd.DataFrame:
     return df
 
 
+def _load(m: dict, d: pd.Timestamp, dc: dict, cfg: dict) -> pd.DataFrame:
+    if m.get("source") == "yahoo":
+        return _yahoo(m, d)
+    elif m.get("source") == "dukascopy":   # 24-hour index CFDs with measured bid/ask spread
+        cache = Path("data/ict/dukascopy")
+        # NY slots 01:00-16:00 fall inside UTC day d; UTC day d-1 is the ATR warm-up.
+        dukascopy.download(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, cfg.get("pause_seconds", 5.0))
+        return dukascopy.load(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, m["divisor"], tuple(m["price_range"]))
+    else:
+        return cem._twelvedata(m, dc)
+
+
 def signals(day: str, cfg: dict) -> pd.DataFrame:
     frozen = json.loads(Path("configs/ict/daytrade.json").read_text())["frozen"]
     cand = next(c for c in json.loads(Path("configs/ict/daytrade.json").read_text())["candidates"] if c["name"] == frozen["candidate"])
@@ -55,15 +67,11 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []
     for m in cfg["markets"]:
-        if m.get("source") == "yahoo":
-            df = _yahoo(m, d)
-        elif m.get("source") == "dukascopy":   # 24-hour index CFDs with measured bid/ask spread
-            cache = Path("data/ict/dukascopy")
-            # NY slots 01:00-16:00 fall inside UTC day d; UTC day d-1 is the ATR warm-up.
-            dukascopy.download(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, cfg.get("pause_seconds", 5.0))
-            df = dukascopy.load(m["symbol"], (d - pd.Timedelta(days=1)).date(), d.date(), cache, m["divisor"], tuple(m["price_range"]))
-        else:
-            df = cem._twelvedata(m, dc)
+        try:
+            df = _load(m, d, dc, cfg)
+        except Exception as e:   # one market without data must not drop the others
+            print(f"{m['name']}: no data on {day} ({type(e).__name__}: {e})", file=sys.stderr)
+            continue
         day_bars = df[df.index.tz_convert("America/New_York").date == d.date()]
         print(f"{m['name']}: {len(day_bars)} bars on {day}, "
               f"{day_bars.index.min().tz_convert('America/New_York') if len(day_bars) else '-'} to "

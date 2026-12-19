@@ -1,0 +1,36 @@
+{
+  "label": "US30 check of the ICT Index and Gold Strategy: YM=F futures (Yahoo, about 30 days of 1-minute bars) and the DIA ETF (Twelve Data, US session only, so only 10:00-16:00 slots can trade).",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "US30 (YM=F)",
+      "source": "yahoo",
+      "symbol": "YM=F",
+      "assumed_spread": 1.0,
+      "price_range": [
+        10000,
+        100000
+      ]
+    },
+    {
+      "name": "US30 proxy (DIA)",
+      "source": "twelvedata",
+      "symbol": "DIA",
+      "assumed_spread": 0.01,
+      "price_range": [
+        100,
+        2000
+      ]
+    }
+  ],
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  }
+}

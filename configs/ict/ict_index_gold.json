@@ -1,0 +1,55 @@
+{
+  "label": "ICT Index and Gold Strategy (saved 2026-12-19 at the user's request). Entries: frozen day-trading model s60_all_rr1.5 (configs/ict/daytrade.json). Exit: close half halfway to the target, move the stop to entry plus one spread, rest to the target (tp_half_be). Markets: US100 (NQ=F), US500 (ES=F), US30 (YM=F) futures from Yahoo, gold (XAU/USD) from Twelve Data. [Experimental]; assumed spreads. See research/ICT/13_ICT_INDEX_GOLD/strategy.md.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "US100 (NQ=F)",
+      "source": "yahoo",
+      "symbol": "NQ=F",
+      "assumed_spread": 0.5,
+      "price_range": [
+        5000,
+        60000
+      ]
+    },
+    {
+      "name": "US500 (ES=F)",
+      "source": "yahoo",
+      "symbol": "ES=F",
+      "assumed_spread": 0.25,
+      "price_range": [
+        1000,
+        15000
+      ]
+    },
+    {
+      "name": "US30 (YM=F)",
+      "source": "yahoo",
+      "symbol": "YM=F",
+      "assumed_spread": 1.0,
+      "price_range": [
+        10000,
+        100000
+      ]
+    },
+    {
+      "name": "GOLD (XAU/USD)",
+      "symbol": "XAU/USD",
+      "assumed_spread": 0.35,
+      "price_range": [
+        1000,
+        10000
+      ]
+    }
+  ],
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  }
+}
