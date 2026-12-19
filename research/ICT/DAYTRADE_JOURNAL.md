@@ -366,3 +366,26 @@ Times New York. Lesson = which course checks a losing trade failed (informationa
 | 358 | 2026-11-12 | NSX | 01:00 | short | 01:30 | 28098.62 | 28128.05 | 28031.56 | stop | -1.10 | +333.2 | loss (stop): against daily bias, wrong half of range, RR below 3 |
 | 359 | 2026-11-12 | SPX | 03:00 | short | 03:16 | 7585.88 | 7589.00 | 7579.12 | stop | -1.32 | +331.9 | loss (stop): against daily bias, wrong half of range, RR below 3 |
 | 360 | 2026-11-12 | NSX | 07:00 | long | 07:04 | 28122.67 | 28094.01 | 28167.54 | target | +1.51 | +333.4 | win |
+
+## Win-rate study (2026-12-19), [Experimental], +5 trials (cumulative ICT 111)
+
+The user asked for a 65-80% win rate. Pre-registered in `configs/ict/winrate.json` before any result: five exit-management variants from the SMC guide (MATI Trader, 50% take-profit rule with the stop moved past breakeven; NFP-day skip). Entries are the frozen `s60_all_rr1.5` entries. HistData NSXUSD, SPXUSD, XAUUSD, assumed spreads, net R. A win is net R > 0, so breakeven exits count as losses (they lose the costs). Run: ict-research 50480322376.
+
+Pre-registered rule: choose on 2018-2022 the highest win rate among variants with mean R > 0 and t >= 3 on every market. **No variant qualified**, because gold's 2018-2022 base result is itself weak (t 0.94). The frozen strategy stays unchanged. The 2023-2026 numbers were already seen for the base strategy, so they are not a clean test.
+
+| Variant | Market | 2018-22 win% / mean R / t | 2023-26 win% / mean R / t |
+|---|---|---|---|
+| base (frozen) | NSX | 41.7 / +0.40 / 4.6 | 40.6 / +0.70 / 6.2 |
+| base (frozen) | SPX | 41.9 / +0.45 / 4.8 | 43.7 / +0.59 / 5.2 |
+| base (frozen) | Gold | 43.9 / +0.09 / 0.9 | 44.6 / +0.46 / 4.7 |
+| half off halfway to target, stop to breakeven | NSX | 58.5 / +0.29 / 4.6 | 59.1 / +0.60 / 7.3 |
+| same | SPX | 56.2 / +0.26 / 3.7 | 59.6 / +0.40 / 4.9 |
+| same | Gold | 52.4 / -0.16 / -2.4 | 60.8 / +0.33 / 4.7 |
+| half off at +1R, stop to breakeven | NSX / SPX / Gold | 59.3 / 57.9 / 41.3 win%, all mean R < 0 | 70.7 / 62.5 / 62.5 win%, +0.27 / +0.03 / +0.02 |
+| all off at +1R | NSX / SPX / Gold | 69.5 / 68.8 / 62.0 win%, +0.02 / -0.03 / -0.37 | 72.7 / 71.6 / 71.8 win%, +0.25 / +0.08 / +0.08 |
+| half at +1R, skip first Friday | NSX / SPX / Gold | about the same as half at +1R | about the same |
+
+Lessons:
+- Win rate is bought with R. Every variant that raised the win rate cut the mean R. The 70%+ variants (fixed 1R) lost money in 2018-2022 and earn a quarter of the base R since 2023.
+- Halfway partial plus breakeven is the only variant that kept a clearly positive edge on the indices in both periods (win rate about 56-60%, mean R about two thirds of base). Post hoc only on indices; not adopted, because the pre-registered rule required all three markets.
+- Skipping the first Friday (NFP) changed nothing material.
