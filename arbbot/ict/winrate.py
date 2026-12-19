@@ -27,7 +27,7 @@ import pandas as pd
 from arbbot.ict import cem, daytrade, histdata
 
 
-def manage(h, l, c, entry, stop, target, risk, spread, tp1, part, slip_mult):
+def manage(h, l, c, entry, stop, target, risk, spread, tp1, part, slip_mult, be=True):
     """Net R of one long (mirror shorts first). tp1: first target price or None; part: fraction closed there."""
     banked, frac, cur, slipped = 0.0, 1.0, stop, 0.0
     for k in range(len(h)):
@@ -43,8 +43,9 @@ def manage(h, l, c, entry, stop, target, risk, spread, tp1, part, slip_mult):
             if frac <= 1e-9:
                 out = banked
                 break
-            cur = entry + spread
-            if l[k] <= cur:                  # same bar: assume the breakeven stop came after TP1
+            if be:
+                cur = entry + spread
+            if be and l[k] <= cur:                  # same bar: assume the breakeven stop came after TP1
                 slipped += frac
                 out = banked + frac * (cur - entry) / risk
                 break
@@ -71,7 +72,7 @@ def variant_r(df: pd.DataFrame, j: pd.DataFrame, v: dict, slip_mult: float) -> p
         spread = (r.spread_in + r.spread_out) / 2
         if tp1 is not None and tp1 >= t:
             tp1 = None
-        out.append(manage(h, l, c, e, s, t, r.risk, spread, tp1, v["part"], slip_mult))
+        out.append(manage(h, l, c, e, s, t, r.risk, spread, tp1, v["part"], slip_mult, v.get("be", True)))
     return pd.Series(out, index=j.index)
 
 
@@ -130,5 +131,117 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     L += [f"| {r['variant']} | {r['market']} | {r['period']} | {r['n']} | {100*r.get('win_rate',0):.1f} | {r.get('mean_r')} | {r.get('total_r')} | {r.get('t')} | {r.get('max_dd_r')} |" for r in rows]
     L += ["", "## By year", "", "| Variant | Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|---|"]
     L += [f"| {y['variant']} | {y['market']} | {y['year']} | {y['n']} | {100*y['win_rate']:.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    return out
+
+
+# ---- ICT mentorship / SMT / AMD filters on the halfway-partial trades (pre-registered 2026-12-19) ----
+
+NY = "America/New_York"
+
+
+def _hm(t) -> int:
+    return t.hour * 60 + t.minute
+
+
+def flags(j: pd.DataFrame, df: pd.DataFrame, other: pd.DataFrame) -> pd.DataFrame:
+    """Boolean rule columns per trade. other = the correlated market (NQ<->ES) for SMT. Uses only data up to the order bar."""
+    ft = pd.to_datetime(j["fill_time"].astype(str), utc=True).dt.tz_convert(NY)
+    m = ft.map(_hm)
+    out = pd.DataFrame(index=j.index)
+    out["no_lunch"] = ~((m >= 720) & (m < 810))                                        # Ep 5/41: no 12:00-13:30
+    out["killzones"] = ((m >= 120) & (m < 300)) | ((m >= 510) & (m < 660)) | ((m >= 810) & (m < 960))  # Ep 3/8/41
+    out["daily_bias"] = j["bias_ok"].astype(bool)                                      # Ep 7/18/31
+    ny = df.index.tz_convert(NY)
+    mid_open = pd.Series(df["open"].to_numpy(), index=ny).groupby(ny.date).first()      # first bar at/after 00:00 NY
+    o = j["date"].map(mid_open)
+    out["midnight_open"] = ((j["dir"] == 1) & (j["entry"] < o)) | ((j["dir"] == -1) & (j["entry"] > o))  # AMD, Ep 16/19
+    ony = other.index.tz_convert(NY)
+    oth = pd.DataFrame({"h": other["high"].to_numpy(), "l": other["low"].to_numpy()}, index=ony)
+    oidx = df.index.tz_convert(NY)
+    smt = []
+    for r in j.itertuples():
+        d = pd.Timestamp(r.date).tz_localize(NY)
+        ws = d + pd.Timedelta(hours=int(r.window[:2]))
+        i0, i1, i2 = oth.index.searchsorted([ws - pd.Timedelta(hours=1), ws, oidx[int(r.order_pos)]])
+        i2 = oth.index.searchsorted(oidx[int(r.order_pos)], side="right")
+        ref, win = oth.iloc[i0:i1], oth.iloc[i1:i2]
+        if len(ref) < 30 or not len(win):
+            smt.append(False)
+            continue
+        # SMT: this market swept its reference side, the correlated one did not.
+        smt.append(bool(win["l"].min() > ref["l"].min()) if r.dir == 1 else bool(win["h"].max() < ref["h"].max()))
+    out["smt"] = smt
+    return out
+
+
+def run_filters(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
+    from arbbot.ict.run import _years
+    dc = cfg["data"]
+    h = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:6]
+    out = out_root / f"{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}-filters-{h}"
+    out.mkdir(parents=True)
+    per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
+    w = daytrade.windows(60, "all", 1.5)
+    slip = cfg["costs"]["slippage_spread_mult_on_stops"]
+    dfs = {}
+    for m in dc["symbols"]:
+        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        dfs[m["symbol"]] = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+    a, b = list(dfs)
+    J = {}
+    for s, o in ((a, b), (b, a)):
+        j = cem.journal(dfs[s], w, cfg["costs"]).reset_index(drop=True)
+        j["base_r"] = variant_r(dfs[s], j, {"tp1": "half", "part": 0.5}, slip)
+        j["keep_stop_r"] = variant_r(dfs[s], j, {"tp1": "half", "part": 0.5, "be": False}, slip)
+        J[s] = pd.concat([j, flags(j, dfs[s], dfs[o])], axis=1)
+        J[s].drop(columns=["fill_pos", "exit_pos", "order_pos"]).to_csv(out / f"journal_{s}.csv", index=False)
+
+    def st(r):
+        return {"n": len(r), "win": round(float((r > 0).mean()), 3) if len(r) else None,
+                "mean_r": round(float(r.mean()), 3) if len(r) else None, "total_r": round(float(r.sum()), 1),
+                "t": round(float(r.mean() / r.std(ddof=1) * np.sqrt(len(r))), 2) if len(r) > 2 else None,
+                "avg_win": round(float(r[r > 0].mean()), 2) if (r > 0).any() else None,
+                "avg_loss": round(float(r[r <= 0].mean()), 2) if (r <= 0).any() else None}
+
+    def part(j, k):
+        return j[(j["date"] >= per[k][0]) & (j["date"] <= per[k][1])]
+
+    rows, adopted = [], []
+    for f in cfg["filters"]:
+        ok = True
+        for s in J:
+            d = part(J[s], "development")
+            kept, rem = d[d[f]]["base_r"], d[~d[f]]["base_r"]
+            ok &= bool((kept > 0).mean() > (d["base_r"] > 0).mean() and len(rem) and rem.mean() < kept.mean())
+        if ok:
+            adopted.append(f)
+    exit_ok = all(
+        (part(J[s], "development")["keep_stop_r"] > 0).mean() >= (part(J[s], "development")["base_r"] > 0).mean()
+        and part(J[s], "development")["keep_stop_r"].mean() >= part(J[s], "development")["base_r"].mean() for s in J)
+    col = "keep_stop_r" if exit_ok else "base_r"
+    variants = {"halfway_be (base)": (None, "base_r"), "halfway_keep_stop": (None, "keep_stop_r")}
+    variants.update({f"+{f}": (f, "base_r") for f in cfg["filters"]})
+    variants["combined (adopted)"] = ("__adopted__", col)
+    yearly = []
+    for name, (f, c) in variants.items():
+        for s, j in J.items():
+            if f == "__adopted__":
+                j = j[j[adopted].all(axis=1)] if adopted else j
+            elif f:
+                j = j[j[f]]
+            for k in per:
+                rows.append({"variant": name, "market": s, "period": k, **st(part(j, k)[c])})
+            if f == "__adopted__":
+                for y, g in j.groupby(pd.to_datetime(j["date"]).dt.year):
+                    yearly.append({"market": s, "year": int(y), **st(g[c])})
+    summary = {"label": cfg["label"], "adopted_filters": adopted, "exit_keep_stop_adopted": exit_ok, "table": rows, "yearly": yearly}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    L = ["# ICT/SMT filters on the halfway-partial day-trading trades", "", "Experimental. HistData CFD, assumed spreads, net R.", "",
+         f"Adopted filters (2018-2022 rule): {adopted}; keep-initial-stop exit adopted: {exit_ok}", "",
+         "| Variant | Market | Period | Trades | Win% | Mean R | Total R | t | Avg win | Avg loss |", "|---|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r['variant']} | {r['market']} | {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} | {r['avg_win']} | {r['avg_loss']} |" for r in rows]
+    L += ["", "## Combined by year", "", "| Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|"]
+    L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out

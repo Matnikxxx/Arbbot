@@ -281,3 +281,11 @@ def test_winrate_manage_partial_then_breakeven():
     r = winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, None, 0.0, 1.0)
     assert r == pytest.approx(0.0)            # base: time exit at the last close (100)
     assert winrate.first_friday("2026-11-06") and not winrate.first_friday("2026-11-13")
+
+
+def test_winrate_manage_keep_initial_stop():
+    import numpy as np
+    from arbbot.ict import winrate
+    h, l, c = np.array([100.2, 101.2, 100.5]), np.array([99.5, 100.4, 98.9]), np.array([100, 101, 99])
+    # half at +1R, initial stop kept: the rest stops at 99 (-1R) -> 0.5 - 0.5 = 0
+    assert winrate.manage(h, l, c, 100.0, 99.0, 103.0, 1.0, 0.0, 101.0, 0.5, 1.0, be=False) == pytest.approx(0.0)
