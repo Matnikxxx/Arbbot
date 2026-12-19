@@ -63,6 +63,9 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     frozen = json.loads(Path("configs/ict/daytrade.json").read_text())["frozen"]
     cand = next(c for c in json.loads(Path("configs/ict/daytrade.json").read_text())["candidates"] if c["name"] == frozen["candidate"])
     w = daytrade.windows(cand["slot"], cand["hours"], cand["rr_min"])
+    if cfg.get("session_windows"):   # a strategy with its own session windows (winrate.run_grid)
+        from arbbot.ict import winrate
+        w = winrate._session_windows(cfg["session_windows"], cfg["rr_min"])
     d = pd.Timestamp(day)
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []

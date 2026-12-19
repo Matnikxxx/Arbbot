@@ -1,0 +1,53 @@
+{
+  "label": "ICT Forex Session Raid strategy (forex round 3 choice LN2_rr1.5_half, run 50546309786): London raid of the 00:00-02:00 range (02-05 NY) and New York raid of the 00:00-08:30 range (08:30-11 NY), minimum RR 1.5, halfway partial + breakeven, flat by 12:00 NY. EURUSD and GBPUSD, Twelve Data 1-minute, assumed spreads 1.0 / 1.5 pips.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "EURUSD",
+      "symbol": "EUR/USD",
+      "assumed_spread": 0.0001,
+      "price_range": [
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "name": "GBPUSD",
+      "symbol": "GBP/USD",
+      "assumed_spread": 0.00015,
+      "price_range": [
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  },
+  "session_windows": [
+    [
+      "london",
+      "00:00",
+      "02:00",
+      "02:00",
+      "05:00",
+      "12:00"
+    ],
+    [
+      "ny",
+      "00:00",
+      "08:30",
+      "08:30",
+      "11:00",
+      "12:00"
+    ]
+  ],
+  "rr_min": 1.5
+}
