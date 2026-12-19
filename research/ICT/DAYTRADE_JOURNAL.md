@@ -415,3 +415,5 @@ Rule (2018-2022): adopt a filter only if, on both markets, kept trades win more 
 | SMT NQ/ES | 55.7 / +0.13 | 60.1 / +0.61 | 58.0 / +0.17 | 65.8 / +0.59 |
 
 Lessons: none of the filters moved the win rate more than about 2 points in 2018-2022 on both markets; each cut the trade count by 10-75%. Keeping the initial stop earns more R but wins about 51% of the time. SMT looked best on SPX since 2023 (66%) but was weak in 2018-2022 and has a third of the trades. Not mechanised: weekly profiles (need discretionary HTF arrays), stop below the candle before the FVG, pyramiding. ERL/IRL is already the design. Average loss in 5-year HistData is about -1.6R (CFD spread costs), larger than the -1.05R in the 28-trade futures sample.
+
+Gold, same exit, 2026-11-02 to 2026-12-18 (Twelve Data XAU/USD 1-minute, all 35 days present, assumed spread 0.35): 23 trades, 56.5% wins, +8.8R, average win +1.63R, average loss -1.24R. Weeks: +1.0, +0.6, 0 trades (11-16), +2.9, +0.7, +5.6, -1.9R. Run 50506830221, config `configs/ict/forward_halfway_gold.json`. Gold failed this exit in 2018-2022 (mean -0.16R) and passed since 2023 (60.8%, +0.33R).
