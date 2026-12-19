@@ -417,3 +417,10 @@ Rule (2018-2022): adopt a filter only if, on both markets, kept trades win more 
 Lessons: none of the filters moved the win rate more than about 2 points in 2018-2022 on both markets; each cut the trade count by 10-75%. Keeping the initial stop earns more R but wins about 51% of the time. SMT looked best on SPX since 2023 (66%) but was weak in 2018-2022 and has a third of the trades. Not mechanised: weekly profiles (need discretionary HTF arrays), stop below the candle before the FVG, pyramiding. ERL/IRL is already the design. Average loss in 5-year HistData is about -1.6R (CFD spread costs), larger than the -1.05R in the 28-trade futures sample.
 
 Gold, same exit, 2026-11-02 to 2026-12-18 (Twelve Data XAU/USD 1-minute, all 35 days present, assumed spread 0.35): 23 trades, 56.5% wins, +8.8R, average win +1.63R, average loss -1.24R. Weeks: +1.0, +0.6, 0 trades (11-16), +2.9, +0.7, +5.6, -1.9R. Run 50506830221, config `configs/ict/forward_halfway_gold.json`. Gold failed this exit in 2018-2022 (mean -0.16R) and passed since 2023 (60.8%, +0.33R).
+
+## ICT Index and Gold Strategy saved (2026-12-19)
+
+Card `research/ICT/13_ICT_INDEX_GOLD/strategy.md`, config `configs/ict/ict_index_gold.json` (halfway-partial exit on US100, US500, US30, gold).
+- US30 2026-11-02 to 12-18 (run 50508619379): YM=F futures from 11-25 only (Yahoo): 12 trades, 41.7% wins, -1.5R. DIA ETF for the whole range (US session only): 17 trades, 52.9% wins, +15.8R.
+- DIA 2021-12 to 2026-11 (run 50508617207): halfway exit 397 trades, 55.4% wins, +0.94R mean, t 7.4; frozen exit 40.1% wins, +1.04R.
+- Last week 2026-12-14 to 12-18, all four markets (run 50508626711): 14 trades, 8 wins, +2.3R (US100 -1.7, US500 +5.6, US30 +0.4, gold -1.9).
