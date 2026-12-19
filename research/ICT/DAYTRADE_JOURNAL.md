@@ -430,3 +430,7 @@ Card `research/ICT/13_ICT_INDEX_GOLD/strategy.md`, config `configs/ict/ict_index
 Round 1 (`configs/ict/winrate_fx.json`, run 50516987514): four exits on EURUSD/GBPUSD/USDJPY/AUDUSD; none positive with t >= 2 on every pair in 2018-2022. Round 2 (`configs/ict/ict_filters_fx.json`, run 50518961089): EURUSD/GBPUSD with the halfway exit; forex kill zones adopted, SMT / daily bias / min-risk not. Result card: `research/ICT/14_ICT_FOREX/strategy.md`. Nov-Dec 2026 replay: 17 trades, 59% wins, +0.66R. HistData FX timestamps verified as New York time with DST (08:30 spike and 17:00 rollover in both seasons).
 
 US30 leg of the Index and Gold Strategy switched to DIA (US hours only) at the user's request after YM=F lost in the Nov-Dec check.
+
+## Forex round 3 (2026-12-19), +8 trials (cumulative ICT 134)
+
+User rejected card 14. Session-range grid (`configs/ict/fx_grid.json`, run 50546309786) chose LN2_rr1.5_half on EURUSD/GBPUSD: 2023-2026 pooled 393 trades, 60.6% wins, +0.42R mean (card 14: +0.27R). Nov-Dec 2026 replay: 8 trades, 2 wins, -4.75R; last week no trades. Card 15.
