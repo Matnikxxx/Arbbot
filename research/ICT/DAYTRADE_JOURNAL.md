@@ -397,3 +397,21 @@ The frozen strategy is shelved (kept unchanged in `configs/ict/daytrade.json`). 
 - Yahoo NQ=F / ES=F futures from 2026-11-23 (Yahoo keeps 1-minute bars about 30 days; 11-13 to 11-20 returned no data): US100 15 trades, 53% wins, +3.3R; US500 13 trades, 77% wins, +8.1R. Run 50482445991, config `configs/ict/forward_halfway.json`.
 - Gap with no data: about 2026-11-14 to 2026-11-20.
 Combined: 39 trades, 28 wins (72%), about +26R. Assumed spreads; sample far too small to confirm a win rate.
+
+## ICT mentorship / SMT / AMD filters on the halfway-partial trades (2026-12-19), [Experimental], +6 trials (cumulative ICT 117)
+
+Source: the user's PDFs (ICT 2022 mentorship notes, SMT, AMD, Silver Bullet, ERL/IRL, weekly profiles; ICT Silver Edge summaries, not verified against the original videos). Pre-registered in `configs/ict/ict_filters.json`. Run 50488664127, HistData NSXUSD/SPXUSD, assumed spreads.
+
+Rule (2018-2022): adopt a filter only if, on both markets, kept trades win more often than all trades and removed trades have lower mean R. **Nothing was adopted.**
+
+| Variant | NSX 18-22 win% / mean R | NSX 23-26 | SPX 18-22 | SPX 23-26 |
+|---|---|---|---|---|
+| halfway partial + breakeven (base) | 58.5 / +0.29 | 59.1 / +0.60 | 56.2 / +0.26 | 59.6 / +0.40 |
+| keep initial stop after partial (Ep 41) | 50.8 / +0.36 | 51.6 / +0.63 | 50.5 / +0.36 | 51.5 / +0.50 |
+| no lunch 12:00-13:30 | 58.3 / +0.26 | 58.8 / +0.60 | 55.9 / +0.21 | 60.1 / +0.38 |
+| kill zones only | 58.7 / +0.33 | 58.1 / +0.65 | 56.4 / +0.14 | 62.1 / +0.51 |
+| daily bias | 60.2 / +0.26 | 60.2 / +0.63 | 55.0 / +0.25 | 58.7 / +0.33 |
+| midnight-open premium/discount | 55.8 / +0.22 | 59.3 / +0.64 | 56.0 / +0.27 | 58.3 / +0.41 |
+| SMT NQ/ES | 55.7 / +0.13 | 60.1 / +0.61 | 58.0 / +0.17 | 65.8 / +0.59 |
+
+Lessons: none of the filters moved the win rate more than about 2 points in 2018-2022 on both markets; each cut the trade count by 10-75%. Keeping the initial stop earns more R but wins about 51% of the time. SMT looked best on SPX since 2023 (66%) but was weak in 2018-2022 and has a third of the trades. Not mechanised: weekly profiles (need discretionary HTF arrays), stop below the candle before the FVG, pyramiding. ERL/IRL is already the design. Average loss in 5-year HistData is about -1.6R (CFD spread costs), larger than the -1.05R in the 28-trade futures sample.
