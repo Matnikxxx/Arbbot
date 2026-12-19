@@ -156,6 +156,8 @@ def flags(j: pd.DataFrame, df: pd.DataFrame, other: pd.DataFrame) -> pd.DataFram
     out = pd.DataFrame(index=j.index)
     out["no_lunch"] = ~((m >= 720) & (m < 810))                                        # Ep 5/41: no 12:00-13:30
     out["killzones"] = ((m >= 120) & (m < 300)) | ((m >= 510) & (m < 660)) | ((m >= 810) & (m < 960))  # Ep 3/8/41
+    out["fx_killzones"] = ((m >= 120) & (m < 300)) | ((m >= 420) & (m < 600))          # forex: Ep 8, 02-05 and 07-10 NY
+    out["min_risk"] = j["risk"] >= 10 * j["spread_in"]                                  # cost check: stop at least 10 spreads
     out["daily_bias"] = j["bias_ok"].astype(bool)                                      # Ep 7/18/31
     ny = df.index.tz_convert(NY)
     mid_open = pd.Series(df["open"].to_numpy(), index=ny).groupby(ny.date).first()      # first bar at/after 00:00 NY

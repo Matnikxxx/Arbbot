@@ -1,0 +1,52 @@
+{
+  "label": "Forex round 2, pre-registered 2026-12-19 after round 1 (winrate_fx.json, run 50516987514) found no exit passing on all four pairs. Pairs: EURUSD and GBPUSD, the two where the halfway exit passed 2018-2022 (selection on development data only). Base: halfway partial + breakeven. Filters: fx_killzones (02-05, 07-10 NY, mentorship Ep 8), smt (EURUSD/GBPUSD positive-correlation SMT, SMT PDF), daily_bias, min_risk (stop >= 10 spreads; costs must not dominate). Same adoption rule on 2018-2022; 2023-2026-11 read once. +5 trials, cumulative ICT 126.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "EURUSD",
+        "assumed_spread": 0.0001,
+        "price_range": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "symbol": "GBPUSD",
+        "assumed_spread": 0.00015,
+        "price_range": [
+          1.0,
+          2.0
+        ]
+      }
+    ],
+    "start": "2017-12-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "recent": [
+      "2023-01-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "filters": [
+    "fx_killzones",
+    "smt",
+    "daily_bias",
+    "min_risk"
+  ]
+}

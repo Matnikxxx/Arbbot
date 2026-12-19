@@ -1,0 +1,34 @@
+{
+  "label": "Forex replay of the halfway-partial exit on Twelve Data 1-minute EUR/USD and GBP/USD (assumed spreads 1.0 and 1.5 pips).",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "EURUSD",
+      "symbol": "EUR/USD",
+      "assumed_spread": 0.0001,
+      "price_range": [
+        0.8,
+        1.6
+      ]
+    },
+    {
+      "name": "GBPUSD",
+      "symbol": "GBP/USD",
+      "assumed_spread": 0.00015,
+      "price_range": [
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  }
+}
