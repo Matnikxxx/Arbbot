@@ -1,0 +1,88 @@
+{
+  "label": "Forex search for the ICT/SMC day-trading model, pre-registered 2026-12-19 before any FX result. Entries: frozen s60_all_rr1.5 hourly sweep/MSS/FVG model. Exits: frozen full target, half at +1R with breakeven, half halfway with breakeven (the ICT Index and Gold exit), all at +1R. HistData 1-minute CFD bars, EURUSD/GBPUSD/USDJPY/AUDUSD, assumed spreads about 1-1.5 pips plus one spread slippage on stops. Selection on 2018-2022 only: highest pooled win rate among exits with mean R > 0 and t >= 2 on every pair. 2023-2026-11 read once. Timezone probes reported (08:30 US-data spike and ~17:00 rollover expected in both seasons). +4 trials, cumulative ICT 121.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "EURUSD",
+        "assumed_spread": 0.0001,
+        "price_range": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "symbol": "GBPUSD",
+        "assumed_spread": 0.00015,
+        "price_range": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "symbol": "USDJPY",
+        "assumed_spread": 0.012,
+        "price_range": [
+          80,
+          200
+        ]
+      },
+      {
+        "symbol": "AUDUSD",
+        "assumed_spread": 0.00012,
+        "price_range": [
+          0.5,
+          1.1
+        ]
+      }
+    ],
+    "start": "2017-12-01",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "recent": [
+      "2023-01-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "selection": {
+    "min_t": 2.0
+  },
+  "variants": [
+    {
+      "name": "base",
+      "tp1": null,
+      "part": 0.0
+    },
+    {
+      "name": "tp1r_be",
+      "tp1": "1r",
+      "part": 0.5
+    },
+    {
+      "name": "tp_half_be",
+      "tp1": "half",
+      "part": 0.5
+    },
+    {
+      "name": "fixed_1r",
+      "tp1": "1r",
+      "part": 1.0
+    }
+  ],
+  "probe": true
+}

@@ -90,13 +90,15 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
     w = daytrade.windows(60, "all", 1.5)
     rows, yearly = [], []
-    res = {}
+    res, probes = {}, {}
     for m in dc["symbols"]:
         if m.get("source") == "twelvedata":
             df = cem._twelvedata(m, dc)
         else:
             df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
         df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
+        if cfg.get("probe"):   # timezone check: FX should show 08:30 (US data) and ~17:00 (rollover) in both seasons
+            probes[m["symbol"]] = {"open_spike": histdata.open_spike_probe(df), "session_break": histdata.session_break_probe(df)}
         j = cem.journal(df, w, cfg["costs"])
         for v in cfg["variants"]:
             r = variant_r(df, j, v, cfg["costs"]["slippage_spread_mult_on_stops"])
@@ -123,14 +125,14 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
                     "dev_pooled_mean_r": round(float(pooled.mean()), 3)})
     el = [s for s in sel if s["eligible"]]
     chosen = max(el, key=lambda s: s["dev_pooled_win_rate"])["variant"] if el else None
-    summary = {"label": cfg["label"], "config": cfg, "selection": sel, "chosen": chosen,
+    summary = {"label": cfg["label"], "config": cfg, "selection": sel, "chosen": chosen, "probes": probes,
                "table": rows, "yearly": yearly}
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     L = ["# Win-rate study (exit management on the frozen day-trading entries)", "",
          "Experimental. HistData CFD bars, ASSUMED spreads, net R. Win = net R > 0.", "",
          "## Selection (2018-2022 only)", "", "| Variant | Eligible | Pooled win rate | Pooled mean R |", "|---|---|---|---|"]
     L += [f"| {s['variant']} | {s['eligible']} | {s['dev_pooled_win_rate']} | {s['dev_pooled_mean_r']} |" for s in sel]
-    L += ["", f"Chosen: {chosen}", "", "## By period", "", "| Variant | Market | Period | Trades | Win% | Mean R | Total R | t | Max DD R |", "|---|---|---|---|---|---|---|---|---|"]
+    L += ["", f"Chosen: {chosen}", "", f"Timezone probes: {probes}", "", "## By period", "", "| Variant | Market | Period | Trades | Win% | Mean R | Total R | t | Max DD R |", "|---|---|---|---|---|---|---|---|---|"]
     L += [f"| {r['variant']} | {r['market']} | {r['period']} | {r['n']} | {100*r.get('win_rate',0):.1f} | {r.get('mean_r')} | {r.get('total_r')} | {r.get('t')} | {r.get('max_dd_r')} |" for r in rows]
     L += ["", "## By year", "", "| Variant | Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|---|"]
     L += [f"| {y['variant']} | {y['market']} | {y['year']} | {y['n']} | {100*y['win_rate']:.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]

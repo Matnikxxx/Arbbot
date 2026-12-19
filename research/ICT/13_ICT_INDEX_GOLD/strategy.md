@@ -26,7 +26,7 @@ Conservative path rule: the stop is checked first in every bar; if the halfway l
 |---|---|---|
 | US100 | NQ=F futures, Yahoo 1-minute (about 30 days kept) | 0.5 |
 | US500 | ES=F futures, Yahoo | 0.25 |
-| US30 | YM=F futures, Yahoo | 1.0 |
+| US30 | DIA ETF, Twelve Data, US hours only (09:30-16:00, so 10:00-15:00 slots); chosen 2026-12-19 after YM=F lost in the Nov-Dec check | 0.01 |
 | Gold | XAU/USD, Twelve Data 1-minute | 0.35 |
 
 Config: `configs/ict/ict_index_gold.json`. Daily replay: `python -m arbbot.ict.forward signals --date YYYY-MM-DD --config configs/ict/ict_index_gold.json` (or the `ict-forward` workflow).
