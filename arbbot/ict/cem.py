@@ -207,7 +207,7 @@ def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
     # Chunks are aligned to a fixed epoch so complete ones can be reused from the Actions cache (data/ is gitignored).
     epoch, start, end = pd.Timestamp("2000-01-03"), pd.Timestamp(dc["start"]), pd.Timestamp(dc["end"])
     first = epoch + pd.Timedelta(days=step * ((start - epoch).days // step))
-    cache = Path("data/ict/twelvedata")
+    cache, last_err = Path("data/ict/twelvedata"), None
     for a in pd.date_range(first, end, freq=f"{step}D"):
         b = a + pd.Timedelta(days=step)
         f = cache / f"{m['symbol'].replace('/', '')}_{interval}_{a:%Y%m%d}.csv"
@@ -220,11 +220,14 @@ def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
         except twelvedata.TwelveDataError as e:
             if "credits" in str(e):   # never run a backtest on silently missing weeks
                 raise
+            last_err = e
             continue   # a week with no bars (holiday) is not an error
         parts.append(x)
         if b < pd.Timestamp.now() - pd.Timedelta(days=2):   # only complete chunks are cached
             cache.mkdir(parents=True, exist_ok=True)
             x.to_csv(f)
+    if not parts:
+        raise RuntimeError(f"{m['symbol']}: no Twelve Data bars ({last_err})")
     df = pd.concat(parts).sort_index()
     df = df[~df.index.duplicated()][["open", "high", "low", "close"]]
     df.index = df.index.tz_localize(detect.NY, ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
