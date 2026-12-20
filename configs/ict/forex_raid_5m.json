@@ -1,0 +1,51 @@
+{
+  "label": "ICT Forex Session Raid 5-Minute strategy (forex round 6 choice LN2_rr1.5_base, run 50560185111): London raid of the 00:00-02:00 NY range (02-05) and New York raid of the 00:00-08:30 range (08:30-11), 5-minute bars, min RR 1.5, full target, flat by 12:00 NY. GBP/USD and USD/JPY, Twelve Data 5-minute (same feed as the backtest), assumed spreads 1.5 pips / 1.2 pips.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "GBPUSD",
+      "symbol": "GBP/USD",
+      "interval": "5min",
+      "assumed_spread": 0.00015,
+      "price_range": [
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "name": "USDJPY",
+      "symbol": "USD/JPY",
+      "interval": "5min",
+      "assumed_spread": 0.012,
+      "price_range": [
+        80,
+        200
+      ]
+    }
+  ],
+  "session_windows": [
+    [
+      "london",
+      "00:00",
+      "02:00",
+      "02:00",
+      "05:00",
+      "12:00"
+    ],
+    [
+      "ny",
+      "00:00",
+      "08:30",
+      "08:30",
+      "11:00",
+      "12:00"
+    ]
+  ],
+  "rr_min": 1.5,
+  "bar_minutes": 5
+}
