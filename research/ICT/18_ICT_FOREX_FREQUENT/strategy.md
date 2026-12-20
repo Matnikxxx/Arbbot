@@ -36,3 +36,8 @@ Replay 2026-11-02 to 2026-12-11 (last published FXCM week; run 50625780156): 24 
 - Fills: limit orders at the mid price plus half the measured spread; no queue or partial-fill modelling. 5-minute bars hide the order of moves inside a bar (stop assumed first).
 - Cumulative ICT trials: 177. The read-once t of 9.3 is far above any multiple-testing hurdle, but the period was seen for related models on other feeds.
 - The daily forward test needs a daily source; FXCM lags about a week, so last-week checks use Twelve Data (assumed spreads) until FXCM publishes.
+
+## Recent days on Yahoo 1-minute FX (run 50638371365; assumed spreads; Yahoo keeps about 30 days)
+
+2026-11-23 to 12-18: 27 trades, 18 wins (67%), +5.2R. Weeks: +2.0, +2.2, -2.2, +3.1R. Last week (12-14 to 12-18): 9 trades, 6 wins, +3.1R (AUDUSD 6 trades +2.4R, GBPUSD 2 trades -0.4R, USDJPY 1 trade +1.1R, EURUSD none).
+Yahoo has about 210-230 of 288 five-minute bars a day (gaps), so it is a rough check. Overlap with FXCM (11-30 to 12-11): Yahoo +0.0R, FXCM -1.2R.
