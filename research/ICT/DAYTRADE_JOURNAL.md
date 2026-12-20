@@ -434,3 +434,9 @@ US30 leg of the Index and Gold Strategy switched to DIA (US hours only) at the u
 ## Forex round 3 (2026-12-19), +8 trials (cumulative ICT 134)
 
 User rejected card 14. Session-range grid (`configs/ict/fx_grid.json`, run 50546309786) chose LN2_rr1.5_half on EURUSD/GBPUSD: 2023-2026 pooled 393 trades, 60.6% wins, +0.42R mean (card 14: +0.27R). Nov-Dec 2026 replay: 8 trades, 2 wins, -4.75R; last week no trades. Card 15.
+
+## Forex rounds 4-6 (2026-12-19/20), cumulative ICT trials 169
+
+- Round 4 learn-from-losses (run 50549295654): no rule adopted; losing pairs lose on tight stops.
+- Round 5 5-minute HistData grid (run 50550536715): chose HR_rr1.5_base, strong on HistData, but the Twelve Data replay lost (15 trades, -4.3R) and a HistData November check gave 0 trades where Twelve Data gave 5: the feeds disagree. Card 16 kept as a record, not for use.
+- Round 6 same grid on Twelve Data 5-minute (run 50560185111): chose LN2_rr1.5_base on GBPUSD/USDJPY; read-once 2024-06..2026-11: 84 trades, 66.7% wins, +1.13R, t 5.2. Replay Nov-Dec 2026: 4 trades, +2.2R. Card 17.
