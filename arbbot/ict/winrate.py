@@ -307,6 +307,8 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
             if c["exit"] != "base":
                 j["net_r"] = variant_r(df, j, cfg["exits"][c["exit"]], slip)
             R[(c["name"], s)] = j[["date", "window", "net_r"]]
+            if cfg.get("dump_journal"):
+                j.drop(columns=["fill_pos", "exit_pos", "order_pos"]).to_csv(out / f"journal_{c['name']}_{s}.csv", index=False)
             for k, (a, b) in per.items():
                 rows.append({"candidate": c["name"], "market": s, "period": k, **st(j[(j["date"] >= a) & (j["date"] <= b)]["net_r"])})
     tab = pd.DataFrame(rows)
