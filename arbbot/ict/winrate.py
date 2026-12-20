@@ -290,6 +290,9 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     for m in dc["symbols"]:
         if m.get("source") == "twelvedata":
             df = cem._twelvedata(m, dc)
+        elif m.get("source") == "fxcm":   # measured bid/ask spread
+            from arbbot.ict import fxcm
+            df = fxcm.load(m["symbol"], dc["start"], dc["end"], Path("data/ict/fxcm"), tuple(m["price_range"]))
         else:
             df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
         df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]

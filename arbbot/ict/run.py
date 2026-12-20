@@ -166,7 +166,13 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     dc = cfg["data"]
-    if a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
+    if a.cmd == "download" and any(m.get("source") == "fxcm" for m in dc.get("symbols", [])):
+        from arbbot.ict import fxcm
+        ys = list(range(pd.Timestamp(dc["start"]).year, pd.Timestamp(dc["end"]).year + 1))
+        for m in dc["symbols"]:
+            if m.get("source") == "fxcm":
+                fxcm.download(m["symbol"], ys, Path("data/ict/fxcm"), dc.get("pause_seconds", 1.0))
+    elif a.cmd == "download" and dc.get("source", "dukascopy") == "histdata":
         for sym in ([m["symbol"] for m in dc["symbols"] if m.get("source", dc["source"]) == "histdata"]
                     if "symbols" in dc else [dc["symbol"]]):
             try:

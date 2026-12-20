@@ -299,3 +299,14 @@ def test_winrate_resample_5m():
                        "close": np.arange(10.0) + 0.5, "spread": 0.1}, index=idx)
     r = winrate.resample(df, 5)
     assert len(r) == 2 and r["open"].iloc[1] == 5 and r["high"].iloc[0] == 5 and r["low"].iloc[1] == 4 and r["close"].iloc[0] == 4.5
+
+
+def test_fxcm_parse_mid_and_spread():
+    import gzip
+    from arbbot.ict import fxcm
+    raw = gzip.compress(b"DateTime,BidOpen,BidHigh,BidLow,BidClose,AskOpen,AskHigh,AskLow,AskClose\n"
+                        b"03/06/2022 22:00:00.000,1.0,1.2,0.9,1.1,1.2,1.4,1.1,1.3\n")
+    df = fxcm.parse(raw)
+    assert str(df.index[0]) == "2022-03-06 22:00:00+00:00"
+    assert df["open"].iloc[0] == pytest.approx(1.1) and df["close"].iloc[0] == pytest.approx(1.2)
+    assert df["spread"].iloc[0] == pytest.approx(0.2)
