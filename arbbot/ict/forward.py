@@ -59,7 +59,7 @@ def _load(m: dict, d: pd.Timestamp, dc: dict, cfg: dict) -> pd.DataFrame:
         return cem._twelvedata(m, dc)
 
 
-def signals(day: str, cfg: dict) -> pd.DataFrame:
+def signals(day: str, cfg: dict, cache: dict | None = None) -> pd.DataFrame:
     frozen = json.loads(Path("configs/ict/daytrade.json").read_text())["frozen"]
     cand = next(c for c in json.loads(Path("configs/ict/daytrade.json").read_text())["candidates"] if c["name"] == frozen["candidate"])
     w = daytrade.windows(cand["slot"], cand["hours"], cand["rr_min"])
@@ -71,7 +71,12 @@ def signals(day: str, cfg: dict) -> pd.DataFrame:
     out = []
     for m in cfg["markets"]:
         try:
-            df = _load(m, d, dc, cfg)
+            if cache is not None and m.get("source") not in ("yahoo", "dukascopy"):   # multi-day replay: one fetch per market
+                if m["name"] not in cache:
+                    cache[m["name"]] = _load(m, d, cache["_dc"], cfg)
+                df = cache[m["name"]]
+            else:
+                df = _load(m, d, dc, cfg)
         except Exception as e:   # one market without data must not drop the others
             print(f"{m['name']}: no data on {day} ({type(e).__name__}: {e})", file=sys.stderr)
             continue
@@ -134,10 +139,11 @@ def main(argv=None):
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
     if a.cmd == "signals":
-        out = []
-        for day in a.date.split(","):   # comma-separated dates for a multi-day replay
+        out, days = [], a.date.split(",")   # comma-separated dates for a multi-day replay
+        cache = {"_dc": {"start": f"{pd.Timestamp(min(days)) - pd.Timedelta(days=4):%Y-%m-%d}", "end": max(days)}} if len(days) > 1 else None
+        for day in days:
             try:
-                out.append(signals(day, cfg))
+                out.append(signals(day, cfg, cache))
             except Exception as e:   # e.g. Yahoo keeps 1-minute bars only ~30 days
                 print(f"{day}: no data ({type(e).__name__}: {e})", file=sys.stderr)
         pd.concat(out).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
