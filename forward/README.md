@@ -21,3 +21,15 @@ frozen day-trading strategy (`research/ICT/12_DAY_TRADING_SLOTS/strategy.md`, ru
 3. `python -m arbbot.ict.forward ledger <file> --date YYYY-MM-DD` appends the trades to `ledger.csv`,
    compounds the balance and adds the day to `days.csv` (also with 0 trades). It refuses a date already booked.
 4. Commit `forward/` and report each entry, its result and the new balance.
+
+## Second forward test: ICT Forex Frequent strategy (from 2026-12-21)
+
+Separate test, separate money: `forward/forex/ledger.csv` and `forward/forex/days.csv`, start $1,000, 1% risk per
+trade, compounding. Never combined with the index/gold test above.
+
+- Strategy: `research/ICT/18_ICT_FOREX_FREQUENT/strategy.md`; frozen config `configs/ict/forward_forex.json`
+  (Twelve Data 5-minute EUR/USD, GBP/USD, USD/JPY, AUD/USD; assumed spreads). If Twelve Data is out of daily
+  credits, `configs/ict/forex_frequent_yahoo.json` gives the same rules on Yahoo 1-minute FX (say which was used).
+- Daily: run `ict-forward` with `inputs[config]=configs/ict/forward_forex.json`, save the CSV, then
+  `python -m arbbot.ict.forward ledger <file> --date YYYY-MM-DD --config configs/ict/forward_forex.json`.
+- The `reason` column shows the full-target path; `net_r` is the managed result (half off halfway, stop to breakeven).

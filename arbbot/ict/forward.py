@@ -119,8 +119,8 @@ def ledger(trades: pd.DataFrame, cfg: dict, day: str, path: Path = LEDGER, days_
         pnl = risk * r.net_r
         bal += pnl
         rows.append({"date": str(r.date), "market": r.market, "slot": r.window, "side": "long" if r.dir == 1 else "short",
-                     "fill_time": str(r.fill_time)[11:16], "entry": round(r.entry, 2), "stop": round(r.stop, 2),
-                     "target": round(r.target, 2), "exit_time": str(r.exit_time)[11:16], "exit": round(r.exit, 2),
+                     "fill_time": str(r.fill_time)[11:16], "entry": round(r.entry, 5), "stop": round(r.stop, 5),
+                     "target": round(r.target, 5), "exit_time": str(r.exit_time)[11:16], "exit": round(r.exit, 5),
                      "reason": r.reason, "net_r": round(r.net_r, 2), "risk_usd": round(risk, 2),
                      "pnl_usd": round(pnl, 2), "balance": round(bal, 2)})
     new = pd.concat([old, pd.DataFrame(rows, columns=COLS)]) if rows else old
@@ -150,7 +150,8 @@ def main(argv=None):
                 print(f"{day}: no data ({type(e).__name__}: {e})", file=sys.stderr)
         pd.concat(out).drop(columns=["fill_pos", "exit_pos", "order_pos"], errors="ignore").to_csv(sys.stdout, index=False)
     else:
-        print(ledger(pd.read_csv(a.arg), cfg, a.date).to_string(index=False))
+        # each strategy keeps its own ledger (configs may name one); never mixed
+        print(ledger(pd.read_csv(a.arg), cfg, a.date, Path(cfg.get("ledger", LEDGER)), Path(cfg.get("days", DAYS))).to_string(index=False))
 
 
 if __name__ == "__main__":

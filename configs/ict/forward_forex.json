@@ -1,0 +1,199 @@
+{
+  "label": "Daily forward test (simulation, no orders) of the ICT Forex Frequent strategy (research/ICT/18_ICT_FOREX_FREQUENT/strategy.md), started 2026-12-21 at the user's request. Separate ledger and balance from the index/gold forward test; never combined. Data: Twelve Data 5-minute EUR/USD, GBP/USD, USD/JPY, AUD/USD (user's choice; Yahoo configs/ict/forex_frequent_yahoo.json is the fallback). Assumed spreads 1.0/1.5/1.2/1.2 pips plus one spread slippage on stops. Rules frozen: hourly slots 01-15 NY + London/NY raids, displacement 1.0 x ATR(20), min RR 1.5, halfway partial + breakeven. Start $1,000, 1% risk per trade, compounding.",
+  "start_balance": 1000,
+  "risk_pct": 1.0,
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "markets": [
+    {
+      "name": "EURUSD",
+      "symbol": "EUR/USD",
+      "assumed_spread": 0.0001,
+      "price_range": [
+        0.8,
+        1.6
+      ],
+      "interval": "5min"
+    },
+    {
+      "name": "GBPUSD",
+      "symbol": "GBP/USD",
+      "assumed_spread": 0.00015,
+      "price_range": [
+        1.0,
+        2.0
+      ],
+      "interval": "5min"
+    },
+    {
+      "name": "USDJPY",
+      "symbol": "USD/JPY",
+      "assumed_spread": 0.012,
+      "price_range": [
+        80,
+        200
+      ],
+      "interval": "5min"
+    },
+    {
+      "name": "AUDUSD",
+      "symbol": "AUD/USD",
+      "assumed_spread": 0.00012,
+      "price_range": [
+        0.5,
+        1.1
+      ],
+      "interval": "5min"
+    }
+  ],
+  "session_windows": [
+    [
+      "h01",
+      "00:00",
+      "01:00",
+      "01:00",
+      "02:00",
+      "16:00"
+    ],
+    [
+      "h02",
+      "01:00",
+      "02:00",
+      "02:00",
+      "03:00",
+      "16:00"
+    ],
+    [
+      "h03",
+      "02:00",
+      "03:00",
+      "03:00",
+      "04:00",
+      "16:00"
+    ],
+    [
+      "h04",
+      "03:00",
+      "04:00",
+      "04:00",
+      "05:00",
+      "16:00"
+    ],
+    [
+      "h05",
+      "04:00",
+      "05:00",
+      "05:00",
+      "06:00",
+      "16:00"
+    ],
+    [
+      "h06",
+      "05:00",
+      "06:00",
+      "06:00",
+      "07:00",
+      "16:00"
+    ],
+    [
+      "h07",
+      "06:00",
+      "07:00",
+      "07:00",
+      "08:00",
+      "16:00"
+    ],
+    [
+      "h08",
+      "07:00",
+      "08:00",
+      "08:00",
+      "09:00",
+      "16:00"
+    ],
+    [
+      "h09",
+      "08:00",
+      "09:00",
+      "09:00",
+      "10:00",
+      "16:00"
+    ],
+    [
+      "h10",
+      "09:00",
+      "10:00",
+      "10:00",
+      "11:00",
+      "16:00"
+    ],
+    [
+      "h11",
+      "10:00",
+      "11:00",
+      "11:00",
+      "12:00",
+      "16:00"
+    ],
+    [
+      "h12",
+      "11:00",
+      "12:00",
+      "12:00",
+      "13:00",
+      "16:00"
+    ],
+    [
+      "h13",
+      "12:00",
+      "13:00",
+      "13:00",
+      "14:00",
+      "16:00"
+    ],
+    [
+      "h14",
+      "13:00",
+      "14:00",
+      "14:00",
+      "15:00",
+      "16:00"
+    ],
+    [
+      "h15",
+      "14:00",
+      "15:00",
+      "15:00",
+      "16:00",
+      "16:00"
+    ],
+    [
+      "london",
+      "00:00",
+      "02:00",
+      "02:00",
+      "05:00",
+      "12:00"
+    ],
+    [
+      "ny",
+      "00:00",
+      "08:30",
+      "08:30",
+      "11:00",
+      "12:00"
+    ]
+  ],
+  "rr_min": 1.5,
+  "bar_minutes": 5,
+  "k_disp": 1.0,
+  "exit_variant": {
+    "name": "tp_half_be",
+    "tp1": "half",
+    "part": 0.5
+  },
+  "ledger": "forward/forex/ledger.csv",
+  "days": "forward/forex/days.csv"
+}
