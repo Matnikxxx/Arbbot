@@ -304,10 +304,12 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
         w = _session_windows(cfg["window_sets"][c["windows"]], c["rr"], cfg.get("bar_minutes", 1))
         for s, df in dfs.items():
             j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
-            if c["exit"] != "base":
+            if not len(j):   # no trades for this pair (short replays)
+                j = pd.DataFrame(columns=["date", "window", "net_r"])
+            elif c["exit"] != "base":
                 j["net_r"] = variant_r(df, j, cfg["exits"][c["exit"]], slip)
             R[(c["name"], s)] = j[["date", "window", "net_r"]]
-            if cfg.get("dump_journal"):
+            if cfg.get("dump_journal") and "fill_pos" in j:
                 j.drop(columns=["fill_pos", "exit_pos", "order_pos"]).to_csv(out / f"journal_{c['name']}_{s}.csv", index=False)
             for k, (a, b) in per.items():
                 rows.append({"candidate": c["name"], "market": s, "period": k, **st(j[(j["date"] >= a) & (j["date"] <= b)]["net_r"])})
