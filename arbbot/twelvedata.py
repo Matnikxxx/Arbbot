@@ -62,6 +62,9 @@ def _get(path, params, retries=4, _open=urllib.request.urlopen, credits=1):
         # Twelve Data reports most errors as HTTP 200 with a JSON status.
         if body.get("status") == "error":
             code = body.get("code")
+            if "for the day" in str(body.get("message", "")):   # daily credits gone: retrying cannot help
+                USAGE["errors"] += 1
+                raise TwelveDataError(f"{path}: daily API credits exhausted")
             if code in (429, 500, 502, 503, 504, 599) and attempt < retries:
                 USAGE["retries"] += 1
                 # 429: per-minute window; wait for it to reset. Others: exponential backoff.

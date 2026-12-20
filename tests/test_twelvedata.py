@@ -50,3 +50,11 @@ def test_closes_aligned(monkeypatch):
     _open, _ = fake(rows(1, 2, 3))
     out = td.fetch_closes(["A", "B"], _open=_open)
     assert list(out.columns) == ["A", "B"] and len(out) == 3
+
+
+def test_daily_credit_limit_fails_fast(monkeypatch):
+    monkeypatch.setenv(td.ENV_VAR, "k")
+    _open, seen = fake({"status": "error", "code": 429, "message": "You have run out of API credits for the day."})
+    with pytest.raises(td.TwelveDataError, match="daily API credits"):
+        td.fetch_prices("EUR/USD", _open=_open)
+    assert len(seen) == 1   # no retries

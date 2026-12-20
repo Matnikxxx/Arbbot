@@ -217,7 +217,9 @@ def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
         try:
             x = twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval=interval, adjust="none",
                                         timezone=detect.NY)   # gold/FX default to UTC otherwise
-        except twelvedata.TwelveDataError:
+        except twelvedata.TwelveDataError as e:
+            if "credits" in str(e):   # never run a backtest on silently missing weeks
+                raise
             continue   # a week with no bars (holiday) is not an error
         parts.append(x)
         if b < pd.Timestamp.now() - pd.Timedelta(days=2):   # only complete chunks are cached
