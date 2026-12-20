@@ -66,6 +66,8 @@ def signals(day: str, cfg: dict, cache: dict | None = None) -> pd.DataFrame:
     if cfg.get("session_windows"):   # a strategy with its own session windows (winrate.run_grid)
         from arbbot.ict import winrate
         w = winrate._session_windows(cfg["session_windows"], cfg["rr_min"], cfg.get("bar_minutes", 1))
+        for x in w:
+            x["k_disp"] = cfg.get("k_disp", 1.5)
     d = pd.Timestamp(day)
     dc = {"start": f"{d - pd.Timedelta(days=4):%Y-%m-%d}", "end": f"{d:%Y-%m-%d}"}   # days before = ATR warm-up
     out = []
