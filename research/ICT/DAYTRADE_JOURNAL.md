@@ -440,3 +440,7 @@ User rejected card 14. Session-range grid (`configs/ict/fx_grid.json`, run 50546
 - Round 4 learn-from-losses (run 50549295654): no rule adopted; losing pairs lose on tight stops.
 - Round 5 5-minute HistData grid (run 50550536715): chose HR_rr1.5_base, strong on HistData, but the Twelve Data replay lost (15 trades, -4.3R) and a HistData November check gave 0 trades where Twelve Data gave 5: the feeds disagree. Card 16 kept as a record, not for use.
 - Round 6 same grid on Twelve Data 5-minute (run 50560185111): chose LN2_rr1.5_base on GBPUSD/USDJPY; read-once 2024-06..2026-11: 84 trades, 66.7% wins, +1.13R, t 5.2. Replay Nov-Dec 2026: 4 trades, +2.2R. Card 17.
+
+## Forex round 7 on FXCM (2026-12-20), +8 trials (cumulative ICT 177)
+
+FXCM public bid/ask 1-minute candles found and wired (`arbbot/ict/fxcm.py`). Frequency rule (>= 100 trades a year). Chosen HR+LN2_disp1.0_half: read-once 2024-06..2026-11 544 trades, 69.1% wins, +0.57R, t 9.3. Nov 2 - Dec 11 replay: 24 trades, 14 wins, +1.5R. Card 18. Last week (Dec 14-18) pending: FXCM not yet published, Twelve Data credits exhausted.

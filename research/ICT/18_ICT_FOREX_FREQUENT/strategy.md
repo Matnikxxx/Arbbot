@@ -1,0 +1,38 @@
+# ICT Forex Frequent Strategy (EURUSD, GBPUSD, USDJPY, AUDUSD)
+
+Forex round 7, pre-registered 2026-12-20 (`configs/ict/fx_grid_5m_fxcm_freq.json`, run 50622911742). Evidence label: **[Experimental]**.
+
+## Data
+
+FXCM public 1-minute candles (`arbbot/ict/fxcm.py`): bid and ask, so spreads are **measured** per minute, not assumed. Bid/ask mid prices, resampled to 5 minutes; the 5-minute spread is the largest 1-minute spread in the bar. UTC timestamps (weekly open 22:00 UTC winter, 21:00 summer = 17:00 New York). Weekly files lag about a week. Licence not verified; cached under data/ only.
+
+## Rules
+
+1. 5-minute bars. Two kinds of windows, each taking at most one trade:
+   - Hourly slots 01:00-15:00 New York: reference range = previous hour; exit by 16:00.
+   - London raid (range 00:00-02:00, window 02:00-05:00) and New York raid (range 00:00-08:30, window 08:30-11:00); exit by 12:00.
+2. Setup: sweep of one side of the reference range with a close back inside; market structure shift with a displacement candle (body >= 1.0 x ATR(20), body/range >= 0.7) leaving an FVG.
+3. Limit at the FVG near edge (fill only on trade-through). Stop beyond the sweep extreme. Target the opposite side of the range. Skip if reward/risk < 1.5.
+4. Close half halfway to the target and move the stop to entry plus one spread; the rest runs to target, stop or time exit.
+
+## Selection
+
+Eight candidates (hourly or hourly + raids x displacement 1.0 / 1.5 ATR x full / halfway exit) on four pairs. Rule on 2021-12-01..2024-05-31 only: eligible pairs mean R > 0 and t >= 2; at least two pairs; pooled win rate >= 55%; at least 100 trades a year; highest pooled t.
+
+## Evidence (FXCM, measured spreads, one extra spread of slippage on stop exits; net R)
+
+| Period | Trades | Win % | Mean R | Total R | t | Avg win | Avg loss |
+|---|---|---|---|---|---|---|---|
+| 2021-12 to 2024-05 (selection) | 595 | 71.3 | +0.57 | +341 | 10.1 | +1.26 | -1.13 |
+| 2024-06 to 2026-11 (read once) | 544 | 69.1 | +0.57 | +312 | 9.3 | +1.33 | -1.13 |
+
+Read-once period by pair: EURUSD 127 trades 60.6% +0.45R; GBPUSD 126 trades 74.6% +0.71R; USDJPY 137 trades 72.3% +0.56R; AUDUSD 154 trades 68.8% +0.58R. About 4-5 trades a week across the four pairs.
+
+Replay 2026-11-02 to 2026-12-11 (last published FXCM week; run 50625780156): 24 trades, 14 wins, +1.5R. Weeks: +0.9, -0.5, +1.8, +0.5, +2.1, -3.3R.
+
+## Assumptions and limitations
+
+- All eight candidates looked good on FXCM, unlike on HistData (rounds 1-5). FXCM and Twelve Data broadly agree (round 6); HistData is the outlier. That makes the result more believable but not proven.
+- Fills: limit orders at the mid price plus half the measured spread; no queue or partial-fill modelling. 5-minute bars hide the order of moves inside a bar (stop assumed first).
+- Cumulative ICT trials: 177. The read-once t of 9.3 is far above any multiple-testing hurdle, but the period was seen for related models on other feeds.
+- The daily forward test needs a daily source; FXCM lags about a week, so last-week checks use Twelve Data (assumed spreads) until FXCM publishes.
