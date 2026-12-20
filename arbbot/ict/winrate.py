@@ -288,7 +288,10 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     slip = cfg["costs"]["slippage_spread_mult_on_stops"]
     dfs = {}
     for m in dc["symbols"]:
-        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+        if m.get("source") == "twelvedata":
+            df = cem._twelvedata(m, dc)
+        else:
+            df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
         df = df[(df.index >= pd.Timestamp(dc["start"], tz="UTC")) & (df.index < pd.Timestamp(dc["end"], tz="UTC") + pd.Timedelta(days=1))]
         dfs[m["symbol"]] = resample(df, cfg.get("bar_minutes", 1))
 

@@ -202,10 +202,12 @@ def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
     to stay under the 5000-bar page; times are requested in New York wall-clock."""
     from arbbot import twelvedata   # shared, strategy-neutral data client
     parts = []
-    for a in pd.date_range(dc["start"], dc["end"], freq="7D"):
-        b = min(a + pd.Timedelta(days=7), pd.Timestamp(dc["end"]) + pd.Timedelta(days=1))
+    interval = m.get("interval", "1min")
+    step = {"1min": 7, "5min": 21}[interval]   # stays under the 5000-bar page for 24-hour markets
+    for a in pd.date_range(dc["start"], dc["end"], freq=f"{step}D"):
+        b = min(a + pd.Timedelta(days=step), pd.Timestamp(dc["end"]) + pd.Timedelta(days=1))
         try:
-            parts.append(twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval="1min", adjust="none",
+            parts.append(twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval=interval, adjust="none",
                                                      timezone=detect.NY))   # gold/FX default to UTC otherwise
         except twelvedata.TwelveDataError:
             continue   # a week with no bars (holiday) is not an error

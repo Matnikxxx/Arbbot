@@ -1,0 +1,316 @@
+{
+  "label": "Forex round 6, pre-registered 2026-12-20 before any result. Lesson from round 5: HistData and Twelve Data bars give different setups (HistData 0 trades vs Twelve Data 5 trades on 2026-11-02..13, same rules), so a HistData backtest does not describe the feed the replays and forward test use. Same 12 candidates as round 5 (HR/LN1/LN2 x RR 1.5/2.0 x full/halfway) on Twelve Data 5-minute EUR/USD, GBP/USD, USD/JPY, AUD/USD, 2021-12 to 2026-11 (about 5 years). Selection on 2021-12-01..2024-05-31 only with the round 3 rule; 2024-06-01..2026-11-30 read once; then the Nov-Dec 2026 replay. +12 trials, cumulative ICT 169.",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "EUR/USD",
+        "source": "twelvedata",
+        "interval": "5min",
+        "assumed_spread": 0.0001,
+        "price_range": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "symbol": "GBP/USD",
+        "source": "twelvedata",
+        "interval": "5min",
+        "assumed_spread": 0.00015,
+        "price_range": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "symbol": "USD/JPY",
+        "source": "twelvedata",
+        "interval": "5min",
+        "assumed_spread": 0.012,
+        "price_range": [
+          80,
+          200
+        ]
+      },
+      {
+        "symbol": "AUD/USD",
+        "source": "twelvedata",
+        "interval": "5min",
+        "assumed_spread": 0.00012,
+        "price_range": [
+          0.5,
+          1.1
+        ]
+      }
+    ],
+    "start": "2021-11-15",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2024-05-31"
+    ],
+    "recent": [
+      "2024-06-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "window_sets": {
+    "LN1": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "02:00",
+        "07:00",
+        "07:00",
+        "10:00",
+        "12:00"
+      ]
+    ],
+    "LN2": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "00:00",
+        "08:30",
+        "08:30",
+        "11:00",
+        "12:00"
+      ]
+    ],
+    "HR": [
+      [
+        "h01",
+        "00:00",
+        "01:00",
+        "01:00",
+        "02:00",
+        "16:00"
+      ],
+      [
+        "h02",
+        "01:00",
+        "02:00",
+        "02:00",
+        "03:00",
+        "16:00"
+      ],
+      [
+        "h03",
+        "02:00",
+        "03:00",
+        "03:00",
+        "04:00",
+        "16:00"
+      ],
+      [
+        "h04",
+        "03:00",
+        "04:00",
+        "04:00",
+        "05:00",
+        "16:00"
+      ],
+      [
+        "h05",
+        "04:00",
+        "05:00",
+        "05:00",
+        "06:00",
+        "16:00"
+      ],
+      [
+        "h06",
+        "05:00",
+        "06:00",
+        "06:00",
+        "07:00",
+        "16:00"
+      ],
+      [
+        "h07",
+        "06:00",
+        "07:00",
+        "07:00",
+        "08:00",
+        "16:00"
+      ],
+      [
+        "h08",
+        "07:00",
+        "08:00",
+        "08:00",
+        "09:00",
+        "16:00"
+      ],
+      [
+        "h09",
+        "08:00",
+        "09:00",
+        "09:00",
+        "10:00",
+        "16:00"
+      ],
+      [
+        "h10",
+        "09:00",
+        "10:00",
+        "10:00",
+        "11:00",
+        "16:00"
+      ],
+      [
+        "h11",
+        "10:00",
+        "11:00",
+        "11:00",
+        "12:00",
+        "16:00"
+      ],
+      [
+        "h12",
+        "11:00",
+        "12:00",
+        "12:00",
+        "13:00",
+        "16:00"
+      ],
+      [
+        "h13",
+        "12:00",
+        "13:00",
+        "13:00",
+        "14:00",
+        "16:00"
+      ],
+      [
+        "h14",
+        "13:00",
+        "14:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
+      [
+        "h15",
+        "14:00",
+        "15:00",
+        "15:00",
+        "16:00",
+        "16:00"
+      ]
+    ]
+  },
+  "exits": {
+    "half": {
+      "tp1": "half",
+      "part": 0.5
+    }
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_pairs": 2,
+    "min_win": 0.55
+  },
+  "candidates": [
+    {
+      "name": "HR_rr1.5_base",
+      "windows": "HR",
+      "rr": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "HR_rr1.5_half",
+      "windows": "HR",
+      "rr": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "HR_rr2.0_base",
+      "windows": "HR",
+      "rr": 2.0,
+      "exit": "base"
+    },
+    {
+      "name": "HR_rr2.0_half",
+      "windows": "HR",
+      "rr": 2.0,
+      "exit": "half"
+    },
+    {
+      "name": "LN1_rr1.5_base",
+      "windows": "LN1",
+      "rr": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "LN1_rr1.5_half",
+      "windows": "LN1",
+      "rr": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "LN1_rr2.0_base",
+      "windows": "LN1",
+      "rr": 2.0,
+      "exit": "base"
+    },
+    {
+      "name": "LN1_rr2.0_half",
+      "windows": "LN1",
+      "rr": 2.0,
+      "exit": "half"
+    },
+    {
+      "name": "LN2_rr1.5_base",
+      "windows": "LN2",
+      "rr": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "LN2_rr1.5_half",
+      "windows": "LN2",
+      "rr": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "LN2_rr2.0_base",
+      "windows": "LN2",
+      "rr": 2.0,
+      "exit": "base"
+    },
+    {
+      "name": "LN2_rr2.0_half",
+      "windows": "LN2",
+      "rr": 2.0,
+      "exit": "half"
+    }
+  ],
+  "bar_minutes": 5
+}
