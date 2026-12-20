@@ -304,7 +304,9 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
 
     R, rows = {}, []
     for c in cfg["candidates"]:
-        w = _session_windows(cfg["window_sets"][c["windows"]], c["rr"], cfg.get("bar_minutes", 1))
+        w = _session_windows(sum((cfg["window_sets"][k] for k in c["windows"].split("+")), []), c["rr"], cfg.get("bar_minutes", 1))
+        for x in w:
+            x["k_disp"] = c.get("k_disp", 1.5)
         for s, df in dfs.items():
             j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
             if not len(j):   # no trades for this pair (short replays)
@@ -325,7 +327,8 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
         a, b = per["development"]
         x = pooled[(pooled["date"] >= a) & (pooled["date"] <= b)]["net_r"] if len(pooled) else pd.Series(dtype=float)
         s_ = st(x)
-        ok = len(pairs) >= sel["min_pairs"] and (s_["win"] or 0) >= sel["min_win"]
+        yrs = (per["development"][1] - per["development"][0]).days / 365.25
+        ok = len(pairs) >= sel["min_pairs"] and (s_["win"] or 0) >= sel["min_win"] and s_["n"] / yrs >= sel.get("min_trades_per_year", 0)
         sc.append({"candidate": c["name"], "pairs": pairs, "eligible": ok, **{f"dev_{k}": v for k, v in s_.items()}})
     el = [x for x in sc if x["eligible"]]
     chosen = max(el, key=lambda x: x["dev_t"])["candidate"] if el else None

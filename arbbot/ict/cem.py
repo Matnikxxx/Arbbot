@@ -68,7 +68,7 @@ def journal(df: pd.DataFrame, windows: list[dict], costs: dict) -> pd.DataFrame:
     parts = []
     for w in windows:
         p = sb.SBParams(window=tuple(w["window"]), ref=tuple(w["ref"]), exit=w["exit"], variant="strict",
-                        min_ref_bars=w.get("min_ref_bars", 45), rr_min=w.get("rr_min", 2.0))
+                        min_ref_bars=w.get("min_ref_bars", 45), rr_min=w.get("rr_min", 2.0), k_disp=w.get("k_disp", 1.5))
         tr = sb.run(df, p)
         if len(tr):
             parts.append(tr.assign(window=w["name"], session=w.get("session", w["name"])))
@@ -204,13 +204,25 @@ def _twelvedata(m: dict, dc: dict) -> pd.DataFrame:
     parts = []
     interval = m.get("interval", "1min")
     step = {"1min": 7, "5min": 21}[interval]   # stays under the 5000-bar page for 24-hour markets
-    for a in pd.date_range(dc["start"], dc["end"], freq=f"{step}D"):
-        b = min(a + pd.Timedelta(days=step), pd.Timestamp(dc["end"]) + pd.Timedelta(days=1))
+    # Chunks are aligned to a fixed epoch so complete ones can be reused from the Actions cache (data/ is gitignored).
+    epoch, start, end = pd.Timestamp("2000-01-03"), pd.Timestamp(dc["start"]), pd.Timestamp(dc["end"])
+    first = epoch + pd.Timedelta(days=step * ((start - epoch).days // step))
+    cache = Path("data/ict/twelvedata")
+    for a in pd.date_range(first, end, freq=f"{step}D"):
+        b = a + pd.Timedelta(days=step)
+        f = cache / f"{m['symbol'].replace('/', '')}_{interval}_{a:%Y%m%d}.csv"
+        if f.exists():
+            parts.append(pd.read_csv(f, index_col=0, parse_dates=True))
+            continue
         try:
-            parts.append(twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval=interval, adjust="none",
-                                                     timezone=detect.NY))   # gold/FX default to UTC otherwise
+            x = twelvedata.fetch_prices(m["symbol"], f"{a:%Y-%m-%d}", f"{b:%Y-%m-%d}", interval=interval, adjust="none",
+                                        timezone=detect.NY)   # gold/FX default to UTC otherwise
         except twelvedata.TwelveDataError:
             continue   # a week with no bars (holiday) is not an error
+        parts.append(x)
+        if b < pd.Timestamp.now() - pd.Timedelta(days=2):   # only complete chunks are cached
+            cache.mkdir(parents=True, exist_ok=True)
+            x.to_csv(f)
     df = pd.concat(parts).sort_index()
     df = df[~df.index.duplicated()][["open", "high", "low", "close"]]
     df.index = df.index.tz_localize(detect.NY, ambiguous="NaT", nonexistent="NaT").tz_convert("UTC")
