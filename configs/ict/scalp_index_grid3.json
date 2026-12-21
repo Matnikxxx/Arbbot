@@ -1,0 +1,299 @@
+{
+  "label": "Index scalping grid 3, pre-registered 2026-12-21 before any result, at the user's request for a higher win rate than card 20 while keeping frequency: card 20's Q30 one-minute setup (RR >= 2.0) with displacement 0.75/1.0 x ATR, exit base / half at 1R then breakeven (tp1r) / half halfway then breakeven (half), and an optional minimum stop of 3 spreads. US100 (NSXUSD) and US500 (SPXUSD) HistData CFD, assumed spreads. Selection on development (2021-12 to 2024-05) only: both markets mean R > 0 and t >= 2, >= 208 pooled trades a year, pooled win rate >= 55%, average win >= average loss; highest pooled t wins. Recent (2024-06 to 2026-11) read once. +12 trials, cumulative ICT 231. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2021-11-15",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2024-05-31"
+    ],
+    "recent": [
+      "2024-06-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "window_sets": {
+    "Q30": [
+      [
+        "h08:00",
+        "07:30",
+        "08:00",
+        "08:00",
+        "08:30",
+        "09:00"
+      ],
+      [
+        "h08:30",
+        "08:00",
+        "08:30",
+        "08:30",
+        "09:00",
+        "09:30"
+      ],
+      [
+        "h09:00",
+        "08:30",
+        "09:00",
+        "09:00",
+        "09:30",
+        "10:00"
+      ],
+      [
+        "h09:30",
+        "09:00",
+        "09:30",
+        "09:30",
+        "10:00",
+        "10:30"
+      ],
+      [
+        "h10:00",
+        "09:30",
+        "10:00",
+        "10:00",
+        "10:30",
+        "11:00"
+      ],
+      [
+        "h10:30",
+        "10:00",
+        "10:30",
+        "10:30",
+        "11:00",
+        "11:30"
+      ],
+      [
+        "h11:00",
+        "10:30",
+        "11:00",
+        "11:00",
+        "11:30",
+        "12:00"
+      ],
+      [
+        "h11:30",
+        "11:00",
+        "11:30",
+        "11:30",
+        "12:00",
+        "12:30"
+      ],
+      [
+        "h12:00",
+        "11:30",
+        "12:00",
+        "12:00",
+        "12:30",
+        "13:00"
+      ],
+      [
+        "h12:30",
+        "12:00",
+        "12:30",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      [
+        "h13:00",
+        "12:30",
+        "13:00",
+        "13:00",
+        "13:30",
+        "14:00"
+      ],
+      [
+        "h13:30",
+        "13:00",
+        "13:30",
+        "13:30",
+        "14:00",
+        "14:30"
+      ],
+      [
+        "h14:00",
+        "13:30",
+        "14:00",
+        "14:00",
+        "14:30",
+        "15:00"
+      ],
+      [
+        "h14:30",
+        "14:00",
+        "14:30",
+        "14:30",
+        "15:00",
+        "15:30"
+      ],
+      [
+        "h15:00",
+        "14:30",
+        "15:00",
+        "15:00",
+        "15:30",
+        "16:00"
+      ],
+      [
+        "h15:30",
+        "15:00",
+        "15:30",
+        "15:30",
+        "16:00",
+        "16:00"
+      ]
+    ]
+  },
+  "exits": {
+    "tp1r": {
+      "tp1": "1r",
+      "part": 0.5
+    },
+    "half": {
+      "tp1": "half",
+      "part": 0.5
+    }
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_pairs": 2,
+    "min_win": 0.55,
+    "min_trades_per_year": 208,
+    "min_payoff": 1.0
+  },
+  "candidates": [
+    {
+      "name": "Q30_rr2.0_disp0.75_base_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "base",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp0.75_base_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "base",
+      "min_risk_spreads": 3
+    },
+    {
+      "name": "Q30_rr2.0_disp0.75_tp1r_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "tp1r",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp0.75_tp1r_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "tp1r",
+      "min_risk_spreads": 3
+    },
+    {
+      "name": "Q30_rr2.0_disp0.75_half_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "half",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp0.75_half_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 0.75,
+      "exit": "half",
+      "min_risk_spreads": 3
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_base_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "base",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_base_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "base",
+      "min_risk_spreads": 3
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_tp1r_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "tp1r",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_tp1r_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "tp1r",
+      "min_risk_spreads": 3
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_half_risk0",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "half",
+      "min_risk_spreads": 0
+    },
+    {
+      "name": "Q30_rr2.0_disp1.0_half_risk3",
+      "windows": "Q30",
+      "rr": 2.0,
+      "k_disp": 1.0,
+      "exit": "half",
+      "min_risk_spreads": 3
+    }
+  ],
+  "bar_minutes": 1,
+  "monthly": true
+}

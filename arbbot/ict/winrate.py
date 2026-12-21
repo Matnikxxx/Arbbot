@@ -317,6 +317,8 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
             x["k_disp"] = c.get("k_disp", 1.5)
         for s, df in dfs.items():
             j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
+            if len(j) and c.get("min_risk_spreads"):   # stop at least k spreads wide (known when the order is placed)
+                j = j[j["risk"] >= c["min_risk_spreads"] * j["spread_in"]].reset_index(drop=True)
             if not len(j):   # no trades for this pair (short replays)
                 j = pd.DataFrame(columns=["date", "window", "net_r", "exit_time"])
             elif c["exit"] != "base":
