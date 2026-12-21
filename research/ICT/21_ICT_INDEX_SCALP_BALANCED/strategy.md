@@ -1,4 +1,6 @@
-# 21. ICT Index Scalp Balanced (Q30_rr2.0_disp0.75_half_risk3) [Experimental]
+# 21. ICT Index Scalp strategy (saved; Q30_rr2.0_disp0.75_half_risk3) [Experimental]
+
+Saved 2026-12-21 as the user's scalping strategy. Config: `configs/ict/ict_index_scalp.json`. Not forward tested.
 
 Chosen 2026-12-21 from a pre-registered 12-candidate grid (`configs/ict/scalp_index_grid3.json`, Actions run 50875713246), at the user's request for a higher win rate than card 20 at a similar frequency. Selection rules: at least 4 trades a week, pooled win rate ≥ 55%, average win ≥ average loss, both markets t ≥ 2. Cumulative ICT trials: 231.
 

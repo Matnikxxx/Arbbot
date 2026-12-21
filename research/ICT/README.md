@@ -55,3 +55,11 @@ The ten folders:
 - **Every numeric threshold is either a repository's own choice or this library's proposal.** None is presented as official ICT.
 - **All example charts are schematic and hypothetical.** No real prices are used.
 - **The coded real-data tests found** (R1, R2, R5, R6) were negative or inconclusive after costs.
+
+## Saved strategies (user's choices; all [Experimental], none proven live)
+
+| Name | Card | Config | Forward test |
+|---|---|---|---|
+| ICT Index and Gold | `13_ICT_INDEX_GOLD/` | `configs/ict/ict_index_gold.json` | Index ledger in `forward/` (booked with the card 12 rules) |
+| ICT Forex Frequent | `18_ICT_FOREX_FREQUENT/` | `configs/ict/forward_forex.json` | `forward/forex/` |
+| ICT Index Scalp | `21_ICT_INDEX_SCALP_BALANCED/` | `configs/ict/ict_index_scalp.json` | None yet |
