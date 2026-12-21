@@ -444,3 +444,7 @@ User rejected card 14. Session-range grid (`configs/ict/fx_grid.json`, run 50546
 ## Forex round 7 on FXCM (2026-12-20), +8 trials (cumulative ICT 177)
 
 FXCM public bid/ask 1-minute candles found and wired (`arbbot/ict/fxcm.py`). Frequency rule (>= 100 trades a year). Chosen HR+LN2_disp1.0_half: read-once 2024-06..2026-11 544 trades, 69.1% wins, +0.57R, t 9.3. Nov 2 - Dec 11 replay: 24 trades, 14 wins, +1.5R. Card 18. Last week (Dec 14-18) pending: FXCM not yet published, Twelve Data credits exhausted.
+
+## Index scalping grid (2026-12-21)
+
+24 pre-registered candidates (Q15, OR and Q30 windows × RR 1.0/1.5 × displacement 1.0/1.5 × base/half exits), one-minute HistData bars for US100 and US500. Cumulative ICT trials: 201. Chosen: Q15_rr1.5_disp1.0_half. Read-once 2024-06 to 2026-11: 321 trades, 66.7% win rate, +0.42R mean, t 5.0. Card 19.
