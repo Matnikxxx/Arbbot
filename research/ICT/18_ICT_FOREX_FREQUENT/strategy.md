@@ -41,3 +41,22 @@ Replay 2026-11-02 to 2026-12-11 (last published FXCM week; run 50625780156): 24 
 
 2026-11-23 to 12-18: 27 trades, 18 wins (67%), +5.2R. Weeks: +2.0, +2.2, -2.2, +3.1R. Last week (12-14 to 12-18): 9 trades, 6 wins, +3.1R (AUDUSD 6 trades +2.4R, GBPUSD 2 trades -0.4R, USDJPY 1 trade +1.1R, EURUSD none).
 Yahoo has about 210-230 of 288 five-minute bars a day (gaps), so it is a rough check. Overlap with FXCM (11-30 to 12-11): Yahoo +0.0R, FXCM -1.2R.
+
+## 2026 month by month (net R, four pairs pooled)
+
+FXCM (run 50767298077) except May-July, which FXCM does not serve (2026 weeks 18-31 return 404; weeks 2024-01, 35, 51-52 and 2025-01, 02, 29, 30 are also missing, so the 5-year results above skip those weeks). May-July from Twelve Data 5-minute (run 50768772354, assumed spreads). December: FXCM to 12-11 plus Yahoo 12-14..18.
+
+| Month | Trades | Win% | Total R | Source |
+|---|---|---|---|---|
+| Jan | 21 | 81 | +11.0 | FXCM |
+| Feb | 17 | 53 | -1.0 | FXCM |
+| Mar | 25 | 60 | +9.0 | FXCM |
+| Apr | 14 | 64 | +9.5 | FXCM |
+| May | 19 | 63 | +6.6 | Twelve Data |
+| Jun | 17 | 71 | +7.0 | Twelve Data |
+| Jul | 21 | 67 | +6.7 | Twelve Data |
+| Aug | 19 | 84 | +13.4 | FXCM |
+| Sep | 27 | 78 | +20.0 | FXCM |
+| Oct | 33 | 76 | +24.5 | FXCM |
+| Nov | 19 | 63 | +2.7 | FXCM |
+| Dec (to 18th) | 14 | 57 | +1.9 | FXCM to 11th (-1.2), Yahoo 14-18 (+3.1) |
