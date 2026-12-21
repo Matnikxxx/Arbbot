@@ -349,20 +349,21 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
                 yearly.append({"market": s, "year": int(y), **st(g["net_r"])})
         allj = pd.concat([R[(chosen, s)] for s in pairs])
         for k, (a, b) in per.items():
-            pooled_rows.append({"period": k, **st(allj[(allj["date"] >= a) & (allj["date"] <= b)]["net_r"])})
+            pooled_rows.append({"period": k, **st(allj[(allj["date"] >= a) & (allj["date"] <= b)]["net_r"]),
+                                "per_week": round(len(allj[(allj["date"] >= a) & (allj["date"] <= b)]) / (((b - a).days + 1) / 7), 1)})
     summary = {"label": cfg["label"], "selection": sc, "chosen": chosen, "pooled_chosen": pooled_rows, "table": rows, "yearly": yearly}
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
     L = ["# Session-range grid", "", "Experimental. HistData CFD, assumed spreads, net R.", "", "## Selection (development only)", "",
          "| Candidate | Eligible pairs | Eligible | Dev trades | Dev win% | Dev mean R | Dev t |", "|---|---|---|---|---|---|---|"]
     L += [f"| {x['candidate']} | {','.join(x['pairs'])} | {x['eligible']} | {x['dev_n']} | {100*(x['dev_win'] or 0):.1f} | {x['dev_mean_r']} | {x['dev_t']} |" for x in sc]
-    L += ["", f"Chosen: {chosen}", "", "## Chosen, pooled over its pairs", "", "| Period | Trades | Win% | Mean R | Total R | t | Avg win | Avg loss |", "|---|---|---|---|---|---|---|---|"]
-    L += [f"| {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} | {r['avg_win']} | {r['avg_loss']} |" for r in pooled_rows]
+    L += ["", f"Chosen: {chosen}", "", "## Chosen, pooled over its pairs", "", "| Period | Trades | Per week | Win% | Mean R | Total R | t | Avg win | Avg loss |", "|---|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r['period']} | {r['n']} | {r['per_week']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} | {r['avg_win']} | {r['avg_loss']} |" for r in pooled_rows]
     L += ["", "## All candidates by pair", "", "| Candidate | Market | Period | Trades | Win% | Mean R | Total R | t |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {r['candidate']} | {r['market']} | {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} |" for r in rows]
     L += ["", "## Chosen by year", "", "| Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|"]
     L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
     if cfg.get("monthly"):   # month-by-month table per candidate, pairs pooled and per pair
-        for c in cfg["candidates"]:
+        for c in [c for c in cfg["candidates"] if not chosen or c["name"] == chosen]:   # chosen only, when there is one
             allj = pd.concat([R[(c["name"], s)].assign(pair=s) for s in dfs])
             if not len(allj):
                 continue

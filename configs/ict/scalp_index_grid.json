@@ -1,0 +1,506 @@
+{
+  "label": "Index scalping grid, pre-registered 2026-12-21 before any result, at the user's request: ICT sweep + MSS + FVG entries on one-minute bars with short reference ranges (15 or 30 minutes, or the 09:30-09:45 opening range) and time exits 30-45 minutes after the window. US100 (NSXUSD) and US500 (SPXUSD) HistData CFD, assumed spreads. Selection on development (2021-12 to 2024-05) only: both markets mean R > 0 and t >= 2, pooled win rate >= 65%, >= 50 trades a year; highest pooled t wins. Recent (2024-06 to 2026-11) read once. +24 trials, cumulative ICT 201. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2021-11-15",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2024-05-31"
+    ],
+    "recent": [
+      "2024-06-01",
+      "2026-11-30"
+    ],
+    "last5": [
+      "2021-12-01",
+      "2026-11-30"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "window_sets": {
+    "Q15": [
+      [
+        "q09:45",
+        "09:30",
+        "09:45",
+        "09:45",
+        "10:00",
+        "10:30"
+      ],
+      [
+        "q10:00",
+        "09:45",
+        "10:00",
+        "10:00",
+        "10:15",
+        "10:45"
+      ],
+      [
+        "q10:15",
+        "10:00",
+        "10:15",
+        "10:15",
+        "10:30",
+        "11:00"
+      ],
+      [
+        "q10:30",
+        "10:15",
+        "10:30",
+        "10:30",
+        "10:45",
+        "11:15"
+      ],
+      [
+        "q10:45",
+        "10:30",
+        "10:45",
+        "10:45",
+        "11:00",
+        "11:30"
+      ],
+      [
+        "q11:00",
+        "10:45",
+        "11:00",
+        "11:00",
+        "11:15",
+        "11:45"
+      ],
+      [
+        "q11:15",
+        "11:00",
+        "11:15",
+        "11:15",
+        "11:30",
+        "12:00"
+      ],
+      [
+        "q11:30",
+        "11:15",
+        "11:30",
+        "11:30",
+        "11:45",
+        "12:15"
+      ],
+      [
+        "q13:45",
+        "13:30",
+        "13:45",
+        "13:45",
+        "14:00",
+        "14:30"
+      ],
+      [
+        "q14:00",
+        "13:45",
+        "14:00",
+        "14:00",
+        "14:15",
+        "14:45"
+      ],
+      [
+        "q14:15",
+        "14:00",
+        "14:15",
+        "14:15",
+        "14:30",
+        "15:00"
+      ],
+      [
+        "q14:30",
+        "14:15",
+        "14:30",
+        "14:30",
+        "14:45",
+        "15:15"
+      ],
+      [
+        "q14:45",
+        "14:30",
+        "14:45",
+        "14:45",
+        "15:00",
+        "15:30"
+      ],
+      [
+        "q15:00",
+        "14:45",
+        "15:00",
+        "15:00",
+        "15:15",
+        "15:45"
+      ],
+      [
+        "q15:15",
+        "15:00",
+        "15:15",
+        "15:15",
+        "15:30",
+        "16:00"
+      ],
+      [
+        "q15:30",
+        "15:15",
+        "15:30",
+        "15:30",
+        "15:45",
+        "16:00"
+      ]
+    ],
+    "OR": [
+      [
+        "or",
+        "09:30",
+        "09:45",
+        "09:45",
+        "11:00",
+        "11:30"
+      ]
+    ],
+    "Q30": [
+      [
+        "h08:00",
+        "07:30",
+        "08:00",
+        "08:00",
+        "08:30",
+        "09:00"
+      ],
+      [
+        "h08:30",
+        "08:00",
+        "08:30",
+        "08:30",
+        "09:00",
+        "09:30"
+      ],
+      [
+        "h09:00",
+        "08:30",
+        "09:00",
+        "09:00",
+        "09:30",
+        "10:00"
+      ],
+      [
+        "h09:30",
+        "09:00",
+        "09:30",
+        "09:30",
+        "10:00",
+        "10:30"
+      ],
+      [
+        "h10:00",
+        "09:30",
+        "10:00",
+        "10:00",
+        "10:30",
+        "11:00"
+      ],
+      [
+        "h10:30",
+        "10:00",
+        "10:30",
+        "10:30",
+        "11:00",
+        "11:30"
+      ],
+      [
+        "h11:00",
+        "10:30",
+        "11:00",
+        "11:00",
+        "11:30",
+        "12:00"
+      ],
+      [
+        "h11:30",
+        "11:00",
+        "11:30",
+        "11:30",
+        "12:00",
+        "12:30"
+      ],
+      [
+        "h12:00",
+        "11:30",
+        "12:00",
+        "12:00",
+        "12:30",
+        "13:00"
+      ],
+      [
+        "h12:30",
+        "12:00",
+        "12:30",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      [
+        "h13:00",
+        "12:30",
+        "13:00",
+        "13:00",
+        "13:30",
+        "14:00"
+      ],
+      [
+        "h13:30",
+        "13:00",
+        "13:30",
+        "13:30",
+        "14:00",
+        "14:30"
+      ],
+      [
+        "h14:00",
+        "13:30",
+        "14:00",
+        "14:00",
+        "14:30",
+        "15:00"
+      ],
+      [
+        "h14:30",
+        "14:00",
+        "14:30",
+        "14:30",
+        "15:00",
+        "15:30"
+      ],
+      [
+        "h15:00",
+        "14:30",
+        "15:00",
+        "15:00",
+        "15:30",
+        "16:00"
+      ],
+      [
+        "h15:30",
+        "15:00",
+        "15:30",
+        "15:30",
+        "16:00",
+        "16:00"
+      ]
+    ]
+  },
+  "exits": {
+    "half": {
+      "tp1": "half",
+      "part": 0.5
+    }
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_pairs": 2,
+    "min_win": 0.65,
+    "min_trades_per_year": 50
+  },
+  "candidates": [
+    {
+      "name": "Q15_rr1.0_disp1.0_base",
+      "windows": "Q15",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "Q15_rr1.0_disp1.0_half",
+      "windows": "Q15",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "Q15_rr1.0_disp1.5_base",
+      "windows": "Q15",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "Q15_rr1.0_disp1.5_half",
+      "windows": "Q15",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "Q15_rr1.5_disp1.0_base",
+      "windows": "Q15",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "Q15_rr1.5_disp1.0_half",
+      "windows": "Q15",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "Q15_rr1.5_disp1.5_base",
+      "windows": "Q15",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "Q15_rr1.5_disp1.5_half",
+      "windows": "Q15",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "OR_rr1.0_disp1.0_base",
+      "windows": "OR",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "OR_rr1.0_disp1.0_half",
+      "windows": "OR",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "OR_rr1.0_disp1.5_base",
+      "windows": "OR",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "OR_rr1.0_disp1.5_half",
+      "windows": "OR",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "OR_rr1.5_disp1.0_base",
+      "windows": "OR",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "OR_rr1.5_disp1.0_half",
+      "windows": "OR",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "OR_rr1.5_disp1.5_base",
+      "windows": "OR",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "OR_rr1.5_disp1.5_half",
+      "windows": "OR",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "Q30_rr1.0_disp1.0_base",
+      "windows": "Q30",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "Q30_rr1.0_disp1.0_half",
+      "windows": "Q30",
+      "rr": 1.0,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "Q30_rr1.0_disp1.5_base",
+      "windows": "Q30",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "Q30_rr1.0_disp1.5_half",
+      "windows": "Q30",
+      "rr": 1.0,
+      "k_disp": 1.5,
+      "exit": "half"
+    },
+    {
+      "name": "Q30_rr1.5_disp1.0_base",
+      "windows": "Q30",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "base"
+    },
+    {
+      "name": "Q30_rr1.5_disp1.0_half",
+      "windows": "Q30",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "half"
+    },
+    {
+      "name": "Q30_rr1.5_disp1.5_base",
+      "windows": "Q30",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "base"
+    },
+    {
+      "name": "Q30_rr1.5_disp1.5_half",
+      "windows": "Q30",
+      "rr": 1.5,
+      "k_disp": 1.5,
+      "exit": "half"
+    }
+  ],
+  "bar_minutes": 1,
+  "monthly": true
+}
