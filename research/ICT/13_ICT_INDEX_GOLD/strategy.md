@@ -68,3 +68,15 @@ HistData has no Dow series, so the ETF is the proxy. Its tiny assumed spread mak
 | Trades | 18 | 82 | 97 | 66 | 73 | 69 | 397 |
 | Win % | 61.1 | 57.3 | 56.7 | 54.5 | 50.7 | 56.5 | 55.4 |
 | Total R | +23.3 | +79.7 | +79.2 | +65.9 | +91.5 | +45.3 | +373.0 (t 7.4) |
+
+## Prop-firm challenge replay (2026-12-21, analysis at the user's request, not a trial)
+
+Config `configs/ict/prop_index_gold.json`, Actions run 50830452117. 2021-12 to 2026-11, pooled: US100 (NSXUSD), US500 (SPXUSD) and gold (XAUUSD) from HistData, plus DIA from Twelve Data. That is 3,258 trades on 1,174 days. Worst day −9.0R, best day +27.7R, maximum drawdown 21.8R, longest run without a win 8 trades. US100 and US500 often lose on the same day. The method and caveats are the same as card 18's replay: generic assumed rules, overlapping Monday starts, closed-trade equity only, assumed spreads.
+
+| Rules | Risk 0.5% pass | Risk 1% pass | Risk 2% pass |
+|---|---|---|---|
+| 2-step 10%/5%, daily 5%, max 10% | 96.9% (median 23 days) | 64.1% (11) | 24.3% (8) |
+| 2-step 8%/5%, daily 5%, max 10%, best day ≤ 40% | 98.5% (35) | 47.1% (23) | 8.4% (13) |
+| 1-step 10%, daily 3%, trailing 6%, best day ≤ 30% | 66.3% (20) | 24.4% (11) | 3.8% (9) |
+
+Most failures are daily-loss breaches. With all four markets traded, only 0.5% risk is workable.

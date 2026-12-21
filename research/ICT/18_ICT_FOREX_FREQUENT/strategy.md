@@ -60,3 +60,15 @@ FXCM (run 50767298077) except May-July, which FXCM does not serve (2026 weeks 18
 | Oct | 33 | 76 | +24.5 | FXCM |
 | Nov | 19 | 63 | +2.7 | FXCM |
 | Dec (to 18th) | 14 | 57 | +1.9 | FXCM to 11th (-1.2), Yahoo 14-18 (+3.1) |
+
+## Prop-firm challenge replay (2026-12-21, analysis at the user's request, not a trial)
+
+Config `configs/ict/prop_forex.json`, Actions run 50830446160. FXCM 2021-12 to 2026-11, four pairs pooled: 1,149 trades on 695 days. Worst day −8.5R, best day +11.2R, maximum drawdown 11.1R, longest run without a win 5 trades. One attempt starts each Monday; attempts overlap, so they are not independent. Rule sets are generic assumptions, not a firm's verified terms. Equity counts closed trades only; floating losses on open positions are ignored, so breaches can be understated. The data has FXCM's missing weeks.
+
+| Rules | Risk 0.5% pass | Risk 1% pass | Risk 2% pass |
+|---|---|---|---|
+| 2-step 10%/5%, daily 5%, max 10% | 100% (median 32 days) | 97.8% (18) | 77.7% (11) |
+| 2-step 8%/5%, daily 5%, max 10%, best day ≤ 40% | 100% (35) | 96.9% (27) | 65.8% (20.5) |
+| 1-step 10%, daily 3%, trailing 6%, best day ≤ 30% | 97.8% (23) | 80.3% (17) | 42.4% (11) |
+
+Most failures are daily-loss breaches.
