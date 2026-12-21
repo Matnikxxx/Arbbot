@@ -1,20 +1,25 @@
 name: fxcm-probe
-# Manual only. Checks whether FXCM's public candle files can be downloaded (no key), prints the HTTP status
-# and the first rows. Research only; nothing is stored.
+# Manual only. Lists which FXCM public weekly 1-minute candle files exist (HTTP status per week). Nothing is stored.
 on:
   workflow_dispatch:
+    inputs:
+      pair: {default: EURUSD}
+      years: {default: "2025 2026"}
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - run: |
-          for u in m1/EURUSD/2022/10 m1/EURUSD/2024/30 m1/GBPUSD/2026/40 m1/USDJPY/2026/48 m1/EURUSD/2026/50; do
-            echo "=== $u"
-            curl -s -o f.gz -w "HTTP %{http_code} %{size_download} bytes\n" "https://candledata.fxcorporate.com/$u.csv.gz" || true
-            (gzip -dc f.gz 2>/dev/null | head -n 4) || true
-            echo "rows: $(gzip -dc f.gz 2>/dev/null | wc -l)"
-            sleep 2
+      - env: {PAIR: "${{ inputs.pair }}", YEARS: "${{ inputs.years }}"}
+        run: |
+          for y in $YEARS; do
+            line="$y:"
+            for w in $(seq 1 53); do
+              c=$(curl -s -o /dev/null -w "%{http_code}" "https://candledata.fxcorporate.com/m1/$PAIR/$y/$w.csv.gz")
+              line="$line $w=$c"
+              sleep 1
+            done
+            echo "$line"
           done
