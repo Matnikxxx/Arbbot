@@ -337,6 +337,8 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
         s_ = st(x)
         yrs = (per["development"][1] - per["development"][0]).days / 365.25
         ok = len(pairs) >= sel["min_pairs"] and (s_["win"] or 0) >= sel["min_win"] and s_["n"] / yrs >= sel.get("min_trades_per_year", 0)
+        payoff = s_["avg_win"] / -s_["avg_loss"] if s_["avg_win"] and s_["avg_loss"] else 0.0
+        ok = ok and payoff >= sel.get("min_payoff", 0)   # average win / average loss
         sc.append({"candidate": c["name"], "pairs": pairs, "eligible": ok, **{f"dev_{k}": v for k, v in s_.items()}})
     el = [x for x in sc if x["eligible"]]
     chosen = max(el, key=lambda x: x["dev_t"])["candidate"] if el else None
