@@ -1,0 +1,285 @@
+{
+  "label": "Prop-firm challenge replay (analysis at the user's request, not a trial) of the ICT Forex Frequent strategy (card 18) on FXCM 2021-12 to 2026-11, all four pairs. Rule sets are generic assumptions, not a firm's verified terms.",
+  "data": {
+    "source": "fxcm",
+    "symbols": [
+      {
+        "symbol": "EURUSD",
+        "source": "fxcm",
+        "price_range": [
+          0.8,
+          1.6
+        ]
+      },
+      {
+        "symbol": "GBPUSD",
+        "source": "fxcm",
+        "price_range": [
+          1.0,
+          2.0
+        ]
+      },
+      {
+        "symbol": "USDJPY",
+        "source": "fxcm",
+        "price_range": [
+          80,
+          200
+        ]
+      },
+      {
+        "symbol": "AUDUSD",
+        "source": "fxcm",
+        "price_range": [
+          0.5,
+          1.1
+        ]
+      }
+    ],
+    "start": "2021-11-15",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 1.0
+  },
+  "periods": {
+    "development": [
+      "2021-12-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slippage_spread_mult_on_stops": 1.0,
+    "commission_bps_per_side": 0.0
+  },
+  "window_sets": {
+    "LN1": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "02:00",
+        "07:00",
+        "07:00",
+        "10:00",
+        "12:00"
+      ]
+    ],
+    "LN2": [
+      [
+        "london",
+        "00:00",
+        "02:00",
+        "02:00",
+        "05:00",
+        "12:00"
+      ],
+      [
+        "ny",
+        "00:00",
+        "08:30",
+        "08:30",
+        "11:00",
+        "12:00"
+      ]
+    ],
+    "HR": [
+      [
+        "h01",
+        "00:00",
+        "01:00",
+        "01:00",
+        "02:00",
+        "16:00"
+      ],
+      [
+        "h02",
+        "01:00",
+        "02:00",
+        "02:00",
+        "03:00",
+        "16:00"
+      ],
+      [
+        "h03",
+        "02:00",
+        "03:00",
+        "03:00",
+        "04:00",
+        "16:00"
+      ],
+      [
+        "h04",
+        "03:00",
+        "04:00",
+        "04:00",
+        "05:00",
+        "16:00"
+      ],
+      [
+        "h05",
+        "04:00",
+        "05:00",
+        "05:00",
+        "06:00",
+        "16:00"
+      ],
+      [
+        "h06",
+        "05:00",
+        "06:00",
+        "06:00",
+        "07:00",
+        "16:00"
+      ],
+      [
+        "h07",
+        "06:00",
+        "07:00",
+        "07:00",
+        "08:00",
+        "16:00"
+      ],
+      [
+        "h08",
+        "07:00",
+        "08:00",
+        "08:00",
+        "09:00",
+        "16:00"
+      ],
+      [
+        "h09",
+        "08:00",
+        "09:00",
+        "09:00",
+        "10:00",
+        "16:00"
+      ],
+      [
+        "h10",
+        "09:00",
+        "10:00",
+        "10:00",
+        "11:00",
+        "16:00"
+      ],
+      [
+        "h11",
+        "10:00",
+        "11:00",
+        "11:00",
+        "12:00",
+        "16:00"
+      ],
+      [
+        "h12",
+        "11:00",
+        "12:00",
+        "12:00",
+        "13:00",
+        "16:00"
+      ],
+      [
+        "h13",
+        "12:00",
+        "13:00",
+        "13:00",
+        "14:00",
+        "16:00"
+      ],
+      [
+        "h14",
+        "13:00",
+        "14:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ],
+      [
+        "h15",
+        "14:00",
+        "15:00",
+        "15:00",
+        "16:00",
+        "16:00"
+      ]
+    ]
+  },
+  "exits": {
+    "half": {
+      "tp1": "half",
+      "part": 0.5
+    }
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_pairs": 2,
+    "min_win": 0.55,
+    "min_trades_per_year": 100
+  },
+  "candidates": [
+    {
+      "name": "HR+LN2_disp1.0_half",
+      "windows": "HR+LN2",
+      "rr": 1.5,
+      "k_disp": 1.0,
+      "exit": "half"
+    }
+  ],
+  "bar_minutes": 5,
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}

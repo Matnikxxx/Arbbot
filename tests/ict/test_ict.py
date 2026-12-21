@@ -310,3 +310,16 @@ def test_fxcm_parse_mid_and_spread():
     assert str(df.index[0]) == "2022-03-06 22:00:00+00:00"
     assert df["open"].iloc[0] == pytest.approx(1.1) and df["close"].iloc[0] == pytest.approx(1.2)
     assert df["spread"].iloc[0] == pytest.approx(0.2)
+
+
+def test_prop_simulate_pass_and_daily_fail():
+    from arbbot.ict import prop
+    rules = {"name": "t", "daily_loss": 5, "max_loss": 10, "consistency": 0.4, "phases": [{"target": 8}]}
+    days = pd.date_range("2026-01-05 15:00", periods=5, freq="D", tz="UTC")   # Monday start
+    good = pd.DataFrame({"exit_time": days, "net_r": [2.0] * 5})
+    assert prop.simulate(good, rules, 1.0)["pass_pct"] == 100.0
+    # one 8R day: 8% target hit but best day is 100% of profit, so consistency blocks the pass until more days
+    lumpy = pd.DataFrame({"exit_time": days[:1], "net_r": [8.0]})
+    assert prop.simulate(lumpy, rules, 1.0)["attempts"] == 0
+    bad = pd.DataFrame({"exit_time": [days[0]] * 6, "net_r": [-1.0] * 6})
+    assert prop.simulate(bad, rules, 1.0)["fail_daily_pct"] == 100.0

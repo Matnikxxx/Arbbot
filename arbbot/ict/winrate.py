@@ -90,7 +90,7 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     per = {k: (pd.Timestamp(a).date(), pd.Timestamp(b).date()) for k, (a, b) in cfg["periods"].items()}
     w = daytrade.windows(60, "all", 1.5)
     rows, yearly = [], []
-    res, probes = {}, {}
+    res, probes, pooled_j = {}, {}, {}
     for m in dc["symbols"]:
         if m.get("source") == "twelvedata":
             df = cem._twelvedata(m, dc)
@@ -105,6 +105,7 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
             jj = j.assign(net_r=r)
             if v.get("skip_nfp"):
                 jj = jj[~jj["date"].map(first_friday)]
+            pooled_j.setdefault(v["name"], []).append(jj[["date", "net_r", "exit_time"]])
             for k, (a, b) in per.items():
                 x = jj[(jj["date"] >= a) & (jj["date"] <= b)]["net_r"]
                 s = cem.stats(x, (b - a).days / 365.25)
@@ -136,6 +137,10 @@ def run(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     L += [f"| {r['variant']} | {r['market']} | {r['period']} | {r['n']} | {100*r.get('win_rate',0):.1f} | {r.get('mean_r')} | {r.get('total_r')} | {r.get('t')} | {r.get('max_dd_r')} |" for r in rows]
     L += ["", "## By year", "", "| Variant | Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|---|"]
     L += [f"| {y['variant']} | {y['market']} | {y['year']} | {y['n']} | {100*y['win_rate']:.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
+    if cfg.get("prop"):   # prop-firm challenge replay, markets pooled, per variant
+        from arbbot.ict import prop
+        for v in cfg["variants"]:
+            L += ["", f"# {v['name']}"] + prop.report(pd.concat(pooled_j[v["name"]]), cfg["prop"])
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
 
@@ -313,10 +318,10 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
         for s, df in dfs.items():
             j = cem.journal(df, w, cfg["costs"]).reset_index(drop=True)
             if not len(j):   # no trades for this pair (short replays)
-                j = pd.DataFrame(columns=["date", "window", "net_r"])
+                j = pd.DataFrame(columns=["date", "window", "net_r", "exit_time"])
             elif c["exit"] != "base":
                 j["net_r"] = variant_r(df, j, cfg["exits"][c["exit"]], slip)
-            R[(c["name"], s)] = j[["date", "window", "net_r"]]
+            R[(c["name"], s)] = j[["date", "window", "net_r", "exit_time"]]
             if cfg.get("dump_journal") and "fill_pos" in j:
                 j.drop(columns=["fill_pos", "exit_pos", "order_pos"]).to_csv(out / f"journal_{c['name']}_{s}.csv", index=False)
             for k, (a, b) in per.items():
@@ -368,6 +373,10 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
                 per_pair = [f"{g[g['pair'] == s]['net_r'].sum():+.1f}" for s in dfs]
                 L.append(f"| {mo} | {len(g)} | {(g['net_r'] > 0).sum()} | {100 * (g['net_r'] > 0).mean():.0f} | "
                          f"{g['net_r'].sum():+.1f} | " + " | ".join(per_pair) + " |")
+    if cfg.get("prop"):   # prop-firm challenge replay, all pairs pooled, per candidate
+        from arbbot.ict import prop
+        for c in cfg["candidates"]:
+            L += ["", f"# {c['name']}"] + prop.report(pd.concat([R[(c["name"], s)] for s in dfs]), cfg["prop"])
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
 
