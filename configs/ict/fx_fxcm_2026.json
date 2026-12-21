@@ -233,5 +233,5 @@
     }
   ],
   "bar_minutes": 5,
-  "dump_journal": true
+  "monthly": true
 }

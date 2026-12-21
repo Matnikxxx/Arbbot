@@ -356,6 +356,18 @@ def run_grid(cfg: dict, out_root: Path = Path("results/ict")) -> Path:
     L += [f"| {r['candidate']} | {r['market']} | {r['period']} | {r['n']} | {100*(r['win'] or 0):.1f} | {r['mean_r']} | {r['total_r']} | {r['t']} |" for r in rows]
     L += ["", "## Chosen by year", "", "| Market | Year | Trades | Win% | Mean R | Total R |", "|---|---|---|---|---|---|"]
     L += [f"| {y['market']} | {y['year']} | {y['n']} | {100*(y['win'] or 0):.1f} | {y['mean_r']} | {y['total_r']} |" for y in yearly]
+    if cfg.get("monthly"):   # month-by-month table per candidate, pairs pooled and per pair
+        for c in cfg["candidates"]:
+            allj = pd.concat([R[(c["name"], s)].assign(pair=s) for s in dfs])
+            if not len(allj):
+                continue
+            allj["month"] = pd.to_datetime(allj["date"]).dt.strftime("%Y-%m")
+            L += ["", f"## Monthly: {c['name']}", "", "| Month | Trades | Wins | Win% | Total R | " + " | ".join(dfs) + " |",
+                  "|---" * (5 + len(dfs)) + "|"]
+            for mo, g in allj.groupby("month"):
+                per_pair = [f"{g[g['pair'] == s]['net_r'].sum():+.1f}" for s in dfs]
+                L.append(f"| {mo} | {len(g)} | {(g['net_r'] > 0).sum()} | {100 * (g['net_r'] > 0).mean():.0f} | "
+                         f"{g['net_r'].sum():+.1f} | " + " | ".join(per_pair) + " |")
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
 
