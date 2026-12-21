@@ -448,3 +448,9 @@ FXCM public bid/ask 1-minute candles found and wired (`arbbot/ict/fxcm.py`). Fre
 ## Index scalping grid (2026-12-21)
 
 24 pre-registered candidates (Q15, OR and Q30 windows × RR 1.0/1.5 × displacement 1.0/1.5 × base/half exits), one-minute HistData bars for US100 and US500. Cumulative ICT trials: 201. Chosen: Q15_rr1.5_disp1.0_half. Read-once 2024-06 to 2026-11: 321 trades, 66.7% win rate, +0.42R mean, t 5.0. Card 19.
+
+## Index scalping grid 2 (2026-12-21)
+
+18 pre-registered candidates (Q15F, Q15X and Q30 windows × RR 2.0/2.5/3.0 × displacement 0.75/1.0, full position to target). Selection rules: at least 4 trades a week, average win at least 1.5 × average loss, no win-rate floor. Cumulative ICT trials: 219. Only Q30_rr2.0_disp0.75_base had both markets eligible. Read-once 2024-06 to 2026-11: 1,184 trades, 45.7% win rate, +0.60R mean, t 8.78. Card 20.
+
+One finding: a 0.012-point stop on 2024-02-19 cost −84R. The engine has no minimum-stop rule.
