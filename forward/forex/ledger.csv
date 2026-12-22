@@ -1,0 +1,2 @@
+date,market,slot,side,fill_time,entry,stop,target,exit_time,exit,reason,net_r,risk_usd,pnl_usd,balance
+2026-12-21,AUDUSD,h14,long,14:45,0.64878,0.64859,0.64914,14:55,0.64914,target,-0.16,10.0,-1.58,998.42
