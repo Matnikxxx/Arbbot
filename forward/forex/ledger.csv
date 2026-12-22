@@ -1,2 +1,3 @@
 date,market,slot,side,fill_time,entry,stop,target,exit_time,exit,reason,net_r,risk_usd,pnl_usd,balance
 2026-12-21,AUDUSD,h14,long,14:45,0.64878,0.64859,0.64914,14:55,0.64914,target,-0.16,10.0,-1.58,998.42
+2026-12-22,USDJPY,ny,short,10:45,161.60274,161.69882,161.38799,11:55,161.63862,time,-0.5,9.98,-4.98,993.44
