@@ -168,5 +168,7 @@
   },
   "learned_rules": [
     "risk_3sp"
-  ]
+  ],
+  "ledger": "forward/scalp/ledger.csv",
+  "days": "forward/scalp/days.csv"
 }

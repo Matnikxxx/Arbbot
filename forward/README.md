@@ -33,3 +33,14 @@ trade, compounding. Never combined with the index/gold test above.
 - Daily: run `ict-forward` with `inputs[config]=configs/ict/forward_forex.json`, save the CSV, then
   `python -m arbbot.ict.forward ledger <file> --date YYYY-MM-DD --config configs/ict/forward_forex.json`.
 - The `reason` column shows the full-target path; `net_r` is the managed result (half off halfway, stop to breakeven).
+
+## Third forward test: ICT Index Scalp strategy (from 2026-12-21)
+
+Separate test, separate money: `forward/scalp/ledger.csv` and `forward/scalp/days.csv`, start $1,000, 1% risk per
+trade, compounding. Never combined with the other two tests.
+
+- Strategy: `research/ICT/21_ICT_INDEX_SCALP_BALANCED/strategy.md`; frozen config `configs/ict/ict_index_scalp.json`
+  (Yahoo 1-minute NQ=F and ES=F; assumed spreads 1.5 and 0.5 points; stop at least 3 spreads; half off halfway,
+  stop to breakeven). Yahoo keeps about 30 days of 1-minute bars, so book each day within that time.
+- Daily: run `ict-forward` with `inputs[config]=configs/ict/ict_index_scalp.json`, save the CSV, then
+  `python -m arbbot.ict.forward ledger <file> --date YYYY-MM-DD --config configs/ict/ict_index_scalp.json`.
