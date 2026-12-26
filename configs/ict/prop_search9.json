@@ -1,0 +1,188 @@
+{
+  "title": "Round 9: the US dip rule on faster bars",
+  "label": "Pre-registered 2026-12-26 before its results. Card 23's dip rule (RSI(2) under 10, or 5; 200-session trend; stop 3 ATR; exit above the previous bar's high; at most 10 bars) on 65, 130 and 195 minute cash-session bars of US100 and US500. Stops are checked on every minute, overnight included. Joins if on dev net R > 0, t >= 2 and both markets are positive. Dev 2011-2018; test 2019 to 2026-11 read once, only for the chosen one. Cumulative trials 332. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "group": "us",
+        "assumed_spread": 1.5,
+        "price_range": [
+          1000,
+          60000
+        ],
+        "session": [
+          570,
+          960
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "SPXUSD",
+        "group": "us",
+        "assumed_spread": 0.5,
+        "price_range": [
+          500,
+          15000
+        ],
+        "session": [
+          570,
+          960
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      }
+    ],
+    "start": "2010-11-14",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 3.0
+  },
+  "components": [
+    {
+      "name": "dip_65m_rsi2_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 65,
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "dip_65m_rsi2_5_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 65,
+      "entry": "rsi2_5",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "dip_130m_rsi2_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 130,
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "dip_130m_rsi2_5_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 130,
+      "entry": "rsi2_5",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "dip_195m_rsi2_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 195,
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "dip_195m_rsi2_5_10",
+      "family": "fastdip",
+      "model": "fastdip",
+      "group": "us",
+      "tf": 195,
+      "entry": "rsi2_5",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    }
+  ],
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-11-30"
+    ],
+    "recent": [
+      "2025-01-01",
+      "2026-11-30"
+    ]
+  },
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "out": "results/ict/prop9-fastdip"
+}

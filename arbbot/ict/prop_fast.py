@@ -138,6 +138,12 @@ def swing(x, c, costs):
     return ps.swing(x, c, costs)
 
 
+def fastdip(x, c, costs):
+    """The card 23 dip rule on tf-minute bars of the cash session; the trend average still spans 200 sessions."""
+    n = (x["session"][1] - x["session"][0]) // c["tf"]
+    return ps.swing({**x, "bar_min": c["tf"]}, {**c, "trend_bars": 200 * n}, costs)
+
+
 def spreads(cfg: dict):
     """Median FXCM spread per pair and New York half hour (an aggregate; no prices are stored)."""
     import json

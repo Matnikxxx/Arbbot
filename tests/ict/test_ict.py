@@ -430,12 +430,13 @@ def test_fast_models_have_no_edge_on_a_random_walk_and_use_no_future_bars():
     x = pf.light(df, (570, 960))
     cost = {"slip_mult": 1.0}
     for c in ({"model": "night", "z": 2.0, "stop_sd": 2.0, "min_edge": 2}, {"model": "breakout", "tp": 1.0}, {"model": "breakout"},
-              {"model": "overnight", "when": "all"}):
+              {"model": "overnight", "when": "all"},
+              {"model": "fastdip", "tf": 65, "entry": "rsi2", "side": "long", "bias": False, "stop_atr": 3.0, "max_days": 10}):
         run = getattr(pf, c["model"])
         j = run(x, c, cost)
         assert len(j) > 100 and abs(j["gross_r"].mean()) < 3 * j["gross_r"].std() / np.sqrt(len(j))
         assert abs(ps.mark(j, x)["pnl"].sum() - j["net_r"].sum()) < 1e-6
-        r = j.iloc[-9]
+        r = j[j["reason"] != "stop"].iloc[-9]
         again = run(pf.light(df.iloc[:r["e"] + 2], (570, 960)), c, cost).iloc[-1]
         assert again["a"] == r["a"] and again["e"] == r["e"] and again["net_r"] == r["net_r"]
 

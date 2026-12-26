@@ -28,6 +28,13 @@ def day_bars(x: dict) -> pd.DataFrame:
         return pd.DataFrame({"date": x["date"], "k": np.arange(len(x["o"])), **{q: x[q] for q in "ohlc"}})
     s0, s1 = x["session"]
     rows = []
+    if tf := x.get("bar_min"):                             # several bars a session; k is each bar's last minute
+        for a, b in pm.day_slices(x):
+            edge = a + np.searchsorted(x["min"][a:b], np.arange(s0, s1 + 1, tf))
+            for i, q in zip(edge[:-1], edge[1:]):
+                if q - i >= 0.8 * tf and q < len(x["o"]):
+                    rows.append((x["date"][a], q - 1, x["o"][i], x["h"][i:q].max(), x["l"][i:q].min(), x["c"][q - 1]))
+        return pd.DataFrame(rows, columns=["date", "k", "o", "h", "l", "c"])
     for a, b in pm.day_slices(x):
         i, k = a + np.searchsorted(x["min"][a:b], s0), a + np.searchsorted(x["min"][a:b], s1 - 10) - 1
         if k - i < (s1 - s0) * 0.8 or k + 1 >= len(x["o"]):
@@ -36,15 +43,15 @@ def day_bars(x: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["date", "k", "o", "h", "l", "c"])
 
 
-def _features(d: pd.DataFrame) -> pd.DataFrame:
+def _features(d: pd.DataFrame, trend_bars: int = 200) -> pd.DataFrame:
     pc = d["c"].shift()
     tr = np.maximum(d["h"], pc) - np.minimum(d["l"], pc)
     g = d["c"].diff()
     up, dn = (g.clip(lower=0).ewm(alpha=0.5, adjust=False).mean(), (-g).clip(lower=0).ewm(alpha=0.5, adjust=False).mean())
     swept = (d["l"] < d["l"].shift()) & (d["c"] > d["l"].shift())
-    return pd.DataFrame({"atr": tr.rolling(14).mean(), "bias": d["c"] > d["c"].rolling(200).mean(), "exit": d["c"] > d["h"].shift(),
+    return pd.DataFrame({"atr": tr.rolling(14).mean(), "bias": d["c"] > d["c"].rolling(trend_bars).mean(), "exit": d["c"] > d["h"].shift(),
                          "discount": (d["c"] - d["l"]) < 0.2 * (d["h"] - d["l"]), "sweep": swept,
-                         "cisd": swept & (pc < d["o"].shift()) & (d["c"] > d["o"].shift()), "rsi2": up < dn / 9, "rsi2_25": up < dn / 3,
+                         "cisd": swept & (pc < d["o"].shift()) & (d["c"] > d["o"].shift()), "rsi2": up < dn / 9, "rsi2_5": up < dn / 19, "rsi2_25": up < dn / 3,
                          "don20": d["c"] > d["h"].rolling(20).max().shift(), "don55": d["c"] > d["h"].rolling(55).max().shift(),
                          "low10": d["c"] < d["l"].rolling(10).min().shift(), "low20": d["c"] < d["l"].rolling(20).min().shift(),
                          # one weekday left in the month after this one (weekdays are known in advance, holidays ignored)
@@ -57,7 +64,7 @@ def swing(x: dict, c: dict, costs: dict) -> pd.DataFrame:
     for side in ((1,) if c["side"] == "long" else (1, -1)):
         z = x if side == 1 else pm.mirror(x)
         d = day_bars(z)
-        f, k = _features(d), d["k"].to_numpy()
+        f, k = _features(d, c.get("trend_bars", 200)), d["k"].to_numpy()
         go = ((f["bias"] | (not c.get("bias", True))) & f[c["entry"]] & f["atr"].notna()).to_numpy()
         out, atr = f[c.get("exit", "exit")].to_numpy(), f["atr"].to_numpy()
         i, n = 0, len(d)
