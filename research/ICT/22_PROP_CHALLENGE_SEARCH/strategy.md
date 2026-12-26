@@ -1,6 +1,6 @@
 # 22. Engine correction and prop-challenge search [Experimental]
 
-2026-12-26. Outcome: no ICT entry passed. Rounds 1 and 2 found nothing; rounds 3 to 5 led to card 23, a US index dip rule. Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
+2026-12-26. Outcome: no ICT entry passed. Rounds 1 and 2 found nothing; rounds 3 to 5 led to card 23, a US index dip rule; round 6 found nothing faster. Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
 0.5 points), one spread of slippage on stops.
 
 ## 1. The bug
@@ -65,9 +65,27 @@ with an ICT-style entry lost after costs. All four RSI(2) baselines were positiv
 
 **Round 5** (`prop_search5.json`): challenge replay on four US indices. See `23_US_INDEX_DIP/strategy.md`.
 
+**Round 6** (`prop_search6.json`, aim: pass within six months and trade most weeks): seven textbook components (wider dips,
+turn of the month, Donchian breakouts) on US indices, gold, silver, oil and five currency pairs, tested on data to 2012.
+**None qualified** (best: turn of the month, t 1.56 against 1.65), so the portfolio is the card 23 rule alone. On 2013-2026,
+at the risk chosen on dev (2.5% / 2.5% / 2%), it passed within six months in 8.8% (2-step 10%/5%), 1.8% (2-step 8%/5%) and
+6.3% (1-step) of starts, and failed in 36%, 37% and 73%. A new trade came in 41% of weeks.
+
+**What a six-month pass needs** (idealised simulation: normal daily returns, always invested, best risk level, consistency
+rule and costs ignored):
+
+| Annual Sharpe | 2-step 8%/5% pass / fail | 2-step 10%/5% | 1-step 10%, trailing 6% |
+|---|---|---|---|
+| 0 (no edge) | 33% / 62% | 29% / 70% | 24% / 73% |
+| 0.5 | 44% / 51% | 39% / 53% | 33% / 64% |
+| 1.0 | 54% / 41% | 50% / 42% | 43% / 54% |
+| 2.0 | 75% / 16% | 71% / 25% | 65% / 26% |
+
+The card 23 rule has a Sharpe of about 0.46 and is out of the market most of the time.
+
 ## 4. Limits
 
-- Cumulative trials: 281. All holdouts have now been read and cannot be used as clean evidence again.
+- Cumulative trials: 289. All holdouts have now been read and cannot be used as clean evidence again.
 - Transcript models are partly discretionary (draw on liquidity, "clean" gaps). The coded version is one reading of them.
 - A pass rate must always be compared with the no-edge rate: a high-win-rate, small-target setup passes some challenges
   by luck alone.
