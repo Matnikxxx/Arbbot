@@ -1,0 +1,387 @@
+{
+  "title": "Round 7: fast forex and index models",
+  "label": "Pre-registered 2026-12-26 before any result. Aim: pass quickly and trade most weeks on forex and indices. 13 new components (night reversion, London breakout, index overnight hold, daily reversion on forex) plus the known dip rule. HistData one-minute bars; forex spreads are FXCM medians by New York half hour, index spreads assumed. One component per family joins if on dev its net R > 0, t >= 2 and most of its markets are positive. Risk: most passes within 183 days on dev. Dev 2011-2018; test 2019 to 2026-11 read once. If a forex component joins, it is then re-run unchanged on FXCM real bid and ask bars. Cumulative trials 302. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "group": "us",
+        "assumed_spread": 1.5,
+        "price_range": [
+          1000,
+          60000
+        ],
+        "session": [
+          570,
+          960
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "SPXUSD",
+        "group": "us",
+        "assumed_spread": 0.5,
+        "price_range": [
+          500,
+          15000
+        ],
+        "session": [
+          570,
+          960
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "EURGBP",
+        "group": "fx",
+        "price_range": [
+          0.6,
+          1.1
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "EURCHF",
+        "group": "fx",
+        "price_range": [
+          0.8,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "AUDNZD",
+        "group": "fx",
+        "price_range": [
+          0.95,
+          1.5
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "AUDCAD",
+        "group": "fx",
+        "price_range": [
+          0.75,
+          1.15
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "NZDCAD",
+        "group": "fx",
+        "price_range": [
+          0.65,
+          1.1
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "GBPCHF",
+        "group": "fx",
+        "price_range": [
+          0.95,
+          1.9
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "EURUSD",
+        "group": "fx",
+        "price_range": [
+          0.8,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "USDCHF",
+        "group": "fx",
+        "price_range": [
+          0.7,
+          1.2
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "USDCAD",
+        "group": "fx",
+        "price_range": [
+          0.9,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        }
+      }
+    ],
+    "start": "2010-11-14",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 3.0
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "components": [
+    {
+      "name": "night_z2.0_s2.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 2.0,
+      "stop_sd": 2.0,
+      "min_edge": 3
+    },
+    {
+      "name": "night_z2.0_s4.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 3
+    },
+    {
+      "name": "night_z2.5_s2.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 2.5,
+      "stop_sd": 2.0,
+      "min_edge": 3
+    },
+    {
+      "name": "night_z2.5_s4.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 3
+    },
+    {
+      "name": "night_z3.0_s2.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 3.0,
+      "stop_sd": 2.0,
+      "min_edge": 3
+    },
+    {
+      "name": "night_z3.0_s4.0",
+      "family": "night",
+      "model": "night",
+      "group": "fx",
+      "z": 3.0,
+      "stop_sd": 4.0,
+      "min_edge": 3
+    },
+    {
+      "name": "breakout_1r",
+      "family": "breakout",
+      "model": "breakout",
+      "group": "fx",
+      "tp": 1.0
+    },
+    {
+      "name": "breakout_noon",
+      "family": "breakout",
+      "model": "breakout",
+      "group": "fx"
+    },
+    {
+      "name": "overnight_all",
+      "family": "overnight",
+      "model": "overnight",
+      "group": "us",
+      "when": "all"
+    },
+    {
+      "name": "overnight_trend",
+      "family": "overnight",
+      "model": "overnight",
+      "group": "us",
+      "when": "trend"
+    },
+    {
+      "name": "overnight_dip",
+      "family": "overnight",
+      "model": "overnight",
+      "group": "us",
+      "when": "dip"
+    },
+    {
+      "name": "fx_dip10",
+      "family": "fxswing",
+      "group": "fx",
+      "entry": "rsi2",
+      "bias": false,
+      "model": "swing",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "fx_dip25",
+      "family": "fxswing",
+      "group": "fx",
+      "entry": "rsi2_25",
+      "bias": false,
+      "model": "swing",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "us_dip10",
+      "family": "usdip",
+      "group": "us",
+      "entry": "rsi2",
+      "model": "swing",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    }
+  ],
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-11-30"
+    ],
+    "recent": [
+      "2025-01-01",
+      "2026-11-30"
+    ]
+  },
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "out": "results/ict/prop7-fast"
+}

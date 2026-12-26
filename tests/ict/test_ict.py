@@ -416,3 +416,25 @@ def test_challenge_uses_the_open_position_low():
     assert ps.challenge(d.assign(low=0.0), r, 1.0)["pass"] == 100.0
     assert ps.challenge(d.assign(low=0.0), r, 1.0, horizon=3)["pass"] == 100.0 and ps.challenge(d.assign(low=0.0), r, 1.0, horizon=1)["unfinished"] == 100.0
     assert ps.challenge(d.assign(low=0.0), {**r, "consistency": 0.3}, 1.0)["pass"] == 100.0  # 2 of 8 is 25%
+
+
+def test_fast_models_have_no_edge_on_a_random_walk_and_use_no_future_bars():
+    from arbbot.ict import prop_fast as pf, prop_swing as ps
+    rng = np.random.default_rng(11)
+    idx = pd.date_range("2019-01-01", "2021-12-31", freq="1min", tz="America/New_York")
+    idx = idx[(idx.weekday < 5) & (idx.hour != 17)]
+    p = 15000 + np.cumsum(rng.standard_t(4, size=(len(idx), 4)) * 0.8).reshape(-1, 4)
+    o = np.r_[15000, p[:-1, -1]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, p.max(1)), "low": np.minimum(o, p.min(1)), "close": p[:, -1],
+                       "spread": 1e-9}, index=idx.tz_convert("UTC"))
+    x = pf.light(df, (570, 960))
+    cost = {"slip_mult": 1.0}
+    for c in ({"model": "night", "z": 2.0, "stop_sd": 2.0, "min_edge": 2}, {"model": "breakout", "tp": 1.0}, {"model": "breakout"},
+              {"model": "overnight", "when": "all"}):
+        run = getattr(pf, c["model"])
+        j = run(x, c, cost)
+        assert len(j) > 100 and abs(j["gross_r"].mean()) < 3 * j["gross_r"].std() / np.sqrt(len(j))
+        assert abs(ps.mark(j, x)["pnl"].sum() - j["net_r"].sum()) < 1e-6
+        r = j.iloc[-9]
+        again = run(pf.light(df.iloc[:r["e"] + 2], (570, 960)), c, cost).iloc[-1]
+        assert again["a"] == r["a"] and again["e"] == r["e"] and again["net_r"] == r["net_r"]

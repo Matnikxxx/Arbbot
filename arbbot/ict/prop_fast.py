@@ -153,3 +153,75 @@ def spreads(cfg: dict):
     p = Path("results/ict/fx-spreads"); p.mkdir(parents=True, exist_ok=True)
     (p / "report.md").write_text(json.dumps(out) + "\n")
     return p
+
+
+def _market(args):
+    m, cfg = args
+    import json
+    from pathlib import Path
+    from arbbot.ict import fxcm, histdata
+    from arbbot.ict.run import _years
+    dc = cfg["data"]
+    if dc["source"] == "fxcm":
+        df = fxcm.load(m["symbol"], dc["start"], dc["end"], Path("data/ict/fxcm"), tuple(m["price_range"]))
+    else:
+        df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m.get("assumed_spread", 0), tuple(m["price_range"]))
+    x = light(df, tuple(m["session"]))
+    if m["group"] == "fx" and dc["source"] == "histdata":
+        x["spread"] = np.array(json.loads(Path(cfg["fx_spreads"]).read_text())[m["symbol"]])[x["min"] // 30]
+    out = {}
+    for c in cfg["components"]:
+        if c["group"] == m["group"]:
+            j = globals()[c["model"]](x, c, {**cfg["costs"], **m["finance"]}).assign(market=m["symbol"])
+            out[c["name"]] = (j, ps.mark(j, x))
+    return m["symbol"], out, (str(df.index[0])[:10], str(df.index[-1])[:10], len(df))
+
+
+def run(cfg: dict):
+    """Pick at most one component per family on dev, combine at equal risk, pick the risk on dev, read the test once."""
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
+    st, per = ps.pm.st, cfg["periods"]
+    cut = lambda q, k: q[(pd.to_datetime(q["date"]) >= per[k][0]) & (pd.to_datetime(q["date"]) <= per[k][1])]
+    with ProcessPoolExecutor(3) as ex:
+        res = list(ex.map(_market, [(m, cfg) for m in cfg["data"]["symbols"]]))
+    names = [c["name"] for c in cfg["components"]]
+    J = {n: pd.concat([o[n][0] for _, o, _ in res if n in o]) for n in names}
+    D = {n: pd.concat([o[n][1] for _, o, _ in res if n in o]).groupby(level=0).sum() for n in names}
+    L = [f"# {cfg['title']}\n\n{cfg['label']}\n", "| Market | First | Last | Bars |", "|---|---|---|---|"] + [f"| {s} | {i[0]} | {i[1]} | {i[2]} |" for s, _, i in res]
+    first = next(iter(per))
+    if cfg.get("frozen_use"):
+        use, risk = cfg["frozen_use"], cfg["frozen_risk"]
+    else:
+        L += ["", "| Component | Dev stats | Markets positive |", "|---|---|---|"]
+        best = {}
+        for c in cfg["components"]:
+            q = cut(J[c["name"]], "dev"); s = st(q); g = q.groupby("market")["net_r"].sum()
+            L.append(f"| {c['name']} | {s} | {(g > 0).sum()}/{len(g)} |")
+            if s.get("net", -9) > 0 and s["t"] >= cfg["min_t"] and (g > 0).mean() > 0.5 and s["t"] > best.get(c["family"], (0, ""))[0]:
+                best[c["family"]] = (s["t"], c["name"])
+        use, risk = [b[1] for b in best.values()], None
+    L += ["", f"Portfolio: {use}"]
+    if use:
+        d, j = pd.concat([D[n] for n in use]).groupby(level=0).sum(), pd.concat([J[n] for n in use])
+        for k in per:
+            v = d["pnl"].reindex(pd.bdate_range(*per[k])).fillna(0); q = cut(j, k)
+            L.append(f"\n{k}: {st(q)}; Sharpe {v.mean() / v.std() * 252 ** 0.5:.2f}; weeks with a trade {100 * (q['fill_time'].dt.strftime('%G-%V').nunique()) / (len(v) / 5):.0f}%")
+        L += ["", "| Component | Market | Period | Stats |", "|---|---|---|---|"]
+        L += [f"| {n} | {s} | {k} | {st(cut(o[n][0], k))} |" for n in use for s, o, _ in res if n in o for k in per]
+        q = j.assign(y=pd.to_datetime(j["date"]).dt.year).groupby("y")["net_r"].agg(["count", "sum"])
+        L += ["", "| Year | Trades | Total R |", "|---|---|---|"] + [f"| {y} | {int(r['count'])} | {r['sum']:.1f} |" for y, r in q.iterrows()]
+        L += ["", "| Rules | Risk % | Period | Pass 1m | Pass 3m | Pass 6m | Fail 6m | Pass 12m | Pass ever | Fail ever | Median days | No edge, 6m | No edge, ever |", "|" + "---|" * 13]
+        for r in cfg["prop"]["rule_sets"]:
+            dev = {rk: ps.challenge(d, r, rk, *per[first], horizon=183)["pass"] for rk in cfg["prop"]["risk_pct"]} if risk is None else None
+            for rk in ([max(dev, key=dev.get)] if dev else [risk[r["name"]]]):
+                for k in per:
+                    w = d.loc[per[k][0]:per[k][1]]; z = w.assign(pnl=w["pnl"] - w["pnl"].mean())
+                    h = {n: ps.challenge(w, r, rk, horizon=n) for n in (30, 91, 183, 365, None)}
+                    L.append(f"| {r['name']} | {rk} | {k} | " + " | ".join(str(v) for v in (h[30]["pass"], h[91]["pass"], h[183]["pass"], round(h[183]["daily"] + h[183]["max"], 1),
+                             h[365]["pass"], h[None]["pass"], round(h[None]["daily"] + h[None]["max"], 1), h[None]["median_calendar_days"],
+                             ps.challenge(z, r, rk, horizon=183)["pass"], ps.challenge(z, r, rk)["pass"])) + " |")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    print("\n".join(L))
+    return out
