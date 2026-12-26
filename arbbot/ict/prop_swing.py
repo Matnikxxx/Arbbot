@@ -24,6 +24,8 @@ from arbbot.ict import prop_models as pm
 
 def day_bars(x: dict) -> pd.DataFrame:
     """One row per full cash session: decision bar index k and open/high/low/close up to that bar."""
+    if x.get("daily"):                                     # bars are whole days: decide at the close, fill at the next open
+        return pd.DataFrame({"date": x["date"], "k": np.arange(len(x["o"])), **{q: x[q] for q in "ohlc"}})
     s0, s1 = x["session"]
     rows = []
     for a, b in pm.day_slices(x):
@@ -137,6 +139,34 @@ def challenge(d: pd.DataFrame, rules: dict, risk: float, start=None, end=None) -
             "median_calendar_days": float(np.median(took)) if took else None}
 
 
+def daily_context(df: pd.DataFrame, spread_frac: float) -> dict:
+    t = pd.DatetimeIndex(df.index).tz_localize(None).normalize().tz_localize("America/New_York") + pd.Timedelta(hours=12)
+    x = {k[0]: df[k].astype(float).to_numpy() for k in ("open", "high", "low", "close")}
+    nan = np.full(len(df), np.nan)
+    return {**x, "date": np.array(t.date), "t": t.tz_convert("UTC").as_unit("ns").asi8, "ny": t, "spread": x["c"] * spread_frac,
+            "sh": nan, "sl": nan, "trend": nan, "daily": True}
+
+
+def run_etf(cfg: dict):
+    """The frozen swing rule on US index ETF daily bars before the one-minute data starts."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    e, c, parts = cfg["etf"], cfg["frozen"], []
+    L = [f"# Frozen swing rule on US index ETF daily bars, first available day to {e['end']}\n", cfg["label"], "",
+         "| ETF | First bar | Bars | Stats |", "|---|---|---|---|"]
+    for s in e["symbols"]:
+        df = fetch_prices(s, "1993-01-01", e["end"])
+        j = swing(daily_context(df, e["spread_frac"]), c, cfg["costs"]).assign(market=s)
+        parts.append(j)
+        L.append(f"| {s} | {df.index[0]} | {len(df)} | {pm.st(j)} |")
+    j = pd.concat(parts); s = pm.st(j)
+    L += ["", f"Pooled: {s}", f"Confirmed: {s['net'] > 0 and s['t'] >= cfg['confirm_t']}", "", "| Year | Trades | Win% | Total R |", "|---|---|---|---|"]
+    L += [f"| {y} | {len(g)} | {100 * (g['net_r'] > 0).mean():.0f} | {g['net_r'].sum():.1f} |" for y, g in j.groupby(pd.to_datetime(j["date"]).dt.year)]
+    out = Path("results/ict/prop4-etf"); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    return out
+
+
 def _market(args):
     """Everything for one market (runs in its own process)."""
     m, cfg = args
@@ -147,7 +177,7 @@ def _market(args):
     df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
     x = pm.context(df, m["tz"], tuple(m["session"]))
     out = {}
-    for c in cfg["candidates"] + [cfg["frozen_intraday"]]:
+    for c in cfg.get("candidates", [cfg.get("frozen")]) + [cfg[k] for k in ("frozen_intraday",) if k in cfg]:
         j = swing(x, c, cfg["costs"]) if "entry" in c else pm.momentum(df, c, cfg["costs"], x)
         out[c["name"]] = (j.assign(market=m["symbol"]), mark(j, x))
     d = day_bars(x)
@@ -207,6 +237,23 @@ def run(cfg: dict, out_root=None):
     out.mkdir(parents=True)
     pd.concat([J[c].assign(candidate=c) for c in J]).to_csv(out / "journal_all.csv", index=False)
     pd.concat([D[c].assign(candidate=c) for c in D]).to_csv(out / "journal_days.csv")
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return out
+
+
+def run_frozen(cfg: dict):
+    """Round 4: the frozen swing rule on index markets not used in rounds 1 to 3."""
+    from pathlib import Path
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(3) as ex:
+        res = list(ex.map(_market, [(m, cfg) for m in cfg["data"]["symbols"]]))
+    n = cfg["frozen"]["name"]
+    L = [f"# Frozen swing rule on new markets\n\n{cfg['label']}\n", "| Market | Sessions | First | Last | Stats |", "|---|---|---|---|---|"]
+    L += [f"| {s} | {i['sessions']} | {i['first']} | {i['last']} | {pm.st(o[n][0])} |" for s, o, i in res]
+    s = pm.st(pd.concat([o[n][0] for _, o, _ in res]))
+    L += ["", f"Pooled: {s}", f"Confirmed: {s['net'] > 0 and s['t'] >= cfg['confirm_t']}"]
+    out = Path("results/ict/prop4-markets"); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return out

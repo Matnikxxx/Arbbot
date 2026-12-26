@@ -392,6 +392,20 @@ def test_swing_has_no_edge_on_a_random_walk_and_marks_add_up():
         assert again.iloc[-1]["a"] == r["a"] and again.iloc[-1]["net_r"] == r["net_r"]
 
 
+def test_daily_swing_fills_at_the_next_open():
+    from arbbot.ict import prop_swing as ps
+    rng = np.random.default_rng(7)
+    c = 100 * np.exp(np.cumsum(rng.normal(0.0004, 0.01, 3000)))
+    o = np.r_[100, c[:-1]] * np.exp(rng.normal(0, 0.002, 3000))
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, c) * 1.002, "low": np.minimum(o, c) * 0.998, "close": c},
+                      index=pd.bdate_range("1999-01-04", periods=3000))
+    j = ps.swing(ps.daily_context(df, 0.0002), {"entry": "rsi2", "side": "both", "stop_atr": 3.0, "max_days": 10},
+                 {"slip_mult": 1.0, "finance_long": 0.06, "finance_short": 0.02})
+    assert len(j) > 30 and np.allclose(j["entry"], df["open"].to_numpy()[j["a"]])
+    q = j[j["reason"] != "stop"]
+    assert np.allclose(q["exit"], df["open"].to_numpy()[q["e"]]) and (q["e"] > q["a"]).all()
+
+
 def test_challenge_uses_the_open_position_low():
     from arbbot.ict import prop_swing as ps
     d = pd.DataFrame({"pnl": [2.0] * 5, "low": [0, 0, -6.0, 0, 0]}, index=pd.date_range("2024-01-01", periods=5))

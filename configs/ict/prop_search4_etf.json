@@ -1,0 +1,29 @@
+{
+  "label": "Round 4, pre-registered 2026-12-26 before any result. One rule, rsi2_both_3.0atr, frozen as chosen in round 3 (where it missed its holdout bar: t 1.57 against 1.65). Two tests on data not used before: (A) CAC 40, Euro Stoxx 50, ASX 200 and Hang Seng, 2010-11 to 2026-11; (B) SPY, QQQ, DIA and IWM daily bars from inception to 2010-11-12, filled at the next day's open. Each is confirmed if pooled net R > 0 and t >= 1.65. If B is confirmed the rule may be kept for the US indices only; other markets need A. Cumulative trials 281. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "etf": {
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "DIA",
+      "IWM"
+    ],
+    "end": "2010-11-12",
+    "spread_frac": 0.0002
+  },
+  "costs": {
+    "slip_mult": 1.0,
+    "finance_long": 0.06,
+    "finance_short": 0.02
+  },
+  "confirm_t": 1.65,
+  "frozen": {
+    "name": "rsi2_both_3.0atr",
+    "entry": "rsi2",
+    "side": "both",
+    "stop_atr": 3.0,
+    "max_days": 10
+  }
+}
