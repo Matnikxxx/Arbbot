@@ -1,3 +1,8 @@
+> **VOID (2026-12-26).** All three ledgers here were booked with an entry engine that had a look-ahead bug, so the
+> balances ($1,157.93 index/gold, $997.24 forex, $976.84 scalp) are not real results. The files are kept as a record.
+> Re-running the same days on the fixed engine gives: index/gold 2 trades, -2.46R; forex 1 trade, -0.50R; scalp 3
+> trades, -3.94R; no winners (2026-12-16 was re-run on futures data, not the ETFs first used). Do not book new days.
+
 # ICT day-trading forward test (simulation, no orders)
 
 Started 2026-12-17 at the user's request. Each day the user asks to check the previous trading day; the

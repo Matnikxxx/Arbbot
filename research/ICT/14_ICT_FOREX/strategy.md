@@ -1,3 +1,8 @@
+> **VOID (2026-12-26): the results in this file came from a look-ahead bug.** The entry engine placed its limit order
+> when the FVG formed, sometimes before the MSS bar that confirms the setup, so it filled trades using knowledge of a
+> later breakout. On random noise it "made" about +0.9R a trade. Fixed in `arbbot/ict/silver_bullet.py`. Corrected
+> results: `research/ICT/22_PROP_CHALLENGE_SEARCH/strategy.md`. Do not trade on the numbers below.
+
 # ICT Forex Strategy (EURUSD, GBPUSD)
 
 Found 2026-12-19 in a two-round pre-registered search. Evidence label: **[Experimental]**. Spreads are assumed; nothing here shows profit on real broker fills.

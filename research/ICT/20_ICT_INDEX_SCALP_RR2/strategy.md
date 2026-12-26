@@ -1,3 +1,8 @@
+> **VOID (2026-12-26): the results in this file came from a look-ahead bug.** The entry engine placed its limit order
+> when the FVG formed, sometimes before the MSS bar that confirms the setup, so it filled trades using knowledge of a
+> later breakout. On random noise it "made" about +0.9R a trade. Fixed in `arbbot/ict/silver_bullet.py`. Corrected
+> results: `research/ICT/22_PROP_CHALLENGE_SEARCH/strategy.md`. Do not trade on the numbers below.
+
 # 20. ICT Index Scalp RR2 (Q30_rr2.0_disp0.75_base) [Experimental]
 
 Chosen 2026-12-21 from a pre-registered 18-candidate grid (`configs/ict/scalp_index_grid2.json`, Actions run 50858321224). The grid was run because the user asked for more trades a week and no reliance on a high win rate. The selection rule required at least 4 pooled trades a week and an average win of at least 1.5 times the average loss. Cumulative ICT trials: 219.

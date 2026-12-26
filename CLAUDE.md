@@ -72,7 +72,7 @@ results/ict/              ICT research outputs
 tests/pairs/, tests/statarb/, tests/ict/
 ```
 
-ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread. A daily forward test (simulation, no orders) of the frozen ICT day-trading strategy runs from `forward/`; follow `forward/README.md` and never change its rules mid-test.
+ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread. The forward tests in `forward/` were stopped and voided on 2026-12-26 (look-ahead bug); see `forward/README.md`.
 
 Rules:
 
@@ -101,6 +101,8 @@ If a method, formula, rule or parameter convention conflicts with the strategy d
 If the documents contain an error, say so, correct the document in a clearly described change, and note what depended on the wrong statement. Never silently diverge.
 
 ## 7. Known open items (carry forward; remove when resolved)
+
+- **ICT results before 2026-12-26 are void.** The ICT entry engine had a look-ahead bug (orders live before the MSS that confirms the setup). Cards 11 to 21 and all three forward ledgers are invalid; see `research/ICT/22_PROP_CHALLENGE_SEARCH/strategy.md`. Any new entry engine must first show no edge on a random walk at zero cost (`tests/ict/test_ict.py`), and a win rate or t-statistic that looks too good is a reason to look for a bug.
 
 - **Vendor adjustment.** `arbbot/twelvedata.py` requests `adjust=all` (the vendor documents `all | splits | dividends | none`, default `splits`). The vendor docs do not state plainly whether `all` includes dividends, so every ingest run checks it empirically (`arbbot.quality.probe_adjustment`: KO, `splits` versus `all`, 2018-2019) and stores the answer in `data/prices/_meta.json` and the run's `download_status.json`. Read that probe result before relying on dividend treatment (Pairs Section 18). The docstring has been corrected.
 - **Point-in-time universe.** The research universe (`configs/universes/us_largecap.csv`) is current large caps, not point-in-time constituents with delisted names. Every result is therefore survivorship-biased, is labelled so, and can at best be classified "Requires further research". A point-in-time constituent source is needed before any result can be "Promising".

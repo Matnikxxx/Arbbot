@@ -1,3 +1,6 @@
+> **Correction (2026-12-26):** the *strict* Silver Bullet results here are void (look-ahead bug, see
+> `22_PROP_CHALLENGE_SEARCH/strategy.md`). The AMD and *simple* Silver Bullet results do not use the faulty code path.
+
 # ICT test results (2026-12-15)
 
 Experimental. HistData one-minute CFD bars, one broker feed, licence not verified. HistData has no

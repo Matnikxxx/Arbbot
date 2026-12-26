@@ -1,3 +1,8 @@
+> **VOID (2026-12-26): the results in this file came from a look-ahead bug.** The entry engine placed its limit order
+> when the FVG formed, sometimes before the MSS bar that confirms the setup, so it filled trades using knowledge of a
+> later breakout. On random noise it "made" about +0.9R a trade. Fixed in `arbbot/ict/silver_bullet.py`. Corrected
+> results: `research/ICT/22_PROP_CHALLENGE_SEARCH/strategy.md`. Do not trade on the numbers below.
+
 # Day-trading strategy journal: holdout, 2025-12-01 to 2026-11-12
 
 Strategy `s60_all_rr1.5` (`arbbot/ict/daytrade.py`, frozen in `configs/ict/daytrade.json`), workflow run 49671028608, read once.

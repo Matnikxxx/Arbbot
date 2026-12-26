@@ -56,10 +56,7 @@ The ten folders:
 - **All example charts are schematic and hypothetical.** No real prices are used.
 - **The coded real-data tests found** (R1, R2, R5, R6) were negative or inconclusive after costs.
 
-## Saved strategies (user's choices; all [Experimental], none proven live)
+## Saved strategies: all withdrawn on 2026-12-26
 
-| Name | Card | Config | Forward test |
-|---|---|---|---|
-| ICT Index and Gold | `13_ICT_INDEX_GOLD/` | `configs/ict/ict_index_gold.json` | Index ledger in `forward/` (booked with the card 12 rules) |
-| ICT Forex Frequent | `18_ICT_FOREX_FREQUENT/` | `configs/ict/forward_forex.json` | `forward/forex/` |
-| ICT Index Scalp | `21_ICT_INDEX_SCALP_BALANCED/` | `configs/ict/ict_index_scalp.json` | None yet |
+Cards 13, 18 and 21 were saved on results produced by a look-ahead bug. On the corrected engine all three lose money
+(table in `22_PROP_CHALLENGE_SEARCH/strategy.md`). There is currently no saved ICT strategy with a positive tested edge.
