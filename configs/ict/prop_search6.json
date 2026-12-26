@@ -1,0 +1,262 @@
+{
+  "label": "Round 6, pre-registered 2026-12-26 before any result. Aim: pass within six months and trade most weeks. The confirmed dip rule plus seven textbook components (short-term dips, turn of the month, Donchian breakouts) on US indices, gold, silver, oil and five currency pairs, daily bars, filled at the next open. A component joins if its dev net R > 0 and t >= 1.65. Equal risk per trade; the risk is the one with the most passes within 183 days on dev. Dev to 2012, test 2013 to 2026-12-24 read once. US index bars after 2012 were seen in earlier rounds under the dip rule. Cumulative trials 289. [Experimental]",
+  "end": "2026-12-24",
+  "markets": [
+    {
+      "symbol": "SPY",
+      "group": "us",
+      "spread_frac": 0.0002,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "group": "us",
+      "spread_frac": 0.0002,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "DIA",
+      "group": "us",
+      "spread_frac": 0.0002,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "IWM",
+      "group": "us",
+      "spread_frac": 0.0002,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "GLD",
+      "group": "macro",
+      "spread_frac": 0.0002,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "SLV",
+      "group": "macro",
+      "spread_frac": 0.001,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "USO",
+      "group": "macro",
+      "spread_frac": 0.0006,
+      "finance": {
+        "finance_long": 0.06,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "EUR/USD",
+      "group": "macro",
+      "spread_frac": 0.00015,
+      "finance": {
+        "finance_long": 0.02,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "GBP/USD",
+      "group": "macro",
+      "spread_frac": 0.00015,
+      "finance": {
+        "finance_long": 0.02,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "USD/JPY",
+      "group": "macro",
+      "spread_frac": 0.00015,
+      "finance": {
+        "finance_long": 0.02,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "AUD/USD",
+      "group": "macro",
+      "spread_frac": 0.00015,
+      "finance": {
+        "finance_long": 0.02,
+        "finance_short": 0.02
+      }
+    },
+    {
+      "symbol": "USD/CAD",
+      "group": "macro",
+      "spread_frac": 0.00015,
+      "finance": {
+        "finance_long": 0.02,
+        "finance_short": 0.02
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "us_dip10",
+      "group": "us",
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10,
+      "confirmed": true
+    },
+    {
+      "name": "us_dip25",
+      "group": "us",
+      "entry": "rsi2_25",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "us_discount",
+      "group": "us",
+      "entry": "discount",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "us_turn_of_month",
+      "group": "us",
+      "entry": "tom",
+      "side": "long",
+      "stop_atr": 3.0,
+      "max_days": 4,
+      "bias": false,
+      "exit": "never"
+    },
+    {
+      "name": "macro_dip10",
+      "group": "macro",
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "macro_dip25",
+      "group": "macro",
+      "entry": "rsi2_25",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "macro_breakout20",
+      "group": "macro",
+      "entry": "don20",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 9999,
+      "bias": false,
+      "exit": "low10"
+    },
+    {
+      "name": "macro_breakout55",
+      "group": "macro",
+      "entry": "don55",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 9999,
+      "bias": false,
+      "exit": "low20"
+    }
+  ],
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "min_t": 1.65,
+  "periods": {
+    "dev": [
+      "1993-01-01",
+      "2012-12-31"
+    ],
+    "test": [
+      "2013-01-01",
+      "2026-12-24"
+    ],
+    "recent": [
+      "2024-01-01",
+      "2026-12-24"
+    ]
+  },
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      2.5
+    ]
+  },
+  "data": {
+    "source": "twelvedata"
+  },
+  "out": "results/ict/prop6-portfolio"
+}

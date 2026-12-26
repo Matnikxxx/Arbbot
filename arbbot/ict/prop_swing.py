@@ -44,7 +44,12 @@ def _features(d: pd.DataFrame) -> pd.DataFrame:
     swept = (d["l"] < d["l"].shift()) & (d["c"] > d["l"].shift())
     return pd.DataFrame({"atr": tr.rolling(14).mean(), "bias": d["c"] > d["c"].rolling(200).mean(), "exit": d["c"] > d["h"].shift(),
                          "discount": (d["c"] - d["l"]) < 0.2 * (d["h"] - d["l"]), "sweep": swept,
-                         "cisd": swept & (pc < d["o"].shift()) & (d["c"] > d["o"].shift()), "rsi2": up < dn / 9})
+                         "cisd": swept & (pc < d["o"].shift()) & (d["c"] > d["o"].shift()), "rsi2": up < dn / 9, "rsi2_25": up < dn / 3,
+                         "don20": d["c"] > d["h"].rolling(20).max().shift(), "don55": d["c"] > d["h"].rolling(55).max().shift(),
+                         "low10": d["c"] < d["l"].rolling(10).min().shift(), "low20": d["c"] < d["l"].rolling(20).min().shift(),
+                         # one weekday left in the month after this one (weekdays are known in advance, holidays ignored)
+                         "tom": [np.busday_count(q, np.datetime64(q, "M") + np.timedelta64(1, "M")) == 2 for q in d["date"].to_numpy().astype("datetime64[D]")],
+                         "never": False})
 
 
 def swing(x: dict, c: dict, costs: dict) -> pd.DataFrame:
@@ -53,8 +58,8 @@ def swing(x: dict, c: dict, costs: dict) -> pd.DataFrame:
         z = x if side == 1 else pm.mirror(x)
         d = day_bars(z)
         f, k = _features(d), d["k"].to_numpy()
-        go = (f["bias"] & f[c["entry"]] & f["atr"].notna()).to_numpy()
-        out, atr = f["exit"].to_numpy(), f["atr"].to_numpy()
+        go = ((f["bias"] | (not c.get("bias", True))) & f[c["entry"]] & f["atr"].notna()).to_numpy()
+        out, atr = f[c.get("exit", "exit")].to_numpy(), f["atr"].to_numpy()
         i, n = 0, len(d)
         while i < n - 1:
             if not go[i]:
@@ -71,11 +76,12 @@ def swing(x: dict, c: dict, costs: dict) -> pd.DataFrame:
                 if len(hit):
                     e = lo + hit[0]
                     px, why = min(stop, z["o"][e]), "stop"
-                elif out[j] or j - i >= c["max_days"]:
+                elif (out[j] or j - i >= c["max_days"]) and k[j] + 1 < len(z["o"]):
                     e = k[j] + 1
                     px, why = z["o"][e], "target" if out[j] else "time"
-            if why is None:
-                break
+            if why is None:                                # still open at the end of the data: valued at the last close
+                e = k[n - 1]
+                px, why = z["c"][e], "end"
             nights = (x["date"][e] - x["date"][a]).days
             sp = z["spread"][a]
             fin = nights / 365 * costs["finance_long" if side == 1 else "finance_short"] * abs(entry)
@@ -107,13 +113,16 @@ def mark(tr: pd.DataFrame, x: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["day", "pnl", "low"]).assign(low=lambda q: q["low"].clip(upper=0)).groupby("day").sum()
 
 
-def challenge(d: pd.DataFrame, rules: dict, risk: float, start=None, end=None) -> dict:
-    """Replay from every Monday on. pass is a share of ALL starts, so unfinished attempts count as not passed."""
+def challenge(d: pd.DataFrame, rules: dict, risk: float, start=None, end=None, horizon: int | None = None) -> dict:
+    """Replay from every Monday on. pass is a share of ALL starts, so unfinished attempts count as not passed.
+    With a horizon (calendar days) only starts with that much data left count, and slower results are "unfinished"."""
     d = d.loc[start:end]
     days, pnl, low = d.index, d["pnl"].to_numpy() * risk, d["low"].to_numpy() * risk
     out, took = [], []
     trail = rules.get("trailing_max_loss")
     for s in pd.date_range(days[0], days[-1], freq="W-MON"):
+        if horizon and s + pd.Timedelta(days=horizon) > days[-1]:
+            break
         i, res = days.searchsorted(s), "pass"
         for ph in rules["phases"]:
             bal, peak, best, n, res = 100.0, 100.0, 0.0, 0, "unfinished"
@@ -131,6 +140,8 @@ def challenge(d: pd.DataFrame, rules: dict, risk: float, start=None, end=None) -
                     break
             if res != "pass":
                 break
+        if horizon and res != "unfinished" and (days[i - 1] - s).days > horizon:
+            res = "unfinished"
         out.append(res)
         if res == "pass":
             took.append((days[i - 1] - s).days)
@@ -273,4 +284,58 @@ def run_frozen(cfg: dict):
     out = Path("results/ict/prop4-markets"); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
+    return out
+
+
+def run_portfolio(cfg: dict):
+    """Round 6: qualify components on dev, combine them at equal risk, pick the risk on dev, read the test once."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    per = cfg["periods"]
+    cut = lambda q, k: q[(pd.to_datetime(q["date"]) >= per[k][0]) & (pd.to_datetime(q["date"]) <= per[k][1])]
+    L, ctx = [f"# ROUND SIX portfolio\n\n{cfg['label']}\n", "| Market | First bar | Bars |", "|---|---|---|"], {}
+    for m in cfg["markets"]:
+        df = fetch_prices(m["symbol"], "1993-01-01", cfg["end"])
+        df = df[pd.DatetimeIndex(df.index).weekday < 5].dropna(subset=["open", "high", "low", "close"])
+        ctx[m["symbol"]] = daily_context(df, m["spread_frac"])
+        L.append(f"| {m['symbol']} | {df.index[0]} | {len(df)} |")
+    J, D = {}, {}
+    for c in cfg["components"]:
+        tr, mk = [], []
+        for m in cfg["markets"]:
+            if m["group"] == c["group"]:
+                j = swing(ctx[m["symbol"]], c, {**cfg["costs"], **m["finance"]}).assign(market=m["symbol"], comp=c["name"])
+                tr.append(j); mk.append(mark(j, ctx[m["symbol"]]))
+        J[c["name"]], D[c["name"]] = pd.concat(tr), pd.concat(mk).groupby(level=0).sum()
+    L += ["", "| Component | Dev stats | Qualifies |", "|---|---|---|"]
+    use = []
+    for c in cfg["components"]:
+        s = pm.st(cut(J[c["name"]], "dev"))
+        ok = c.get("confirmed") or (s.get("net", -9) > 0 and s.get("t", -9) >= cfg["min_t"])
+        use += [c["name"]] if ok else []
+        L.append(f"| {c['name']} | {s} | {bool(ok)} |")
+    d, j = pd.concat([D[c] for c in use]).groupby(level=0).sum(), pd.concat([J[c] for c in use])
+    base = [c["name"] for c in cfg["components"] if c.get("confirmed")]
+    sharpe = lambda x, k: round(float((v := x["pnl"].reindex(pd.bdate_range(*per[k])).fillna(0)).mean() / v.std() * 252 ** 0.5), 2)
+    L += ["", f"Portfolio: {use}", "", "| Component | Test stats (portfolio members only) |", "|---|---|"]
+    L += [f"| {c} | {pm.st(cut(J[c], 'test'))} |" for c in use]
+    for k in per:
+        q = cut(j, k); wk = pd.to_datetime(q["fill_time"], utc=True).dt.strftime("%G-%V").nunique()
+        weeks = (pd.Timestamp(per[k][1]) - max(pd.Timestamp(per[k][0]), pd.to_datetime(q["date"]).min())).days / 7
+        L.append(f"\n{k}: {pm.st(q)}; Sharpe {sharpe(d, k)} (dip rule alone {sharpe(D[base[0]], k)}); weeks with a new trade {100 * wk / weeks:.0f}%")
+    y = cut(j, "test").groupby(pd.to_datetime(cut(j, "test")["date"]).dt.year)["net_r"].agg(["count", "sum"])
+    L += ["", "| Year | Trades | Total R |", "|---|---|---|"] + [f"| {a} | {int(b['count'])} | {b['sum']:.1f} |" for a, b in y.iterrows()]
+    L += ["", "| Rules | Risk % | Chosen on dev | Period | Starts | Pass in 6m | Fail in 6m | Still running | Median days | No edge | Dip alone | Pass in 3m | Pass in 12m | Fail in 12m |", "|" + "---|" * 14]
+    for rules in cfg["prop"]["rule_sets"]:
+        dev = {rk: challenge(d, rules, rk, *per["dev"], horizon=183)["pass"] for rk in cfg["prop"]["risk_pct"]}
+        pick = max(dev, key=dev.get)
+        for rk in cfg["prop"]["risk_pct"]:
+            for k in per:
+                f = lambda x, h: challenge(x, rules, rk, *per[k], horizon=h)
+                a, w, b = f(d, 183), d.loc[per[k][0]:per[k][1]], f(d, 365)
+                z = f(w.assign(pnl=w["pnl"] - w["pnl"].mean()), 183)
+                L.append(f"| {rules['name']} | {rk} | {'YES' if rk == pick else ''} | {k} | {a['starts']} | {a['pass']} | {round(a['daily'] + a['max'], 1)} | {a['unfinished']} | "
+                         f"{a['median_calendar_days']} | {z['pass']} | {f(D[base[0]], 183)['pass']} | {f(d, 91)['pass']} | {b['pass']} | {round(b['daily'] + b['max'], 1)} |")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "ROUND SIX END"]) + "\n")
     return out

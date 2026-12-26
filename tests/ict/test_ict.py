@@ -381,8 +381,10 @@ def test_swing_has_no_edge_on_a_random_walk_and_marks_add_up():
                        "spread": 1e-9}, index=idx.tz_convert("UTC"))
     x = pm.context(df)
     cost = {"slip_mult": 1.0, "finance_long": 0.0, "finance_short": 0.0}
-    for e in ("discount", "sweep", "cisd", "rsi2"):
-        c = {"entry": e, "side": "both", "stop_atr": 1.5, "max_days": 10}
+    free = {"bias": False, "max_days": 9999}
+    for e, k in (("discount", {}), ("sweep", {}), ("cisd", {}), ("rsi2", {}), ("rsi2_25", {}), ("don20", {**free, "exit": "low10"}),
+                 ("don55", {**free, "exit": "low20"}), ("tom", {"bias": False, "exit": "never", "max_days": 4})):
+        c = {"entry": e, "side": "both", "stop_atr": 1.5, "max_days": 10, **k}
         j = ps.swing(x, c, cost)
         assert len(j) > 30 and abs(j["gross_r"].mean()) < 3 * j["gross_r"].std() / np.sqrt(len(j))
         m = ps.mark(j, x)
@@ -412,4 +414,5 @@ def test_challenge_uses_the_open_position_low():
     r = {"phases": [{"target": 6}], "daily_loss": 5, "max_loss": 10}
     assert ps.challenge(d, r, 1.0)["daily"] == 100.0
     assert ps.challenge(d.assign(low=0.0), r, 1.0)["pass"] == 100.0
+    assert ps.challenge(d.assign(low=0.0), r, 1.0, horizon=3)["pass"] == 100.0 and ps.challenge(d.assign(low=0.0), r, 1.0, horizon=1)["unfinished"] == 100.0
     assert ps.challenge(d.assign(low=0.0), {**r, "consistency": 0.3}, 1.0)["pass"] == 100.0  # 2 of 8 is 25%

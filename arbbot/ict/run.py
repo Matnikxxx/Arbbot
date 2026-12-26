@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf", "propportfolio"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -182,9 +182,9 @@ def main(argv=None):
     elif a.cmd == "learn":
         from arbbot.ict import winrate
         print(winrate.run_learn(cfg))
-    elif a.cmd in ("propfrozen", "propetf"):
+    elif a.cmd in ("propfrozen", "propetf", "propportfolio"):
         from arbbot.ict import prop_swing
-        print((prop_swing.run_frozen if a.cmd == "propfrozen" else prop_swing.run_etf)(cfg))
+        print({"propfrozen": prop_swing.run_frozen, "propetf": prop_swing.run_etf, "propportfolio": prop_swing.run_portfolio}[a.cmd](cfg))
     elif a.cmd == "propswing":
         from arbbot.ict import prop_swing
         print(prop_swing.run(cfg))
