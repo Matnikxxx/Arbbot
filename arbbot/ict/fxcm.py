@@ -52,8 +52,8 @@ def load(pair: str, start: str, end: str, cache: Path, price_range: tuple[float,
         if a.year - 1 <= int(f.name.split("_")[1]) <= b.year:
             try:
                 parts.append(parse(f.read_bytes()))
-            except pd.errors.EmptyDataError:   # FXCM serves some weeks as an empty file: treated as a missing week
-                print(f"{f.name}: empty file, week missing")
+            except (pd.errors.EmptyDataError, EOFError):   # some weeks are empty or cut off: treated as missing
+                print(f"{f.name}: empty or cut off, week missing")
     if not parts:
         raise RuntimeError(f"{pair}: no FXCM files in {cache}")
     df = pd.concat(parts).sort_index()
