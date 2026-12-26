@@ -1,0 +1,96 @@
+{
+  "label": "Round 5, pre-registered 2026-12-26 before its results. The confirmed rule, unchanged, on four US index markets (ETF daily bars stand in for US500, US100, US30, US2000), filled at the next open. Risk per trade is chosen on 1993-2010 only, per rule set: the highest pass share. 2011-2026 is then read at that risk. SPY and QQQ after 2010 overlap data read in round 3; DIA and IWM after 2010 are new. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "etf": {
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "DIA",
+      "IWM"
+    ],
+    "end": "2026-12-24",
+    "spread_frac": 0.0002
+  },
+  "costs": {
+    "slip_mult": 1.0,
+    "finance_long": 0.06,
+    "finance_short": 0.02
+  },
+  "confirm_t": 1.65,
+  "frozen": {
+    "name": "rsi2_both_3.0atr",
+    "entry": "rsi2",
+    "side": "both",
+    "stop_atr": 3.0,
+    "max_days": 10
+  },
+  "out": "results/ict/prop5-us4",
+  "periods": {
+    "dev": [
+      "1993-01-01",
+      "2010-12-31"
+    ],
+    "test": [
+      "2011-01-01",
+      "2026-12-24"
+    ],
+    "recent": [
+      "2023-01-01",
+      "2026-12-24"
+    ]
+  },
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      2.5
+    ]
+  }
+}

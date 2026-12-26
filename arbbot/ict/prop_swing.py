@@ -151,18 +151,35 @@ def run_etf(cfg: dict):
     """The frozen swing rule on US index ETF daily bars before the one-minute data starts."""
     from pathlib import Path
     from arbbot.twelvedata import fetch_prices
-    e, c, parts = cfg["etf"], cfg["frozen"], []
+    e, c, parts, marks, drift, hold = cfg["etf"], cfg["frozen"], [], [], {}, 3
     L = [f"# Frozen swing rule on US index ETF daily bars, first available day to {e['end']}\n", cfg["label"], "",
          "| ETF | First bar | Bars | Stats |", "|---|---|---|---|"]
     for s in e["symbols"]:
         df = fetch_prices(s, "1993-01-01", e["end"])
-        j = swing(daily_context(df, e["spread_frac"]), c, cfg["costs"]).assign(market=s)
+        x = daily_context(df, e["spread_frac"])
+        j = swing(x, c, cfg["costs"]).assign(market=s)
+        marks.append(mark(j, x))
+        f = _features(day_bars(x)); o = pd.Series(x["o"])
+        drift[s] = float(((o.shift(-1 - hold) - o.shift(-1)) / (c["stop_atr"] * f["atr"]))[f["bias"]].mean())
         parts.append(j)
         L.append(f"| {s} | {df.index[0]} | {len(df)} | {pm.st(j)} |")
     j = pd.concat(parts); s = pm.st(j)
     L += ["", f"Pooled: {s}", f"Confirmed: {s['net'] > 0 and s['t'] >= cfg['confirm_t']}", "", "| Year | Trades | Win% | Total R |", "|---|---|---|---|"]
     L += [f"| {y} | {len(g)} | {100 * (g['net_r'] > 0).mean():.0f} | {g['net_r'].sum():.1f} |" for y, g in j.groupby(pd.to_datetime(j["date"]).dt.year)]
-    out = Path("results/ict/prop4-etf"); out.mkdir(parents=True, exist_ok=True)
+    if "prop" in cfg:
+        J, d = j, pd.concat(marks).groupby(level=0).sum()
+        L += ["", "| ETF | Period | Stats |", "|---|---|---|"]
+        cut = lambda q, p: q[(pd.to_datetime(q["date"]) >= p[0]) & (pd.to_datetime(q["date"]) <= p[1])]
+        L += [f"| {s} | {k} | {pm.st(cut(g, p))} |" for k, p in cfg["periods"].items() for s, g in [*J.groupby("market"), ("all", J)]]
+        L += ["", f"Same exposure, random timing (mean gross R of holding {hold} sessions from every long-bias day): " + ", ".join(f"{k} {v:.3f}" for k, v in drift.items()),
+              "", "| Rules | Risk % | Period | Starts | Pass % | Fail daily % | Fail max % | Unfinished % | Median calendar days | Pass % with no edge |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for rules in cfg["prop"]["rule_sets"]:
+            for rk in cfg["prop"]["risk_pct"]:
+                for k, p in cfg["periods"].items():
+                    q, w = challenge(d, rules, rk, *p), d.loc[p[0]:p[1]]
+                    z = challenge(w.assign(pnl=w["pnl"] - w["pnl"].mean()), rules, rk)
+                    L.append(f"| {rules['name']} | {rk} | {k} | {q['starts']} | {q['pass']} | {q['daily']} | {q['max']} | {q['unfinished']} | {q['median_calendar_days']} | {z['pass']} |")
+    out = Path(cfg.get("out", "results/ict/prop4-etf")); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L) + "\n")
     return out
 
