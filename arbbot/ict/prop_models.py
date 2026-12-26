@@ -59,6 +59,8 @@ def day_slices(x: dict) -> list:
 
 def _bars(x, a, b, tf):
     """Clock-aligned tf-minute bars fully inside [a, b): (close index, high, low, close)."""
+    if b <= a:                                            # no bars before the window end (early close, data gap)
+        return np.array([], int), np.array([]), np.array([]), np.array([])
     k = x["t"][a:b] // (tf * MIN)
     e = np.flatnonzero(np.r_[k[1:] != k[:-1], True])
     s = np.r_[0, e[:-1] + 1]
@@ -164,6 +166,8 @@ def levels_long(x, a, b, prev):
 
 def trades(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None, other: pd.DataFrame | None = None) -> pd.DataFrame:
     """At most one trade per day (the earlier signal of the two sides)."""
+    if c["model"] in ("noise", "orbeod", "last30"):
+        return momentum(df, c, costs, x)
     x = x or context(df)
     sides = [(1, x), (-1, mirror(x))]
     ys = [None, None]
@@ -203,6 +207,81 @@ def trades(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None, other:
         rows.append({"date": x["date"][a], "dir": side, "signal_time": x["ny"][t], "fill_time": x["ny"][f], "exit_time": x["ny"][k],
                      "entry": side * entry, "stop": side * stop, "target": side * tgt, "reason": why, "risk": risk,
                      "gross_r": out, "net_r": net})
+    return pd.DataFrame(rows, columns=["date", "dir", "signal_time", "fill_time", "exit_time", "entry", "stop", "target",
+                                       "reason", "risk", "gross_r", "net_r"])
+
+
+def momentum(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None) -> pd.DataFrame:
+    """Round 2 (non-ICT) intraday momentum on 09:30-16:00 New York. Risk unit: a hard stop at stop_adr x the mean
+    range of the previous 14 sessions. Decisions use closed bars; fills are at the next bar's open.
+
+    noise: at each half hour from 10:00, go with price once it is outside open/previous close +- the 14-day mean move
+           from the open at that time of day; leave when a half-hour check finds it back inside the band (after the
+           idea in Zarattini, Aziz and Barbon 2024; no VWAP, HistData has no index volume).
+    orbeod: first close outside the opening range by 12:00, held to 15:59 or the hard stop.
+    last30: trade 15:30-15:59 in the direction of the move from the previous close to 10:00 (idea of Gao et al. 2018).
+    """
+    x = x or context(df)
+    m = x["min"]
+    hist, rng, rows, pc = [], [], [], None
+    for a, b in day_slices(x):
+        i0, i1 = a + np.searchsorted(m[a:b], 570), a + np.searchsorted(m[a:b], 960)
+        if i1 - i0 < 370:                                  # half days and data gaps
+            continue
+        o, h, l, cl, mm, sp = (x[k][i0:i1] for k in ("o", "h", "l", "c", "min", "spread"))
+        at = np.clip(np.searchsorted(mm, np.arange(570, 960), side="right") - 1, 0, None)
+        ready, mv = len(rng) >= 14 and pc is not None, np.abs(cl[at] / o[0] - 1)
+        if ready:
+            adr, sig = np.mean(rng[-14:]), np.mean(hist[-14:], axis=0)
+            risk = c["stop_adr"] * adr
+            up, dn = max(o[0], pc) * (1 + c.get("band", 1) * sig), min(o[0], pc) * (1 - c.get("band", 1) * sig)
+            tr = x["trend"][i0]
+            plan = []                                      # (entry index, side, [exit-check indices])
+            if c["model"] == "noise":
+                pos = 0
+                for q in range(600, 960, 30):
+                    k = at[q - 571]                        # bar that closed at q
+                    z = 1 if cl[k] > up[q - 571] else -1 if cl[k] < dn[q - 571] else 0
+                    if c["trend"] and z != tr:
+                        z = 0
+                    if z != pos:
+                        if pos:
+                            plan[-1][2] = k + 1
+                        if z and q <= 930:
+                            plan.append([k + 1, z, len(o) - 1])
+                        pos = z
+            elif c["model"] == "orbeod":
+                r1 = np.searchsorted(mm, 570 + c["or_min"]); e = np.searchsorted(mm, 720)
+                hit = np.flatnonzero((cl[r1:e] > h[:r1].max()) | (cl[r1:e] < l[:r1].min()))
+                if len(hit):
+                    k = r1 + hit[0]; z = 1 if cl[k] > h[:r1].max() else -1
+                    if not c["trend"] or z == tr:
+                        plan.append([k + 1, z, len(o) - 1])
+            else:
+                z = int(np.sign(cl[at[29]] - pc))
+                if z and (not c["trend"] or z == tr):
+                    plan.append([at[359] + 1, z, len(o) - 1])
+            for f, z, e in plan:
+                if f >= len(o) - 1 or e <= f:
+                    continue
+                entry = o[f]
+                stop, tgt = entry - z * risk, entry + z * c["tp"] * risk if c.get("tp") else None
+                out, why, kx = None, "time", e
+                for k in range(f, e):
+                    if (l[k] <= stop) if z == 1 else (h[k] >= stop):
+                        px = min(stop, o[k]) if z == 1 else max(stop, o[k])
+                        out, why, kx = z * (px - entry) / risk, "stop", k
+                        break
+                    if tgt is not None and ((h[k] >= tgt) if z == 1 else (l[k] <= tgt)):
+                        out, why, kx = c["tp"], "target", k
+                        break
+                if out is None:
+                    out = z * (o[e] - entry) / risk
+                net = out - sp[f] / risk - (costs["slip_mult"] * sp[f] / risk if why == "stop" else 0.0)
+                rows.append({"date": x["date"][a], "dir": z, "signal_time": x["ny"][i0 + f - 1], "fill_time": x["ny"][i0 + f],
+                             "exit_time": x["ny"][i0 + kx], "entry": entry, "stop": stop, "target": tgt, "reason": why,
+                             "risk": risk, "gross_r": out, "net_r": net})
+        hist.append(mv); rng.append(h.max() - l.min()); pc = cl[-1]
     return pd.DataFrame(rows, columns=["date", "dir", "signal_time", "fill_time", "exit_time", "entry", "stop", "target",
                                        "reason", "risk", "gross_r", "net_r"])
 

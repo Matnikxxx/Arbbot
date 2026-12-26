@@ -1,0 +1,185 @@
+{
+  "label": "Prop search round 2, pre-registered 2026-12-26 before its results: 12 intraday momentum candidates (not ICT), chosen because round 1 lost to costs and only its opening-range baseline was positive. Cumulative trials 263. Win-rate floor removed. Chosen on 2018-2022 only; the holdout has not been read in round 1. A pass needs holdout net R > 0 with t >= 1.65. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2018-01-01",
+    "end": "2026-12-24",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "holdout": [
+      "2023-01-01",
+      "2026-12-24"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-24"
+    ]
+  },
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_win": 0.0,
+    "min_trades": 250
+  },
+  "candidates": [
+    {
+      "name": "noise_b1.0",
+      "model": "noise",
+      "trend": false,
+      "band": 1.0,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "noise_b1.5",
+      "model": "noise",
+      "trend": false,
+      "band": 1.5,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "noise_b1.0_tp1",
+      "model": "noise",
+      "trend": false,
+      "band": 1.0,
+      "stop_adr": 0.5,
+      "tp": 1.0
+    },
+    {
+      "name": "orbeod30",
+      "model": "orbeod",
+      "trend": false,
+      "or_min": 30,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "orbeod60",
+      "model": "orbeod",
+      "trend": false,
+      "or_min": 60,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "last30",
+      "model": "last30",
+      "trend": false,
+      "stop_adr": 0.25
+    },
+    {
+      "name": "noise_trend_b1.0",
+      "model": "noise",
+      "trend": true,
+      "band": 1.0,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "noise_trend_b1.5",
+      "model": "noise",
+      "trend": true,
+      "band": 1.5,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "noise_trend_b1.0_tp1",
+      "model": "noise",
+      "trend": true,
+      "band": 1.0,
+      "stop_adr": 0.5,
+      "tp": 1.0
+    },
+    {
+      "name": "orbeod30_trend",
+      "model": "orbeod",
+      "trend": true,
+      "or_min": 30,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "orbeod60_trend",
+      "model": "orbeod",
+      "trend": true,
+      "or_min": 60,
+      "stop_adr": 0.5
+    },
+    {
+      "name": "last30_trend",
+      "model": "last30",
+      "trend": true,
+      "stop_adr": 0.25
+    }
+  ],
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}

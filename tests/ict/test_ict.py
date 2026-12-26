@@ -356,10 +356,13 @@ def test_prop_models_have_no_edge_on_a_random_walk():
                        "spread": 1e-9}, index=idx.tz_convert("UTC"))
     x = pm.context(df)
     base = {"window": ["09:30", "11:00"], "exit": "16:00", "max_age": 60, "trend": False, "tp": 1.0}
-    for extra in ({"model": "ifvg"}, {"model": "box"}, {"model": "orb", "or_min": 15}):
+    for extra in ({"model": "ifvg"}, {"model": "box"}, {"model": "orb", "or_min": 15}, {"model": "noise", "stop_adr": 0.5, "tp": None},
+                  {"model": "orbeod", "or_min": 30, "stop_adr": 0.5, "tp": None}, {"model": "last30", "stop_adr": 0.25, "tp": None}):
         j = pm.trades(df, {**base, **extra}, {"slip_mult": 1.0}, x)
         assert len(j) > 50 and j["gross_r"].mean() < 3 * j["gross_r"].std() / np.sqrt(len(j))
         assert (pd.to_datetime(j["fill_time"], utc=True) > pd.to_datetime(j["signal_time"], utc=True)).all()
+        if "stop_adr" in extra:
+            continue                                       # these skip incomplete days, so the cut below does not apply
         # cutting the future off after the signal must not change the signal
         r = j.iloc[len(j) // 2]
         cut = df[df.index <= pd.Timestamp(r["fill_time"])]
