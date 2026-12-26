@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -182,6 +182,9 @@ def main(argv=None):
     elif a.cmd == "learn":
         from arbbot.ict import winrate
         print(winrate.run_learn(cfg))
+    elif a.cmd == "propsearch":
+        from arbbot.ict import prop_models
+        print(prop_models.run(cfg))
     elif a.cmd == "grid":
         from arbbot.ict import winrate
         print(winrate.run_grid(cfg))

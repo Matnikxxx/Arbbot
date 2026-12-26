@@ -1,0 +1,375 @@
+{
+  "label": "Prop-challenge model search from the four transcripts, pre-registered 2026-12-26 before any real-data result. 20 candidates, cumulative ICT trials 251. US100 and US500 HistData one-minute bars, assumed spreads. Chosen on 2018-2022 only; 2023-2026 is printed only for a candidate that qualifies. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          1000,
+          15000
+        ]
+      }
+    ],
+    "start": "2018-01-01",
+    "end": "2026-12-24",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 5.0
+  },
+  "periods": {
+    "development": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "holdout": [
+      "2023-01-01",
+      "2026-12-24"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-24"
+    ]
+  },
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_win": 50.0,
+    "min_trades": 250
+  },
+  "candidates": [
+    {
+      "name": "ifvg_am_tp1.0",
+      "trend": false,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": false,
+      "tp": 1.0
+    },
+    {
+      "name": "ifvg_am_tp1.5",
+      "trend": false,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": false,
+      "tp": 1.5
+    },
+    {
+      "name": "ifvg_am_smt_tp1.0",
+      "trend": false,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": true,
+      "tp": 1.0
+    },
+    {
+      "name": "ifvg_am_smt_tp1.5",
+      "trend": false,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": true,
+      "tp": 1.5
+    },
+    {
+      "name": "ifvg_am_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": false,
+      "tp": 1.0
+    },
+    {
+      "name": "ifvg_am_trend_tp1.5",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": false,
+      "tp": 1.5
+    },
+    {
+      "name": "ifvg_am_trend_smt_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": true,
+      "tp": 1.0
+    },
+    {
+      "name": "ifvg_am_trend_smt_tp1.5",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": true,
+      "tp": 1.5
+    },
+    {
+      "name": "ifvg_day_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "08:30",
+        "15:30"
+      ],
+      "smt": false,
+      "tp": 1.0
+    },
+    {
+      "name": "ifvg_am_trend_tp0.5",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "ifvg",
+      "window": [
+        "09:30",
+        "11:00"
+      ],
+      "smt": false,
+      "tp": 0.5
+    },
+    {
+      "name": "box_ny_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "08:30",
+        "15:30"
+      ],
+      "tp": 1.0
+    },
+    {
+      "name": "box_ny_trend_tp2.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "08:30",
+        "15:30"
+      ],
+      "tp": 2.0
+    },
+    {
+      "name": "box_ny_trend_tp3.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "08:30",
+        "15:30"
+      ],
+      "tp": 3.0
+    },
+    {
+      "name": "box_london_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "02:00",
+        "05:00"
+      ],
+      "tp": 1.0
+    },
+    {
+      "name": "box_london_trend_tp2.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "02:00",
+        "05:00"
+      ],
+      "tp": 2.0
+    },
+    {
+      "name": "box_london_trend_tp3.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "box",
+      "window": [
+        "02:00",
+        "05:00"
+      ],
+      "tp": 3.0
+    },
+    {
+      "name": "orb15_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "orb",
+      "window": [
+        "09:30",
+        "12:00"
+      ],
+      "or_min": 15,
+      "tp": 1.0
+    },
+    {
+      "name": "orb15_trend_tp2.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "orb",
+      "window": [
+        "09:30",
+        "12:00"
+      ],
+      "or_min": 15,
+      "tp": 2.0
+    },
+    {
+      "name": "orb30_trend_tp1.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "orb",
+      "window": [
+        "09:30",
+        "12:00"
+      ],
+      "or_min": 30,
+      "tp": 1.0
+    },
+    {
+      "name": "orb30_trend_tp2.0",
+      "trend": true,
+      "max_age": 60,
+      "min_risk_spreads": 5,
+      "exit": "16:00",
+      "model": "orb",
+      "window": [
+        "09:30",
+        "12:00"
+      ],
+      "or_min": 30,
+      "tp": 2.0
+    }
+  ],
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}

@@ -343,3 +343,25 @@ def test_no_edge_on_a_random_walk():
     r = cem.journal(df, w, {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0})["net_r"]
     assert len(r) > 100
     assert r.mean() < 3 * r.std() / np.sqrt(len(r))
+
+
+def test_prop_models_have_no_edge_on_a_random_walk():
+    from arbbot.ict import prop_models as pm
+    rng = np.random.default_rng(3)
+    idx = pd.date_range("2022-01-03", "2023-12-29", freq="1min", tz="America/New_York")
+    idx = idx[(idx.weekday < 5) & (idx.hour != 17)]
+    p = 15000 + np.cumsum(rng.standard_t(4, size=len(idx) * 12) * 0.8).reshape(-1, 12)
+    o = np.r_[15000, p[:-1, -1]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, p.max(1)), "low": np.minimum(o, p.min(1)), "close": p[:, -1],
+                       "spread": 1e-9}, index=idx.tz_convert("UTC"))
+    x = pm.context(df)
+    base = {"window": ["09:30", "11:00"], "exit": "16:00", "max_age": 60, "trend": False, "tp": 1.0}
+    for extra in ({"model": "ifvg"}, {"model": "box"}, {"model": "orb", "or_min": 15}):
+        j = pm.trades(df, {**base, **extra}, {"slip_mult": 1.0}, x)
+        assert len(j) > 50 and j["gross_r"].mean() < 3 * j["gross_r"].std() / np.sqrt(len(j))
+        assert (pd.to_datetime(j["fill_time"], utc=True) > pd.to_datetime(j["signal_time"], utc=True)).all()
+        # cutting the future off after the signal must not change the signal
+        r = j.iloc[len(j) // 2]
+        cut = df[df.index <= pd.Timestamp(r["fill_time"])]
+        again = pm.trades(cut, {**base, **extra}, {"slip_mult": 1.0})
+        assert again.iloc[-1]["signal_time"] == r["signal_time"] and again.iloc[-1]["stop"] == r["stop"]
