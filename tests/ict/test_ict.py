@@ -438,3 +438,12 @@ def test_fast_models_have_no_edge_on_a_random_walk_and_use_no_future_bars():
         r = j.iloc[-9]
         again = run(pf.light(df.iloc[:r["e"] + 2], (570, 960)), c, cost).iloc[-1]
         assert again["a"] == r["a"] and again["e"] == r["e"] and again["net_r"] == r["net_r"]
+
+
+def test_fxcm_load_skips_an_empty_week(tmp_path):
+    import gzip
+    from arbbot.ict import fxcm
+    head = "DateTime,BidOpen,BidHigh,BidLow,BidClose,AskOpen,AskHigh,AskLow,AskClose\n"
+    (tmp_path / "EURUSD_2024_01.csv.gz").write_bytes(gzip.compress((head + "01/02/2024 00:00:00.000" + ",1.1" * 8 + "\n").encode()))
+    (tmp_path / "EURUSD_2024_02.csv.gz").write_bytes(gzip.compress(b""))
+    assert len(fxcm.load("EURUSD", "2024-01-01", "2024-12-31", tmp_path, (1, 2))) == 1

@@ -47,8 +47,13 @@ def parse(raw_gz: bytes) -> pd.DataFrame:
 
 def load(pair: str, start: str, end: str, cache: Path, price_range: tuple[float, float]) -> pd.DataFrame:
     a, b = pd.Timestamp(start, tz="UTC"), pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=1)
-    parts = [parse(f.read_bytes()) for f in sorted(cache.glob(f"{pair}_*.csv.gz"))
-             if a.year - 1 <= int(f.name.split("_")[1]) <= b.year]
+    parts = []
+    for f in sorted(cache.glob(f"{pair}_*.csv.gz")):
+        if a.year - 1 <= int(f.name.split("_")[1]) <= b.year:
+            try:
+                parts.append(parse(f.read_bytes()))
+            except pd.errors.EmptyDataError:   # FXCM serves some weeks as an empty file: treated as a missing week
+                print(f"{f.name}: empty file, week missing")
     if not parts:
         raise RuntimeError(f"{pair}: no FXCM files in {cache}")
     df = pd.concat(parts).sort_index()
