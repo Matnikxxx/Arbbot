@@ -26,9 +26,10 @@ from arbbot.ict import detect, histdata, prop
 MIN = 60_000_000_000
 
 
-def context(df: pd.DataFrame) -> dict:
-    """Arrays shared by all candidates. 15-minute values are indexed by the 1-minute bar from which they are known."""
-    ny = detect.ny_index(df)
+def context(df: pd.DataFrame, tz: str = "America/New_York", session: tuple = (570, 960)) -> dict:
+    """Arrays shared by all candidates. 15-minute values are indexed by the 1-minute bar from which they are known.
+    tz and session (minutes of day) are the cash session of the market; the ICT models assume the New York default."""
+    ny = df.index.tz_convert(tz)
     m15 = df.resample("15min", label="left", closed="left").agg({"open": "first", "high": "max", "low": "min", "close": "last"}).dropna()
     known = m15.index + pd.Timedelta(minutes=15)          # a 15-minute bar is known at its close
     hh, ll = m15["high"].to_numpy(), m15["low"].to_numpy()
@@ -44,7 +45,7 @@ def context(df: pd.DataFrame) -> dict:
     take = lambda x: np.where(at >= 0, x[np.maximum(at, 0)], np.nan)
     return {"ny": ny, "min": detect.minutes_of_day(ny), "date": np.array(ny.date), "t": df.index.as_unit("ns").asi8,
             "o": df["open"].to_numpy(), "h": df["high"].to_numpy(), "l": df["low"].to_numpy(), "c": df["close"].to_numpy(),
-            "spread": df["spread"].to_numpy(), "sh": take(sh), "sl": take(sl), "trend": np.nan_to_num(take(trend))}
+            "spread": df["spread"].to_numpy(), "sh": take(sh), "sl": take(sl), "trend": np.nan_to_num(take(trend)), "session": session}
 
 
 def mirror(x: dict) -> dict:
@@ -212,24 +213,25 @@ def trades(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None, other:
 
 
 def momentum(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None) -> pd.DataFrame:
-    """Round 2 (non-ICT) intraday momentum on 09:30-16:00 New York. Risk unit: a hard stop at stop_adr x the mean
+    """Round 2 (non-ICT) intraday momentum on the cash session (09:30-16:00 New York by default). Risk unit: a hard stop at stop_adr x the mean
     range of the previous 14 sessions. Decisions use closed bars; fills are at the next bar's open.
 
-    noise: at each half hour from 10:00, go with price once it is outside open/previous close +- the 14-day mean move
+    noise: at each half hour from 30 minutes in, go with price once it is outside open/previous close +- the 14-day mean move
            from the open at that time of day; leave when a half-hour check finds it back inside the band (after the
            idea in Zarattini, Aziz and Barbon 2024; no VWAP, HistData has no index volume).
-    orbeod: first close outside the opening range by 12:00, held to 15:59 or the hard stop.
+    orbeod: first close outside the opening range within 150 minutes, held to the close or the hard stop.
     last30: trade 15:30-15:59 in the direction of the move from the previous close to 10:00 (idea of Gao et al. 2018).
     """
     x = x or context(df)
     m = x["min"]
+    s0, s1 = x["session"]
     hist, rng, rows, pc = [], [], [], None
     for a, b in day_slices(x):
-        i0, i1 = a + np.searchsorted(m[a:b], 570), a + np.searchsorted(m[a:b], 960)
-        if i1 - i0 < 370:                                  # half days and data gaps
+        i0, i1 = a + np.searchsorted(m[a:b], s0), a + np.searchsorted(m[a:b], s1)
+        if i1 - i0 < s1 - s0 - 20:                                  # half days and data gaps
             continue
         o, h, l, cl, mm, sp = (x[k][i0:i1] for k in ("o", "h", "l", "c", "min", "spread"))
-        at = np.clip(np.searchsorted(mm, np.arange(570, 960), side="right") - 1, 0, None)
+        at = np.clip(np.searchsorted(mm, np.arange(s0, s1), side="right") - 1, 0, None)
         ready, mv = len(rng) >= 14 and pc is not None, np.abs(cl[at] / o[0] - 1)
         if ready:
             adr, sig = np.mean(rng[-14:]), np.mean(hist[-14:], axis=0)
@@ -239,19 +241,19 @@ def momentum(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None) -> p
             plan = []                                      # (entry index, side, [exit-check indices])
             if c["model"] == "noise":
                 pos = 0
-                for q in range(600, 960, 30):
-                    k = at[q - 571]                        # bar that closed at q
-                    z = 1 if cl[k] > up[q - 571] else -1 if cl[k] < dn[q - 571] else 0
+                for q in range(s0 + 30, s1, 30):
+                    k = at[q - s0 - 1]                        # bar that closed at q
+                    z = 1 if cl[k] > up[q - s0 - 1] else -1 if cl[k] < dn[q - s0 - 1] else 0
                     if c["trend"] and z != tr:
                         z = 0
                     if z != pos:
                         if pos:
                             plan[-1][2] = k + 1
-                        if z and q <= 930:
+                        if z and q <= s1 - 30:
                             plan.append([k + 1, z, len(o) - 1])
                         pos = z
             elif c["model"] == "orbeod":
-                r1 = np.searchsorted(mm, 570 + c["or_min"]); e = np.searchsorted(mm, 720)
+                r1 = np.searchsorted(mm, s0 + c["or_min"]); e = np.searchsorted(mm, s0 + 150)
                 hit = np.flatnonzero((cl[r1:e] > h[:r1].max()) | (cl[r1:e] < l[:r1].min()))
                 if len(hit):
                     k = r1 + hit[0]; z = 1 if cl[k] > h[:r1].max() else -1
@@ -260,7 +262,7 @@ def momentum(df: pd.DataFrame, c: dict, costs: dict, x: dict | None = None) -> p
             else:
                 z = int(np.sign(cl[at[29]] - pc))
                 if z and (not c["trend"] or z == tr):
-                    plan.append([at[359] + 1, z, len(o) - 1])
+                    plan.append([at[s1 - s0 - 31] + 1, z, len(o) - 1])
             for f, z, e in plan:
                 if f >= len(o) - 1 or e <= f:
                     continue

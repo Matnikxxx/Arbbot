@@ -368,3 +368,34 @@ def test_prop_models_have_no_edge_on_a_random_walk():
         cut = df[df.index <= pd.Timestamp(r["fill_time"])]
         again = pm.trades(cut, {**base, **extra}, {"slip_mult": 1.0})
         assert again.iloc[-1]["signal_time"] == r["signal_time"] and again.iloc[-1]["stop"] == r["stop"]
+
+
+def test_swing_has_no_edge_on_a_random_walk_and_marks_add_up():
+    from arbbot.ict import prop_models as pm, prop_swing as ps
+    rng = np.random.default_rng(5)
+    idx = pd.date_range("2012-01-02", "2021-12-31", freq="1min", tz="America/New_York")
+    idx = idx[(idx.weekday < 5) & (idx.hour >= 9) & (idx.hour < 16)]
+    p = 15000 + np.cumsum(rng.standard_t(4, size=(len(idx), 4)) * 0.8).reshape(-1, 4)
+    o = np.r_[15000, p[:-1, -1]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, p.max(1)), "low": np.minimum(o, p.min(1)), "close": p[:, -1],
+                       "spread": 1e-9}, index=idx.tz_convert("UTC"))
+    x = pm.context(df)
+    cost = {"slip_mult": 1.0, "finance_long": 0.0, "finance_short": 0.0}
+    for e in ("discount", "sweep", "cisd", "rsi2"):
+        c = {"entry": e, "side": "both", "stop_atr": 1.5, "max_days": 10}
+        j = ps.swing(x, c, cost)
+        assert len(j) > 30 and abs(j["gross_r"].mean()) < 3 * j["gross_r"].std() / np.sqrt(len(j))
+        m = ps.mark(j, x)
+        assert abs(m["pnl"].sum() - j["net_r"].sum()) < 1e-6 and (m["low"] <= np.minimum(m["pnl"], 0) + 1e-9).all()
+        r = j[(j["dir"] == 1) & (j["reason"] != "stop")].iloc[-3]   # no future bars: same trade when the data end at its exit
+        again = ps.swing(pm.context(df.iloc[:r["e"] + 1]), {**c, "side": "long"}, cost)
+        assert again.iloc[-1]["a"] == r["a"] and again.iloc[-1]["net_r"] == r["net_r"]
+
+
+def test_challenge_uses_the_open_position_low():
+    from arbbot.ict import prop_swing as ps
+    d = pd.DataFrame({"pnl": [2.0] * 5, "low": [0, 0, -6.0, 0, 0]}, index=pd.date_range("2024-01-01", periods=5))
+    r = {"phases": [{"target": 6}], "daily_loss": 5, "max_loss": 10}
+    assert ps.challenge(d, r, 1.0)["daily"] == 100.0
+    assert ps.challenge(d.assign(low=0.0), r, 1.0)["pass"] == 100.0
+    assert ps.challenge(d.assign(low=0.0), {**r, "consistency": 0.3}, 1.0)["pass"] == 100.0  # 2 of 8 is 25%

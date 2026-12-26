@@ -1,0 +1,282 @@
+{
+  "label": "Pre-registered 2026-12-26 before any result. 16 daily swing candidates built from the notes (higher-timeframe bias, discount, liquidity sweep, change in state of delivery, opposing liquidity as target) plus an RSI2 baseline. Cumulative trials 279. Chosen on 2011-2018 over five index markets; 2019 to 2026-11 read once, only for the chosen one. The round 2 momentum rule is re-tested unchanged on data it was not chosen on (US indices 2010-2017, and DAX, FTSE, Nikkei in all years). [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "assumed_spread": 1.5,
+        "price_range": [
+          1000,
+          60000
+        ],
+        "tz": "America/New_York",
+        "session": [
+          570,
+          960
+        ]
+      },
+      {
+        "symbol": "SPXUSD",
+        "assumed_spread": 0.5,
+        "price_range": [
+          500,
+          15000
+        ],
+        "tz": "America/New_York",
+        "session": [
+          570,
+          960
+        ]
+      },
+      {
+        "symbol": "GRXEUR",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          60000
+        ],
+        "tz": "Europe/Berlin",
+        "session": [
+          540,
+          1050
+        ]
+      },
+      {
+        "symbol": "UKXGBP",
+        "assumed_spread": 1.5,
+        "price_range": [
+          3000,
+          20000
+        ],
+        "tz": "Europe/London",
+        "session": [
+          480,
+          990
+        ]
+      },
+      {
+        "symbol": "JPXJPY",
+        "assumed_spread": 10,
+        "price_range": [
+          5000,
+          90000
+        ],
+        "tz": "Asia/Tokyo",
+        "session": [
+          540,
+          900
+        ]
+      }
+    ],
+    "start": "2010-11-14",
+    "end": "2026-11-30",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 3.0
+  },
+  "periods": {
+    "early": [
+      "2010-11-14",
+      "2017-12-31"
+    ],
+    "development": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "holdout": [
+      "2019-01-01",
+      "2026-11-30"
+    ],
+    "recent": [
+      "2025-01-01",
+      "2026-11-30"
+    ]
+  },
+  "costs": {
+    "slip_mult": 1.0,
+    "finance_long": 0.06,
+    "finance_short": 0.02
+  },
+  "selection": {
+    "min_t": 2.0,
+    "min_markets": 4,
+    "min_win": 50,
+    "min_trades": 250,
+    "confirm_t": 1.65
+  },
+  "candidates": [
+    {
+      "name": "discount_long_1.5atr",
+      "entry": "discount",
+      "side": "long",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "discount_long_3.0atr",
+      "entry": "discount",
+      "side": "long",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "discount_both_1.5atr",
+      "entry": "discount",
+      "side": "both",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "discount_both_3.0atr",
+      "entry": "discount",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "sweep_long_1.5atr",
+      "entry": "sweep",
+      "side": "long",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "sweep_long_3.0atr",
+      "entry": "sweep",
+      "side": "long",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "sweep_both_1.5atr",
+      "entry": "sweep",
+      "side": "both",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "sweep_both_3.0atr",
+      "entry": "sweep",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "cisd_long_1.5atr",
+      "entry": "cisd",
+      "side": "long",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "cisd_long_3.0atr",
+      "entry": "cisd",
+      "side": "long",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "cisd_both_1.5atr",
+      "entry": "cisd",
+      "side": "both",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "cisd_both_3.0atr",
+      "entry": "cisd",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "rsi2_long_1.5atr",
+      "entry": "rsi2",
+      "side": "long",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "rsi2_long_3.0atr",
+      "entry": "rsi2",
+      "side": "long",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "rsi2_both_1.5atr",
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 1.5,
+      "max_days": 10
+    },
+    {
+      "name": "rsi2_both_3.0atr",
+      "entry": "rsi2",
+      "side": "both",
+      "stop_atr": 3.0,
+      "max_days": 10
+    }
+  ],
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.25,
+      0.5,
+      1.0
+    ]
+  },
+  "frozen_intraday": {
+    "name": "noise_b1.0_tp1",
+    "model": "noise",
+    "trend": false,
+    "band": 1.0,
+    "stop_adr": 0.5,
+    "tp": 1.0
+  },
+  "frozen_seen_markets": [
+    "NSXUSD",
+    "SPXUSD"
+  ]
+}

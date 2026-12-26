@@ -56,7 +56,8 @@ The ten folders:
 - **All example charts are schematic and hypothetical.** No real prices are used.
 - **The coded real-data tests found** (R1, R2, R5, R6) were negative or inconclusive after costs.
 
-## Saved strategies: all withdrawn on 2026-12-26
+## Saved strategies
 
-Cards 13, 18 and 21 were saved on results produced by a look-ahead bug. On the corrected engine all three lose money
-(table in `22_PROP_CHALLENGE_SEARCH/strategy.md`). There is currently no saved ICT strategy with a positive tested edge.
+None. Cards 13, 18 and 21 (ICT Index and Gold, ICT Forex Frequent, ICT Index Scalp) were deleted on 2026-12-26 at the
+user's request, with their configs and forward ledgers. Their results came from a look-ahead bug; the corrected numbers
+are kept in `22_PROP_CHALLENGE_SEARCH/strategy.md` and the files remain in the git history.
