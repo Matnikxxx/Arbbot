@@ -1,6 +1,6 @@
 {
   "title": "Round 7: fast forex and index models",
-  "label": "Pre-registered 2026-12-26 before any result. Aim: pass quickly and trade most weeks on forex and indices. 13 new components (night reversion, London breakout, index overnight hold, daily reversion on forex) plus the known dip rule. HistData one-minute bars; forex spreads are FXCM medians by New York half hour, index spreads assumed. One component per family joins if on dev its net R > 0, t >= 2 and most of its markets are positive. Risk: most passes within 183 days on dev. Dev 2011-2018; test 2019 to 2026-11 read once. If a forex component joins, it is then re-run unchanged on FXCM real bid and ask bars. Cumulative trials 302. [Experimental]",
+  "label": "Pre-registered 2026-12-26 before any result. Aim: pass quickly and trade most weeks on forex and indices. 13 new components (night reversion, London breakout, index overnight hold, daily reversion on forex) plus the known dip rule. HistData one-minute bars; forex spreads are FXCM medians by New York half hour, index spreads assumed. One component per family joins if on dev its net R > 0, t >= 2 and most of its markets are positive. Risk: most passes within 183 days on dev. Dev 2011-2018; test 2019 to 2026-11 read once. If a forex component joins, it is then re-run unchanged on FXCM real bid and ask bars. Cumulative trials 302. [Experimental] Amended before any result: an assumed forex commission of 0.005% of the position a round trip (about half a pip) is added to the spread, because the FXCM spreads are thinner than a typical prop account's total cost.",
   "data": {
     "source": "histdata",
     "symbols": [
@@ -52,7 +52,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "EURCHF",
@@ -68,7 +69,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "AUDNZD",
@@ -84,7 +86,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "AUDCAD",
@@ -100,7 +103,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "NZDCAD",
@@ -116,7 +120,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "GBPCHF",
@@ -132,7 +137,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "EURUSD",
@@ -148,7 +154,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "USDCHF",
@@ -164,7 +171,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       },
       {
         "symbol": "USDCAD",
@@ -180,7 +188,8 @@
         "finance": {
           "finance_long": 0.02,
           "finance_short": 0.02
-        }
+        },
+        "commission": 5e-05
       }
     ],
     "start": "2010-11-14",

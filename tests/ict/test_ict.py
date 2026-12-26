@@ -447,4 +447,5 @@ def test_fxcm_load_skips_broken_weeks(tmp_path):
     (tmp_path / "EURUSD_2024_01.csv.gz").write_bytes(gzip.compress((head + "01/02/2024 00:00:00.000" + ",1.1" * 8 + "\n").encode()))
     (tmp_path / "EURUSD_2024_02.csv.gz").write_bytes(gzip.compress(b""))
     (tmp_path / "EURUSD_2024_03.csv.gz").write_bytes((tmp_path / "EURUSD_2024_01.csv.gz").read_bytes()[:-12])
+    (tmp_path / "EURUSD_2024_04.csv.gz").write_bytes(b"\0" * 50)
     assert len(fxcm.load("EURUSD", "2024-01-01", "2024-12-31", tmp_path, (1, 2))) == 1

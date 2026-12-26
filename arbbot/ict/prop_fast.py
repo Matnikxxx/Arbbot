@@ -169,6 +169,7 @@ def _market(args):
     x = light(df, tuple(m["session"]))
     if m["group"] == "fx" and dc["source"] == "histdata":
         x["spread"] = np.array(json.loads(Path(cfg["fx_spreads"]).read_text())[m["symbol"]])[x["min"] // 30]
+    x["spread"] = x["spread"] + m.get("commission", 0) * x["c"]      # round trip commission as a share of the price
     out = {}
     for c in cfg["components"]:
         if c["group"] == m["group"]:
