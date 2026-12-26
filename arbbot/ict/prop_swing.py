@@ -191,7 +191,7 @@ def _market(args):
     from arbbot.ict import histdata
     from arbbot.ict.run import _years
     dc = cfg["data"]
-    df = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
+    df = histdata.load(m["symbol"], _years({**dc, "end": m.get("end", dc["end"])}), Path(dc["cache"]), m["assumed_spread"], tuple(m["price_range"]))
     x = pm.context(df, m["tz"], tuple(m["session"]))
     out = {}
     for c in cfg.get("candidates", [cfg.get("frozen")]) + [cfg[k] for k in ("frozen_intraday",) if k in cfg]:

@@ -1,6 +1,6 @@
 # 22. Engine correction and prop-challenge search [Experimental]
 
-2026-12-26. Outcome: **no strategy passed.** Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
+2026-12-26. Outcome: no ICT entry passed. Rounds 1 and 2 found nothing; rounds 3 to 5 led to card 23, a US index dip rule. Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
 0.5 points), one spread of slippage on stops.
 
 ## 1. The bug
@@ -56,9 +56,18 @@ overlapping starts, share of all starts; the rest failed or had not finished):
 | 2-step 8%/5%, best day <= 40% | 0.5% / 1% | 30% / 40% | 13% / 33% |
 | 1-step 10%, daily 3%, trailing 6%, best day <= 30% | 0.5% / 1% | 33% / 31% | 27% / 23% |
 
+**Round 3** (`prop_search3.json`, 16 daily swing candidates, five index markets, chosen on 2011-2018): all 12 candidates
+with an ICT-style entry lost after costs. All four RSI(2) baselines were positive. The chosen one missed its holdout bar
+(t 1.57). The round 2 momentum rule was re-tested unchanged on unseen data: 11,550 trades, -0.03R, t -4.5. **Rejected.**
+
+**Round 4** (`prop_search4.json`, `prop_search4_etf.json`): the round 3 rule, frozen, passed on US index ETFs 1993-2010
+(t 2.60) and failed on four non-US markets (t 0.53). Kept for US indices only.
+
+**Round 5** (`prop_search5.json`): challenge replay on four US indices. See `23_US_INDEX_DIP/strategy.md`.
+
 ## 4. Limits
 
-- Cumulative trials: 263. The 2023-2026 holdout has now been read, so it cannot be used as clean evidence again.
+- Cumulative trials: 281. All holdouts have now been read and cannot be used as clean evidence again.
 - Transcript models are partly discretionary (draw on liquidity, "clean" gaps). The coded version is one reading of them.
 - A pass rate must always be compared with the no-edge rate: a high-win-rate, small-target setup passes some challenges
   by luck alone.

@@ -58,6 +58,8 @@ The ten folders:
 
 ## Saved strategies
 
-None. Cards 13, 18 and 21 (ICT Index and Gold, ICT Forex Frequent, ICT Index Scalp) were deleted on 2026-12-26 at the
+Candidate for prop challenges: `23_US_INDEX_DIP/` (US indices, daily; not an ICT entry; no forward record).
+
+Cards 13, 18 and 21 (ICT Index and Gold, ICT Forex Frequent, ICT Index Scalp) were deleted on 2026-12-26 at the
 user's request, with their configs and forward ledgers. Their results came from a look-ahead bug; the corrected numbers
 are kept in `22_PROP_CHALLENGE_SEARCH/strategy.md` and the files remain in the git history.
