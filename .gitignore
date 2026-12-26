@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 dist/
 site/data/
+results/ict/**/journal_*.csv
