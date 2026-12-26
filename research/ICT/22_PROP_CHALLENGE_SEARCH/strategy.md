@@ -1,6 +1,6 @@
 # 22. Engine correction and prop-challenge search [Experimental]
 
-2026-12-26. Outcome: no ICT entry passed. Rounds 1 and 2 found nothing; rounds 3 to 5 led to card 23, a US index dip rule; round 6 found nothing faster. Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
+2026-12-26. Outcome: no ICT entry passed. Rounds 1 and 2 found nothing; rounds 3 to 5 led to card 23, a US index dip rule; rounds 6 to 9 found nothing faster. Prices are real, trades simulated, index spreads assumed (US100 1.5, US500
 0.5 points), one spread of slippage on stops.
 
 ## 1. The bug
@@ -83,9 +83,35 @@ rule and costs ignored):
 
 The card 23 rule has a Sharpe of about 0.46 and is out of the market most of the time.
 
+**Rounds 7 to 9** (aim: a pass in about a month, forex and index symbols, trades most weeks; `arbbot/ict/prop_fast.py`). All
+choices on 2011-2018. **Nothing qualified, so 2019-2026 was not read in any of the three.** Forex costs: FXCM median spreads
+by New York half hour (measured 2021-11 to 2026-11, applied to all years) plus an assumed half-pip commission.
+
+| Idea | Variants | Best net R a trade | t |
+|---|---|---|---|
+| Night reversion, nine forex pairs (round 7) | 6 | -0.025 | -2.9 |
+| London breakout of the Asian range, forex | 2 | -0.053 | -4.0 |
+| Index overnight hold, US100 and US500 | 3 | -0.016 | -0.9 |
+| Daily RSI(2) reversion, forex | 2 | -0.019 | -1.6 |
+| Night reversion, large stretches only: forex / US indices (round 8) | 12 / 12 | +0.006 / -0.001 | 0.7 / -0.1 |
+| Card 23 dip rule on 65 to 195 minute bars (round 9) | 6 | +0.068 | 1.56 |
+
+Night reversion on forex is large before costs (+0.05 to +0.10R over 20,000 trades) and is used up by costs. Part of it may
+not be real: HistData quotes look like bid prices, and a widening spread moves the bid down and back.
+
+The same idealised simulation with a limit of one month (21 trading days), at the risk level with the most passes:
+
+| Annual Sharpe | 2-step 8%/5% pass / fail | 2-step 10%/5% | 1-step 10%, trailing 6% |
+|---|---|---|---|
+| 0 (no edge) | 20% / 77% | 17% / 83% | 24% / 76% |
+| 1.0 | 26% / 71% | 22% / 74% | 28% / 72% |
+| 2.0 | 34% / 55% | 29% / 67% | 33% / 67% |
+
+So a one-month pass is mostly luck even with an edge four times that of card 23.
+
 ## 4. Limits
 
-- Cumulative trials: 289. All holdouts have now been read and cannot be used as clean evidence again.
+- Cumulative trials: 332. The holdouts of rounds 2 to 6 have been read and cannot be used as clean evidence again.
 - Transcript models are partly discretionary (draw on liquidity, "clean" gaps). The coded version is one reading of them.
 - A pass rate must always be compared with the no-edge rate: a high-win-rate, small-target setup passes some challenges
   by luck alone.

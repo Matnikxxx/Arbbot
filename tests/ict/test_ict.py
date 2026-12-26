@@ -428,7 +428,7 @@ def test_fast_models_have_no_edge_on_a_random_walk_and_use_no_future_bars():
     df = pd.DataFrame({"open": o, "high": np.maximum(o, p.max(1)), "low": np.minimum(o, p.min(1)), "close": p[:, -1],
                        "spread": 1e-9}, index=idx.tz_convert("UTC"))
     x = pf.light(df, (570, 960))
-    cost = {"slip_mult": 1.0}
+    cost = {"slip_mult": 1.0, "finance_long": 0.0, "finance_short": 0.0}
     for c in ({"model": "night", "z": 2.0, "stop_sd": 2.0, "min_edge": 2}, {"model": "breakout", "tp": 1.0}, {"model": "breakout"},
               {"model": "overnight", "when": "all"},
               {"model": "fastdip", "tf": 65, "entry": "rsi2", "side": "long", "bias": False, "stop_atr": 3.0, "max_days": 10}):
