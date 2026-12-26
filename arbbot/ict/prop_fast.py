@@ -74,14 +74,14 @@ def _window_end(x, a, mm_end):
 
 
 def night(x, c, costs):
-    k = x["t"] // (15 * MIN)
-    e15 = np.flatnonzero(np.r_[k[1:] != k[:-1], False])       # last minute of each finished 15-minute bar
+    k = x["t"] // (c.get("tf", 15) * MIN)
+    e15 = np.flatnonzero(np.r_[k[1:] != k[:-1], False])       # last minute of each finished bar (15 minutes by default)
     s = pd.Series(x["c"][e15])
     mean, sd = s.rolling(20).mean().to_numpy(), s.rolling(20).std().to_numpy()
     with np.errstate(invalid="ignore", divide="ignore"):
         z = (s.to_numpy() - mean) / sd
     f = e15 + 1
-    ok = (np.abs(z) > c["z"]) & (x["mm"][f] >= 60) & (x["mm"][f] < 480) & (x["t"][f] - x["t"][e15] <= 5 * MIN)
+    ok = (np.abs(z) > c["z"]) & (x["mm"][f] >= c.get("from_mm", 60)) & (x["mm"][f] < 480) & (x["t"][f] - x["t"][e15] <= 5 * MIN)
     rows, free = [], -1
     for i in np.flatnonzero(ok):
         a = f[i]

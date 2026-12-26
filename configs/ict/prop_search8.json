@@ -1,0 +1,532 @@
+{
+  "title": "Round 8: night reversion, large stretches only",
+  "label": "Pre-registered 2026-12-26 before its results. Round 7 found night reversion positive before costs (+0.06 to +0.10R, 2011-2018) and negative after them. 24 variants that trade only when the way back to the mean is worth 6, 10 or 15 times the full round-trip cost, from 19:00 New York, on forex and on US100/US500. Data after 2018 are not loaded; the 2019-2026 test is unread for this family. Bar raised to t >= 3 because the idea came from the same dev data. Same costs as round 7. Cumulative trials 326. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "symbols": [
+      {
+        "symbol": "NSXUSD",
+        "group": "us",
+        "assumed_spread": 1.5,
+        "price_range": [
+          1000,
+          60000
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "SPXUSD",
+        "group": "us",
+        "assumed_spread": 0.5,
+        "price_range": [
+          500,
+          15000
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.06,
+          "finance_short": 0.02
+        }
+      },
+      {
+        "symbol": "EURGBP",
+        "group": "fx",
+        "price_range": [
+          0.6,
+          1.1
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "EURCHF",
+        "group": "fx",
+        "price_range": [
+          0.8,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "AUDNZD",
+        "group": "fx",
+        "price_range": [
+          0.95,
+          1.5
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "AUDCAD",
+        "group": "fx",
+        "price_range": [
+          0.75,
+          1.15
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "NZDCAD",
+        "group": "fx",
+        "price_range": [
+          0.65,
+          1.1
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "GBPCHF",
+        "group": "fx",
+        "price_range": [
+          0.95,
+          1.9
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "EURUSD",
+        "group": "fx",
+        "price_range": [
+          0.8,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "USDCHF",
+        "group": "fx",
+        "price_range": [
+          0.7,
+          1.2
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      },
+      {
+        "symbol": "USDCAD",
+        "group": "fx",
+        "price_range": [
+          0.9,
+          1.6
+        ],
+        "session": [
+          0,
+          1010
+        ],
+        "finance": {
+          "finance_long": 0.02,
+          "finance_short": 0.02
+        },
+        "commission": 5e-05
+      }
+    ],
+    "start": "2010-11-14",
+    "end": "2018-12-31",
+    "cache": "data/ict/histdata",
+    "pause_seconds": 3.0
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "components": [
+    {
+      "name": "fx_night15_z2.0_edge6",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night15_z2.0_edge10",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night15_z2.0_edge15",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night15_z2.5_edge6",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night15_z2.5_edge10",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night15_z2.5_edge15",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.0_edge6",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.0_edge10",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.0_edge15",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.5_edge6",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.5_edge10",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "fx_night30_z2.5_edge15",
+      "family": "fxnight",
+      "model": "night",
+      "group": "fx",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.0_edge6",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.0_edge10",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.0_edge15",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.5_edge6",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.5_edge10",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night15_z2.5_edge15",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 15,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.0_edge6",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.0_edge10",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.0_edge15",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.0,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.5_edge6",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 6,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.5_edge10",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 10,
+      "from_mm": 120
+    },
+    {
+      "name": "us_night30_z2.5_edge15",
+      "family": "usnight",
+      "model": "night",
+      "group": "us",
+      "tf": 30,
+      "z": 2.5,
+      "stop_sd": 4.0,
+      "min_edge": 15,
+      "from_mm": 120
+    }
+  ],
+  "costs": {
+    "slip_mult": 1.0
+  },
+  "min_t": 3.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ]
+  },
+  "prop": {
+    "rule_sets": [
+      {
+        "name": "2-step 10%/5%, daily 5%, max 10%, min 4 days",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "min_days": 4,
+        "phases": [
+          {
+            "target": 10
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "2-step 8%/5%, daily 5%, max 10%, best day <= 40%",
+        "daily_loss": 5,
+        "max_loss": 10,
+        "consistency": 0.4,
+        "phases": [
+          {
+            "target": 8
+          },
+          {
+            "target": 5
+          }
+        ]
+      },
+      {
+        "name": "1-step 10%, daily 3%, trailing 6%, best day <= 30%",
+        "daily_loss": 3,
+        "max_loss": 6,
+        "trailing_max_loss": 6,
+        "consistency": 0.3,
+        "phases": [
+          {
+            "target": 10
+          }
+        ]
+      }
+    ],
+    "risk_pct": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ]
+  },
+  "out": "results/ict/prop8-night"
+}
