@@ -69,7 +69,10 @@ def _setup_long(o, h, l, c, a, ws, we, rl, rh, p: SBParams):
             for f in range(s + 1, min(u + p.fvg_after_mss, we - 1) + 1):
                 g = detect.fvg(h, l, f)
                 if g and g[0] == 1 and g[1] > x:
-                    return f, g[2], x, g[1]
+                    k = max(f, u)   # the setup is only known once the MSS bar has closed: no order before it
+                    if k > f and (l[f + 1:k + 1].min() < g[1] or h[f + 1:k + 1].max() >= rh):
+                        return None   # FVG run through, or target already reached, before the order could exist
+                    return k, g[2], x, g[1]
             return None
     return None
 

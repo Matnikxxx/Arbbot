@@ -323,3 +323,23 @@ def test_prop_simulate_pass_and_daily_fail():
     assert prop.simulate(lumpy, rules, 1.0)["attempts"] == 0
     bad = pd.DataFrame({"exit_time": [days[0]] * 6, "net_r": [-1.0] * 6})
     assert prop.simulate(bad, rules, 1.0)["fail_daily_pct"] == 100.0
+
+
+def test_no_edge_on_a_random_walk():
+    """An honest engine makes nothing on driftless noise at zero cost. The order used to go live at the FVG
+    bar, before the MSS that confirms the setup had closed, and earned about +0.9R a trade on noise."""
+    from arbbot.ict import cem, winrate
+    rng = np.random.default_rng(1)
+    idx = pd.date_range("2022-01-03", "2022-12-30 23:59", freq="1min", tz="America/New_York")
+    idx = idx[idx.weekday < 5]
+    path = 15000 + np.cumsum(rng.standard_t(4, size=len(idx) * 12) * 0.6).reshape(len(idx), 12)
+    o = np.r_[15000, path[:-1, -1]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, path.max(1)), "low": np.minimum(o, path.min(1)),
+                       "close": path[:, -1], "spread": 0.0}, index=idx.tz_convert("UTC"))
+    spec = [[f"h{t}", f"{t:02d}:00", f"{t + 1:02d}:00", f"{t + 1:02d}:00", f"{t + 2:02d}:00", "16:00"] for t in range(1, 14)]
+    w = winrate._session_windows(spec, 1.5)
+    for x in w:
+        x["k_disp"] = 0.75
+    r = cem.journal(df, w, {"slippage_spread_mult_on_stops": 1.0, "commission_bps_per_side": 0.0})["net_r"]
+    assert len(r) > 100
+    assert r.mean() < 3 * r.std() / np.sqrt(len(r))
