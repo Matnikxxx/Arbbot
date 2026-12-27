@@ -1,0 +1,59 @@
+base                     old n 132 win 88.6 avg +0.094 loss 3.9 up 10/11 | new n  61 win 96.7 avg +0.144 loss 3.6 R [2.1 2.4 1.2 1.4 1.7]
+10-day low               old n 219 win 89.0 avg +0.078 loss 4.4 up 10/11 | new n 101 win 93.1 avg +0.096 loss 5.1 R [2.9 2.2 0.9 3.2 0.5]
+15-day low               old n 163 win 88.3 avg +0.081 loss 4.2 up 9/11 | new n  68 win 94.1 avg +0.109 loss 4.3 R [ 2.3  2.5 -0.   1.5  1.2]
+30-day low               old n 104 win 88.5 avg +0.080 loss 4.2 up 8/11 | new n  51 win 98.0 avg +0.168 loss 1.0 R [1.6 2.4 0.9 2.3 1.4]
+40-day low               old n  79 win 88.6 avg +0.094 loss 3.8 up 9/11 | new n  43 win 97.7 avg +0.150 loss 1.1 R [0.7 1.8 0.7 1.8 1.4]
+calm .9                  old n  92 win 88.0 avg +0.092 loss 3.9 up 9/11 | new n  39 win 97.4 avg +0.134 loss 6.3 R [1.5 1.7 0.6 0.7 0.8]
+calm 1.1                 old n 163 win 87.7 avg +0.078 loss 4.1 up 10/11 | new n  69 win 94.2 avg +0.111 loss 4.8 R [2.2 1.4 1.2 1.7 1.1]
+calm vs 40 days          old n 124 win 87.1 avg +0.081 loss 3.8 up 9/11 | new n  58 win 96.6 avg +0.154 loss 3.3 R [2.2 2.5 1.  1.5 1.7]
+calm vs 100 days         old n 134 win 85.8 avg +0.059 loss 4.1 up 10/11 | new n  59 win 93.2 avg +0.111 loss 4.5 R [1.7 1.8 0.9 1.5 0.7]
+no calm rule             old n 224 win 86.2 avg +0.066 loss 4.0 up 10/11 | new n 108 win 83.3 avg +0.041 loss 3.7 R [ 0.   2.7 -0.6  1.9  0.5]
+no limit                 old n 167 win 85.0 avg +0.064 loss 3.6 up 9/11 | new n  71 win 93.0 avg +0.118 loss 3.4 R [2.5 2.  0.4 2.9 0.6]
+limit .15                old n 147 win 88.4 avg +0.093 loss 3.9 up 9/11 | new n  69 win 95.7 avg +0.142 loss 2.8 R [2.7 2.3 0.5 2.1 2.1]
+limit .5                 old n 107 win 87.9 avg +0.060 loss 4.5 up 7/11 | new n  37 win 94.6 avg +0.137 loss 1.7 R [0.7 1.8 0.9 0.7 1. ]
+stop 2                   old n 136 win 85.3 avg +0.095 loss 3.4 up 8/11 | new n  61 win 91.8 avg +0.129 loss 4.0 R [2.7 1.9 0.3 0.8 2.2]
+stop 3                   old n 129 win 89.1 avg +0.080 loss 4.2 up 10/11 | new n  61 win 96.7 avg +0.126 loss 2.2 R [1.8 2.  1.  1.5 1.4]
+stop 1.5                 old n 141 win 78.0 avg +0.070 loss 2.7 up 7/11 | new n  65 win 89.2 avg +0.143 loss 3.6 R [ 2.5  2.9 -1.2  2.2  2.9]
+5 days                   old n 135 win 81.5 avg +0.081 loss 2.4 up 9/11 | new n  63 win 85.7 avg +0.093 loss 2.2 R [2.1 0.7 0.2 1.2 1.6]
+7 days                   old n 135 win 86.7 avg +0.088 loss 3.4 up 10/11 | new n  61 win 95.1 avg +0.132 loss 3.7 R [2.1 2.1 0.7 1.4 1.7]
+20 days                  old n 132 win 88.6 avg +0.096 loss 3.8 up 10/11 | new n  59 win 98.3 avg +0.145 loss 6.3 R [2.1 2.4 1.4 1.4 1.3]
+cost x2                  old n 126 win 89.7 avg +0.100 loss 4.4 up 10/11 | new n  60 win 96.7 avg +0.149 loss 3.5 R [2.5 2.3 1.1 1.2 1.9]
+cost x3                  old n 123 win 89.4 avg +0.102 loss 4.3 up 9/11 | new n  56 win 94.6 avg +0.144 loss 2.8 R [2.4 2.3 0.5 1.  1.8]
+financing 5%             old n 132 win 85.6 avg +0.082 loss 3.2 up 10/11 | new n  61 win 96.7 avg +0.133 loss 4.1 R [2.1 2.3 0.9 1.2 1.6]
+any calm day             old n 2062 win 81.6 avg +0.000 loss 4.4 up 7/11 | new n 994 win 85.9 avg +0.046 loss 4.3 R [10.2 19.8  9.2 10.4 -3.7]
+USDJPY                   old n  52 win 88.5 avg +0.114 loss 3.2 up 7/11 | new n  16 win 100.0 avg +0.141 loss 0.0 R [0.3 0.2 0.8 0.8 0.1]
+AUDUSD                   old n  80 win 88.8 avg +0.082 loss 4.4 up 8/11 | new n  45 win 95.6 avg +0.146 loss 3.3 R [1.8 2.2 0.4 0.6 1.6]
+mirror: sell the dollar  old n 132 win 77.3 avg -0.037 loss 4.2 up 4/11 | new n  70 win 64.3 avg -0.096 loss 2.7 R [-6.5  0.3 -6.5  1.9  4. ]
+EURUSD buy dollar        old n  52 win 78.8 avg -0.055 loss 5.1 up 6/11 | new n  33 win 75.8 avg +0.030 loss 2.5 R [ 1.1 -0.5  0.4 -0.   0. ]
+GBPUSD buy dollar        old n  79 win 73.4 avg -0.068 loss 4.3 up 5/11 | new n  34 win 76.5 avg -0.026 loss 3.9 R [ 1.3 -0.  -3.   0.3  0.5]
+USDCAD buy dollar        old n  70 win 77.1 avg -0.024 loss 4.0 up 4/11 | new n  28 win 82.1 avg +0.040 loss 3.2 R [ 0.2 -0.2 -0.7  1.   0.8]
+USDCHF buy dollar        old n  79 win 86.1 avg +0.038 loss 4.4 up 7/11 | new n  27 win 85.2 avg +0.033 loss 4.7 R [ 1.2 -1.4  0.4  0.2  0.6]
+replay {'both': 193, 'left_only': 0, 'right_only': 0} differ 4 largest 0.32926534643637184
+old random calm days, same buys and exits, as good: avg 0.0052 win 0.01955
+new random calm days, same buys and exits, as good: avg 0.02205 win 0.0048
+## strategy 4 trades {2022: 11, 2023: 15, 2024: 11, 2025: 15, 2026: 9} win {2022: 100, 2023: 100, 2024: 91, 2025: 93, 2026: 100}
+m       1     2     3     4     5     6     7     8     9     10    11    12
+y                                                                           
+2022  0.78  0.01  0.28  0.29   NaN   NaN  0.20  0.45   NaN   NaN   NaN  0.13
+2023  0.88  0.40   NaN  0.53   NaN  0.08   NaN   NaN   NaN   NaN  0.04  0.45
+2024  0.11   NaN  0.34   NaN  0.12   NaN -0.17  0.33  0.27   NaN   NaN  0.16
+2025   NaN  0.27   NaN  0.22  0.38  0.30  0.19   NaN  0.53   NaN   NaN -0.53
+2026  0.02   NaN   NaN  0.05  0.35   NaN   NaN  0.31  0.55  0.45   NaN   NaN
+losing months {2022: 0, 2023: 0, 2024: 1, 2025: 1, 2026: 0} months with 2+ entries {2021: 0, 2022: 2, 2023: 4, 2024: 3, 2025: 5, 2026: 3}
+risk 1% {2022: 2.2, 2023: 2.4, 2024: 1.2, 2025: 1.4, 2026: 1.7} worst closed drop since 2011 -2.2
+risk 2% {2022: 4.4, 2023: 4.9, 2024: 2.4, 2025: 2.7, 2026: 3.5} worst closed drop since 2011 -4.5
+## 1+2+3+4 trades {2022: 136, 2023: 103, 2024: 106, 2025: 109, 2026: 103} win {2022: 78, 2023: 84, 2024: 78, 2025: 83, 2026: 79}
+m       1     2     3     4     5     6     7     8     9     10    11    12
+y                                                                           
+2022  1.78  2.48  2.43  1.03  0.48  0.71  0.89  0.07 -0.60  0.70  1.11  2.71
+2023  1.29  0.42  2.55  0.26  0.93 -2.14  1.27  2.50 -1.09  1.20  4.25  2.19
+2024  0.18  0.20  0.70  0.55  1.64  3.70  0.58  0.37  0.65  0.31  0.80  1.73
+2025  2.05  0.25  4.04  3.31  0.38  1.25  1.57  0.75  1.70  0.47 -0.39  0.47
+2026  0.28  1.33  6.53  4.45  4.66  0.25 -1.50 -0.71  1.68 -2.40  0.07   NaN
+losing months {2022: 1, 2023: 2, 2024: 0, 2025: 1, 2026: 3} months with 2+ entries {2021: 1, 2022: 12, 2023: 12, 2024: 12, 2025: 12, 2026: 11}
+risk 1% {2022: 14.6, 2023: 14.5, 2024: 11.9, 2025: 16.9, 2026: 15.6} worst closed drop since 2011 -7.6
+risk 2% {2022: 30.8, 2023: 30.7, 2024: 24.7, 2025: 36.2, 2026: 33.1} worst closed drop since 2011 -14.7
+4 by year at 2% {2011: 5.1, 2012: 2.0, 2013: 0.2, 2014: 4.7, 2015: 1.3, 2016: 4.6, 2017: 1.1, 2018: -3.1, 2019: 3.7, 2020: 4.6, 2021: 1.0, 2022: 4.4, 2023: 4.9, 2024: 2.4, 2025: 2.7, 2026: 3.5}
+all four by year at 2% {2011: 6.2, 2012: 28.3, 2013: 7.4, 2014: 30.1, 2015: -0.3, 2016: 11.8, 2017: 42.7, 2018: 6.2, 2019: 50.6, 2020: 13.9, 2021: 28.6, 2022: 30.8, 2023: 30.7, 2024: 24.7, 2025: 36.2, 2026: 33.1}
+monthly correlation with 1-3 [np.float64(0.08), np.float64(-0.03), np.float64(-0.14)]
+days held 2.7 losers since 2022 [['AUDUSD', Timestamp('2024-07-03 20:57:00'), Timestamp('2024-07-17 16:39:00'), -0.17], ['AUDUSD', Timestamp('2025-12-02 20:40:00'), Timestamp('2025-12-10 15:14:00'), -1.04]] losers before [-1.03, -0.26, -1.03, -1.03, -1.01, -1.02, -1.01, -0.0, -1.02, -1.05, -1.03, -0.0, -1.01, -1.01, -1.02]

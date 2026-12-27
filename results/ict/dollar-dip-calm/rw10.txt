@@ -1,0 +1,1 @@
+random prices: trades 1478 win 0.821 avg R 0.0003 t 0.03
