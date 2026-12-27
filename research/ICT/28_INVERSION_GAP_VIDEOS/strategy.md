@@ -56,3 +56,20 @@ data it was chosen on and 1.2 after.
 - An independent minute-by-minute replay matched 354 of 360 trades; the other six are on shortened sessions, where the
   replay did not close at the session's end and the engine did.
 - 2023 has missing hours from February to July. 2023 on is now used for this family; only new data can test it again.
+
+## Follow-up: every version on 2023 to 2026-11 (2026-12-27, after the test was read)
+
+The test above covered three frozen rules only. All 34,176 versions were later run on 2023 to 2026-11 (`results/ict/ifvg23-all`).
+This is description, not a clean test. 30,336 versions had some higher-timeframe filter and 16,128 a daily one.
+
+- 39.5% made money after costs. Of the 1,585 with t above 1.65 on old data, 68.5% stayed profitable and 134 had t above 1.65 again.
+- Five met the user's aim in 2026 (at most two losing months, 50% wins, weekly trades, profit). None had t above 1.65 on both
+  periods, and each had five or more losing months in at least one of 2023-2025. None of the 34,176 kept to two losing months every year.
+- One group did better than the frozen T2: 15 and 30-minute inversions with the 15-minute trend, 09:30-12:00, stop at the swing,
+  break-even after 1R, no target, out at 15:55. The plain version (at most two trades a day): 2011-2022 +0.071R, t 2.50; 2023 to
+  2026-11 +0.096R, t 1.98; profitable in each year from 2018; 2026 +4.7R with five losing months; 37% wins. At double costs t is
+  1.58 and 1.52. Of 554 neighbouring versions 75% made money on old data and 91% after. US500 lost on old data; gold was
+  positive in both periods without reaching t 1.65.
+
+So "failed" stands for the three frozen rules, but not for every inversion-gap rule. This group was found after seeing the
+results and needs new prices to be tested.

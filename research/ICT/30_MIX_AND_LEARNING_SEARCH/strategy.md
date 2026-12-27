@@ -15,4 +15,4 @@ month-end) plus financing. Exploratory scripts and raw output: `results/ict/roun
 Each part is sized to 1% monthly volatility on 2012-2022. The chosen momentum leg alone has t 0.20 since 2023. The momentum and
 dip rules had been seen on 2019-2026 before, so the first two rows are not clean tests; the pairing is new.
 
-No set-up of rounds 23 to 27 reached two losing months in 2026 out of sample.
+None of the rules chosen on old data in rounds 23 to 27 kept to two losing months in 2026. Five unchosen versions did (card 28, follow-up).

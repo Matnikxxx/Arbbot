@@ -1,0 +1,36 @@
+US100 2011 n 2363 avg +0.071 t +2.50 win 37 notlosing 55 | costs x2 n 2363 avg +0.045 t +1.58 win 37 notlosing 55 | long 0.072 short 0.071
+US100 2023 n 706 avg +0.096 t +1.98 win 38 notlosing 59 | costs x2 n 706 avg +0.074 t +1.52 win 38 notlosing 59 | long 0.052 short 0.144
+US100 2026 n 168 avg +0.028 t +0.28 win 37 notlosing 55 | costs x2 n 168 avg +0.008 t +0.09 win 37 notlosing 55 | long -0.047 short 0.11
+US500 2011 n 2311 avg -0.012 t -0.47 win 36 notlosing 54 | costs x2 n 2311 avg -0.046 t -1.81 win 35 notlosing 54 | long 0.044 short -0.069
+US500 2023 n 676 avg +0.051 t +1.02 win 37 notlosing 57 | costs x2 n 676 avg +0.018 t +0.35 win 37 notlosing 57 | long 0.081 short 0.025
+US500 2026 n 165 avg +0.091 t +0.82 win 38 notlosing 58 | costs x2 n 165 avg +0.059 t +0.54 win 38 notlosing 57 | long 0.21 short -0.022
+GOLD 2011 n 1821 avg +0.031 t +1.16 win 40 notlosing 60 | costs x2 n 1821 avg +0.003 t +0.10 win 39 notlosing 59 | long 0.016 short 0.046
+GOLD 2023 n 563 avg +0.062 t +1.20 win 39 notlosing 60 | costs x2 n 563 avg +0.037 t +0.72 win 38 notlosing 59 | long 0.041 short 0.083
+GOLD 2026 n 132 avg +0.176 t +1.47 win 37 notlosing 60 | costs x2 n 132 avg +0.158 t +1.32 win 35 notlosing 60 | long 0.013 short 0.335
+      size   sum  <lambda_0>  losing
+date                                
+2010    24  -4.2        37.5       2
+2011   198  19.8        41.4       4
+2012   182  33.5        45.6       3
+2013   210 -22.0        29.5       8
+2014   199  -6.9        36.2       8
+2015   188   0.7        35.6       7
+2016   194  11.3        34.0       6
+2017   193 -12.9        28.5       5
+2018   222  25.8        32.0       5
+2019   195  34.0        42.1       4
+2020   198  24.1        42.4       4
+2021   188  27.2        42.0       5
+2022   196  34.0        41.8       4
+2023   147  15.6        45.6       5
+2024   197  20.8        35.0       5
+2025   194  27.0        37.6       3
+2026   168   4.7        36.9       5
+{Period('2025-01', 'M'): 2.1, Period('2025-02', 'M'): 15.8, Period('2025-03', 'M'): 6.2, Period('2025-04', 'M'): 2.5, Period('2025-05', 'M'): -5.5, Period('2025-06', 'M'): -7.3, Period('2025-07', 'M'): 3.5, Period('2025-08', 'M'): 1.5, Period('2025-09', 'M'): -1.9, Period('2025-10', 'M'): 6.9, Period('2025-11', 'M'): 2.4, Period('2025-12', 'M'): 0.8, Period('2026-01', 'M'): 2.7, Period('2026-02', 'M'): 9.5, Period('2026-03', 'M'): 6.1, Period('2026-04', 'M'): 0.3, Period('2026-05', 'M'): -0.9, Period('2026-06', 'M'): -8.6, Period('2026-07', 'M'): 1.5, Period('2026-08', 'M'): -1.6, Period('2026-09', 'M'): -2.7, Period('2026-10', 'M'): -1.7, Period('2026-11', 'M'): 0.2}
+neighbours (15/30m, runner): 554 profitable old % 74.54873646209387 later % 91.15523465703971 median later avg 0.10756168003561933 median 2026 losing 6.0
+{'g': 0.005} 2012 {'total_pct': 99.5, 'per_year_pct': 6.5, 'worst_drop_pct': -22.0, 'sharpe': 0.69, 't': 2.29, 'losing_months': {2012: 3, 2013: 8, 2014: 8, 2015: 7, 2016: 6, 2017: 5, 2018: 5, 2019: 4, 2020: 4, 2021: 5, 2022: 4}} win 37
+{'g': 0.005} 2023 {'total_pct': 38.6, 'per_year_pct': 8.7, 'worst_drop_pct': -10.0, 'sharpe': 1.05, 't': 2.08, 'losing_months': {2023: 5, 2024: 5, 2025: 3, 2026: 5}} win 38
+{'g': 0.005} 2026 {'total_pct': 2.0, 'per_year_pct': 2.2, 'worst_drop_pct': -9.1, 'sharpe': 0.31, 't': 0.3, 'losing_months': {2026: 5}} win 37
+{'g': 0.005, 'bounce': 0.5, 'down3': 0.5} 2012 {'total_pct': 348.3, 'per_year_pct': 14.6, 'worst_drop_pct': -19.0, 'sharpe': 1.08, 't': 3.59, 'losing_months': {2012: 2, 2013: 6, 2014: 4, 2015: 5, 2016: 7, 2017: 5, 2018: 5, 2019: 2, 2020: 1, 2021: 3, 2022: 4}} win 45
+{'g': 0.005, 'bounce': 0.5, 'down3': 0.5} 2023 {'total_pct': 110.0, 'per_year_pct': 20.9, 'worst_drop_pct': -10.5, 'sharpe': 1.95, 't': 3.87, 'losing_months': {2023: 4, 2024: 4, 2025: 4, 2026: 4}} win 45
+{'g': 0.005, 'bounce': 0.5, 'down3': 0.5} 2026 {'total_pct': 2.6, 'per_year_pct': 2.9, 'worst_drop_pct': -10.5, 'sharpe': 0.31, 't': 0.3, 'losing_months': {2026: 4}} win 41
