@@ -517,7 +517,8 @@ def test_multi_gap_models_have_no_edge_on_a_random_walk():
     s = ny[(ny["mm"] >= 570) & (ny["mm"] < 960)].groupby("day")
     panel = {"open": s.agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"))}
     m, cfg = {"symbol": "A", "group": "index"}, {"slip": 0.5, "finance_long": 0.0}
-    for f, c in ((mu.weekend_gap, {"gap": 0.1, "stop_x": 1.5}), (mu.weekend_gap, {"gap": 0.1, "stop_x": 3.0}), (mu.open_gap, {"gap": 0.1})):
+    for f, c in ((mu.weekend_gap, {"gap": 0.1, "stop_x": 1.5}), (mu.weekend_gap, {"gap": 0.1, "stop_x": 3.0}), (mu.open_gap, {"gap": 0.1}),
+                 (mu.day_dip, {"drop": 0.25, "target": True}), (mu.day_dip, {"drop": 0.25, "target": False})):
         g = f(m, panel, c, cfg, x)["gross"]
         assert len(g) > 100 and abs(g.mean()) < 3 * g.std() / len(g) ** 0.5
 

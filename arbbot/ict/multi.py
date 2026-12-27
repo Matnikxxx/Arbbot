@@ -126,7 +126,7 @@ def _market(args):
     out = {}
     for c in cfg["components"]:
         if m["group"] in c["groups"]:
-            out[c["name"]] = globals()[c["model"]](m, panel, c, cfg, x) if c["model"] in ("open_gap", "weekend_gap") else daily(m, panel, c, cfg)
+            out[c["name"]] = globals()[c["model"]](m, panel, c, cfg, x) if c["model"] in ("open_gap", "weekend_gap", "day_dip") else daily(m, panel, c, cfg)
     return m["symbol"], out, panel["open"] if panel else None
 
 
@@ -302,3 +302,24 @@ def spot_run(cfg: dict):
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
     print("\n".join(L))
     return out
+
+
+def day_dip(m, panel, c, cfg, x):
+    """Same-day dip: uptrend (yesterday above its 200-day average), first minute from 10:00 to 14:00 whose close is `drop` x ATR(14)
+    under the 09:30 open. Buy the next minute; sell at 15:50, or earlier on a return to the open if `target`. No stop."""
+    d = panel["open"]                                         # full sessions: yesterday's values are final before the open
+    q, rows = ed.arrays(d), []
+    first = {pd.Timestamp(x["date"][a]): (a, b) for a, b in pf.ps.pm.day_slices(x)}
+    for i in range(1, len(d)):
+        if not q["up"][i - 1] or not np.isfinite(q["atr"][i - 1]) or d.index[i] not in first:
+            continue
+        a, b = first[d.index[i]]
+        at = lambda t: a + np.searchsorted(x["min"][a:b], t)
+        o0, a1, a2, e1 = at(570), at(600), at(840), at(950)
+        if e1 >= b or x["min"][o0] > 575:
+            continue
+        op = x["o"][o0]
+        hit = np.flatnonzero(x["c"][a1:a2] <= op - c["drop"] * q["atr"][i - 1])
+        if len(hit) and x["o"][a1 + hit[0] + 1] < op:
+            rows.append(_trade(m, x, 1, a1 + hit[0] + 1, 0.0, op if c["target"] else np.inf, e1, d.index[i], cfg))
+    return pd.DataFrame(rows, columns=COLS)

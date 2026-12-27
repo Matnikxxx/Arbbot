@@ -1,0 +1,99 @@
+{
+  "label": "Round 16, pre-registered 2026-12-27 before its results. Aim: more trades on US100 and gold. Same-day dip buying in a long uptrend, four settings on each market = 8 trials, one-minute data, 2011-2018: t >= 2, 60% wins and a positive average to qualify; only then 2019 onward is read. Cumulative trials 441. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "group": "index",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    },
+    {
+      "symbol": "XAUUSD",
+      "group": "gold",
+      "assumed_spread": 0.35,
+      "price_range": [
+        1000,
+        10000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    }
+  ],
+  "components": [
+    {
+      "name": "day_dip0.25_target",
+      "model": "day_dip",
+      "groups": [
+        "index",
+        "gold"
+      ],
+      "drop": 0.25,
+      "target": true
+    },
+    {
+      "name": "day_dip0.25_close",
+      "model": "day_dip",
+      "groups": [
+        "index",
+        "gold"
+      ],
+      "drop": 0.25,
+      "target": false
+    },
+    {
+      "name": "day_dip0.5_target",
+      "model": "day_dip",
+      "groups": [
+        "index",
+        "gold"
+      ],
+      "drop": 0.5,
+      "target": true
+    },
+    {
+      "name": "day_dip0.5_close",
+      "model": "day_dip",
+      "groups": [
+        "index",
+        "gold"
+      ],
+      "drop": 0.5,
+      "target": false
+    }
+  ],
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "min_t": 2.0,
+  "min_win": 60,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/daydip16"
+}
