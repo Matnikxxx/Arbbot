@@ -359,3 +359,46 @@ def index_run(cfg: dict):
     (out / "report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return out
+
+
+def index_recent(cfg: dict):
+    """The frozen close-timing rule on SPY and QQQ five-minute bars this year, standing in for US500 and US100 (HistData lags)."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    c, z, T, P = cfg["rule"], cfg["recent"], [], {}
+    L = ["# INDEX DIP RECENT", "", cfg["label"], ""]
+    for sym, etf, frac in z["proxies"]:
+        day = fetch_prices(etf, "2024-06-01", z["end"], adjust="splits")[["open", "high", "low", "close"]].astype(float)
+        day.index = pd.DatetimeIndex(day.index).tz_localize(None).normalize()
+        parts = [fetch_prices(etf, a, b, interval="5min", adjust="splits", timezone="America/New_York") for a, b in z["chunks"]]
+        d = pd.concat(parts)[["open", "high", "low", "close"]].astype(float).sort_index()
+        d = d[~d.index.duplicated()]
+        t = pd.DatetimeIndex(d.index)
+        d = d.assign(day=t.tz_localize(None).normalize(), mm=t.hour * 60 + t.minute)
+        n = d.groupby("day").size()
+        b = d[d["mm"] < 950].groupby("day").agg(high=("high", "max"), low=("low", "min"), close=("close", "last"))
+        late = d[d["mm"] == 950].groupby("day")["open"].first()
+        short = sorted(set(n.index[n < 70]) | (set(b.index) - set(late.index)))
+        b = b.drop(index=[s for s in short if s in b.index])      # half days: no 15:50 price
+        x = pd.concat([day.loc[day.index < b.index[0]], b.assign(open=np.nan)[["open", "high", "low", "close"]]])
+        x["open"] = late.reindex(x.index).fillna(x["close"]).shift()
+        x = x.iloc[1:]
+        m = {"symbol": sym, "assumed_spread": frac * float(x["close"].iloc[-1])}
+        T.append(_index_trades(m, x, c, "close", cfg)); P[sym] = x
+        q = arrays(x)
+        L += [f"{sym} on {etf}: five-minute days {b.index[0].date()} to {b.index[-1].date()}, {len(b)} used, skipped {[str(s.date()) for s in short]}; last close {q['close'][-1]:.2f}, 200-day average {np.mean(q['close'][-200:]):.2f}, RSI {q['rsi'][-1]:.0f}, above 5-day average {bool(q['ma5'][-1])}"]
+        L += [f"{sym} open trade: {[(str(x.index[t['i']].date()), round(100 * t['ret'], 2)) for t in trades(q, c, 0.0) if t['reason'] == 'open']}"]
+    tr = pd.concat(T); tr = tr[tr["bought"] >= z["start"]].sort_values("bought")
+    e = _index_equity(tr, {s: x.loc[z["start"]:] for s, x in P.items()}, 1.0)
+    L += ["", f"All of it: {summary(tr)}; account {100 * (e.iloc[-1] - 1):.2f}% at 100% a position", "", "| Month | Account % | Trades sold | Wins |", "|---|---|---|---|"]
+    g = e.groupby(e.index.to_period("M")).last(); g = g / g.shift().fillna(1) - 1
+    for k, v in g.items():
+        q = tr[tr["sold"].dt.to_period("M") == k]; L.append(f"| {k} | {100 * v:.2f} | {len(q)} | {int((q['ret'] > 0).sum())} |")
+    for nm, (a, b) in z["weeks"].items():
+        L.append(f"{nm} ({a} to {b}): account {100 * (e.loc[:b].iloc[-1] / e.loc[:pd.Timestamp(a) - pd.Timedelta(days=1)].iloc[-1] - 1):.2f}%")
+    L += ["", "| Index | Bought | Sold | Result % |", "|---|---|---|---|"] + [f"| {t.market} | {t.bought.date()} | {t.sold.date()} | {100 * t.ret:.2f} |" for t in tr.itertuples()]
+    for s in tr["market"].unique():
+        L.append(f"{s}: {summary(tr[tr['market'] == s])}")
+    out = Path(cfg["out"] + "-recent"); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out
