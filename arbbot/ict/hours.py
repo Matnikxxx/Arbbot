@@ -73,3 +73,20 @@ def run(cfg: dict):
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]).replace("np.float64", "") + "\n")
     print("\n".join(L).replace("np.float64", ""))
     return out
+
+
+def week_trend(p: pd.DataFrame, b: pd.DataFrame, cost: float, finance: float, long_only: bool) -> pd.DataFrame:
+    """Textbook trend rule, held from one Monday 09:30 to the next: average sign of the 21, 63 and 252-day change at the
+    last close, sized to 1% weekly volatility from the last 60 days. `r` is the return at that size, `raw` unsized."""
+    c = b["c"]
+    s = (sum(np.sign(c / c.shift(n) - 1) for n in (21, 63, 252)) / 3).shift()
+    size = (0.01 / (c.pct_change().rolling(60).std() * 5 ** 0.5)).shift().clip(upper=3)
+    first = ~pd.Series(p.index.to_period("W"), p.index).duplicated()
+    o = p.loc[first.to_numpy(), 9.5].dropna()
+    s, size, d = s.reindex(o.index), size.reindex(o.index), o.index
+    if long_only:
+        s = s.clip(lower=0)
+    held = pd.Series(np.r_[(d[1:] - d[:-1]).days, 0], d)
+    raw = np.sign(s) * (o.shift(-1) / o - 1) - cost - finance * held / 365
+    t = pd.DataFrame({"date": d, "sold": pd.Series(d, d).shift(-1), "raw": raw, "r": raw * size * s.abs()})
+    return t[(s.abs() > 0) & t["r"].notna()].reset_index(drop=True)

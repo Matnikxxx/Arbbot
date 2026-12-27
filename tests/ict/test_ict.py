@@ -581,3 +581,22 @@ def test_inversion_gaps_have_no_edge_on_a_random_walk_and_use_no_later_bars():
     again = ifvg.setups(x, ifvg.context(x), 5, 1).iloc[-1]
     for c in again.index:
         assert again[c] == k[c] or (pd.isna(again[c]) and pd.isna(k[c])), c
+
+
+def test_time_of_day_and_trend_rules_use_no_later_bars():
+    from arbbot.ict import hours
+    rng = np.random.default_rng(9)
+    idx = pd.date_range("2021-01-03 18:00", "2022-06-30", freq="1min", tz="America/New_York")
+    ny = idx.tz_localize(None)
+    idx = idx[(idx.hour != 17) & ((ny + pd.Timedelta(hours=6)).weekday < 5)]
+    p = 10000 + np.cumsum(rng.standard_normal(len(idx)))
+    df = pd.DataFrame({"open": p, "high": p + 1, "low": p - 1, "close": p}, index=idx.tz_convert("UTC"))
+    day = pd.Timestamp("2022-03-15")
+    cut = df[df.index < pd.Timestamp("2022-03-15 09:35", tz="America/New_York")]    # inside the day that is traded
+    for when in ("all", "above50", "below50", "week_down"):
+        (a, x), (b, y) = hours.half_hours(df), hours.half_hours(cut)
+        assert hours.sign(x, when)[day] == hours.sign(y, when)[day]
+        assert a.loc[day, 9.5] == b.loc[day, 9.5] == df["open"][pd.Timestamp("2022-03-15 09:30", tz="America/New_York")]
+    x, y = (hours.week_trend(*hours.half_hours(d), 0.0, 0.0, False) for d in (df, cut))
+    n = len(y)
+    assert n > 5 and np.allclose(x["r"][:n], y["r"])

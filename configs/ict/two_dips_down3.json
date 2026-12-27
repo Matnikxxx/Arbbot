@@ -1,0 +1,36 @@
+{
+ "label": "Card 29 cross-check: the down3 rule alone on QQQ daily bars, bought and sold at the next open. No new trial. [Experimental]",
+ "data": {
+  "source": "twelvedata"
+ },
+ "symbols": [
+  "QQQ"
+ ],
+ "end": "2026-12-26",
+ "rule": {
+  "signs": [
+   "down3"
+  ],
+  "need": 1,
+  "exit": "ma5",
+  "trend": false
+ },
+ "cost": 0.0002,
+ "slip": 0.5,
+ "finance_long": 0.06,
+ "periods": {
+  "dev": [
+   "2012-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2026-12-24"
+  ],
+  "y2026": [
+   "2026-01-01",
+   "2026-12-24"
+  ]
+ },
+ "out": "results/ict/two-dips-down3"
+}
