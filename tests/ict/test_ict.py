@@ -600,3 +600,34 @@ def test_time_of_day_and_trend_rules_use_no_later_bars():
     x, y = (hours.week_trend(*hours.half_hours(d), 0.0, 0.0, False) for d in (df, cut))
     n = len(y)
     assert n > 5 and np.allclose(x["r"][:n], y["r"])
+
+
+def test_candle_facts_use_no_later_bars_and_have_no_edge_on_a_random_walk():
+    """Rebuild every fact with the future cut off, and check that no trigger profits on random prices."""
+    from arbbot.ict import candles, ifvg
+    rng = np.random.default_rng(8)
+    idx = pd.date_range("2021-01-04", "2021-10-29", freq="1min", tz="America/New_York")
+    idx = idx[(idx.weekday < 5) & (idx.hour != 17)]
+    rows, q = [], 20000.0
+    for a in range(0, len(idx), 20000):
+        z = q + np.cumsum(rng.standard_normal((min(20000, len(idx) - a), 300)) * 0.3, axis=None).reshape(-1, 300)
+        q = z[-1, -1]; rows.append(np.c_[z.max(1), z.min(1), z[:, -1]])
+    p = np.vstack(rows); o = np.r_[20000.0, p[:-1, 2]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, p[:, 0]), "low": np.minimum(o, p[:, 1]), "close": p[:, 2]}, index=idx.tz_convert("UTC"))
+    sister = df * 1.0 + rng.standard_normal((len(df), 1)) * 5
+    for ev, _, _ in candles.table(df, 0.0, sister):
+        for e in candles.EXITS:
+            for _, g in ev.groupby("trigger"):                           # trades of one day overlap, so the day is the unit
+                d = g.groupby("day")[e].sum()
+                assert abs(d.sum()) < 4 * (d ** 2).sum() ** 0.5
+    x = ifvg.arrays(df)
+    F, T, adr = candles.facts(x, sister["low"].to_numpy()); F |= candles.calendar(x)
+    for cut in (150001, 180034, 211237, 240608):
+        y = ifvg.arrays(df.iloc[:cut])
+        F2, T2, adr2 = candles.facts(y, sister["low"].to_numpy()[:cut]); F2 |= candles.calendar(y)
+        w = slice(cut - 400, cut)
+        for k in F2:
+            assert (np.asarray(F2[k])[w] == np.asarray(F[k])[w]).all(), k
+        for k in T2:
+            assert (np.asarray(T2[k])[w] == np.asarray(T[k])[w]).all(), k
+        assert np.allclose(adr2[w], adr[w])
