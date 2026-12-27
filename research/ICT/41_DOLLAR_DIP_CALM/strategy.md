@@ -37,7 +37,7 @@ t by month: 2.56 and 4.13.
 | Months with 2 or more entries | 2 | 4 | 3 | 5 | 3 |
 
 By year 2011 to 2021 at 2% risk: +5.1, +2.0, +0.2, +4.7, +1.3, +4.6, +1.1, -3.1, +3.7, +4.6, +1.0%. Worst drop on closed trades since 2011: -4.5%.
-A full stop costs about seven average wins; the average loss is smaller because some trades leave on time.
+A full stop costs about five average wins; the average loss is smaller because some trades leave on time.
 
 ## With cards 37, 39 and 40 (each reported separately above)
 
@@ -59,8 +59,8 @@ with the other three: 0.08, -0.03, -0.14.
 - **Neighbours**: low of 10 to 40 days, quiet limit 0.9 to 1.1, limit 0 to 0.5, stop 1.5 to 3, 5 to 20 days: all positive in both periods, and
   nearly all up in each recent year. Without the quiet rule the average since 2022 falls to +0.04R and 83% wins.
 - **Costs three times as high, or 5% a year financing**: little change. The profit exit moves with the cost, which softens this test.
-- **Second replay** written separately: the same 193 trades. Four results differ (by up to 0.33R), which was not traced trade by trade; the likely
-  reason is a missing closing minute, as in card 38.
+- **Second replay** written separately: the same 193 trades. Four results differ (by up to 0.33R, never win
+  against loss): the closing minute is missing in the data and each version sold at its next price.
 
 ## What was rejected on the way
 
