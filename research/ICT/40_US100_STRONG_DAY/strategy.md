@@ -1,4 +1,4 @@
-# 40. US100 strong day with the trend [Experimental]: candidate 3 of 5
+# 40. US100 strong day with the trend [Experimental]: number 3 of 5, accepted by the user 2026-12-27
 
 2026-12-27. Aim: a third strategy that wins when cards 37 and 39 lose, so it goes with a move instead of against it. HistData minute bars to
 2026-11-13. Net of an assumed 0.02% a trade and 6% a year financing. R is the amount lost at the stop, before costs. Scripts and output:
