@@ -1,0 +1,49 @@
+('GBPUSD sell', 'vote2', 't50', 'lim.75', '(1.5, 0.25, 10)')
+   rule: old n 32 win 100 | new n 13 win 100 avg +0.162; a full stop costs 6.8 wins; per year 2.8
+   other signal   10 versions: old win 94 avg +0.086 | new win 91 avg +0.057, never lost at all 4
+   other filter    4 versions: old win 93 avg +0.066 | new win 84 avg -0.043, never lost at all 0
+   other entry     4 versions: old win 89 avg +0.029 | new win 92 avg +0.063, never lost at all 1
+   other exit     30 versions: old win 87 avg +0.099 | new win 80 avg +0.023, never lost at all 0
+('EURJPY', '4down', 't50', 'now', '(2, 0.35, 10)')
+   rule: old n 39 win 97 | new n 17 win 100 avg +0.158; a full stop costs 6.7 wins; per year 3.5
+   other signal   17 versions: old win 86 avg -0.002 | new win 89 avg +0.035, never lost at all 0
+   other filter    4 versions: old win 85 avg -0.009 | new win 90 avg +0.051, never lost at all 0
+   other entry     1 versions: old win 95 avg +0.097 | new win 100 avg +0.157, never lost at all 0
+   other exit     30 versions: old win 85 avg +0.047 | new win 92 avg +0.125, never lost at all 0
+('USDCHF', 'drop1', 'calm', 'lim.75', '(2, 0.35, 10)')
+   rule: old n 34 win 97 | new n 16 win 100 avg +0.154; a full stop costs 6.7 wins; per year 3.1
+   other signal   18 versions: old win 83 avg -0.042 | new win 87 avg +0.024, never lost at all 0
+   other filter    4 versions: old win 86 avg -0.007 | new win 90 avg +0.045, never lost at all 0
+   other entry     4 versions: old win 86 avg -0.005 | new win 87 avg -0.002, never lost at all 0
+   other exit     30 versions: old win 86 avg +0.052 | new win 90 avg +0.097, never lost at all 0
+('AUDUSD buy', 'band2', 'any', 'lim.75', '(2, 0.35, 10)')
+   rule: old n 40 win 95 | new n 16 win 100 avg +0.166; a full stop costs 6.1 wins; per year 3.5
+   other signal   18 versions: old win 83 avg -0.032 | new win 88 avg +0.053, never lost at all 0
+   other filter    1 versions: old win 94 avg +0.092 | new win 100 avg +0.166, never lost at all 0
+   other entry     4 versions: old win 83 avg -0.025 | new win 92 avg +0.068, never lost at all 0
+   other exit     30 versions: old win 82 avg -0.019 | new win 91 avg +0.076, never lost at all 0
+('US100+US500 buy', 'rsi<5', 'calm', 'lim.75', '(3, 0.5, 10)')
+   rule: old n 26 win 100 | new n 9 win 100 avg +0.152; a full stop costs 6.9 wins; per year 2.2
+   other signal   16 versions: old win 93 avg +0.067 | new win 91 avg +0.066, never lost at all 0
+   other filter    4 versions: old win 89 avg +0.021 | new win 96 avg +0.111, never lost at all 0
+   other entry     4 versions: old win 96 avg +0.105 | new win 94 avg +0.080, never lost at all 1
+   other exit     30 versions: old win 92 avg +0.181 | new win 78 avg +0.020, never lost at all 0
+('US100+US500 buy', '3down', 't50', 'lim1.5', '(2, 0.35, 10)')
+   rule: old n 29 win 100 | new n 9 win 100 avg +0.157; a full stop costs 6.5 wins; per year 2.4
+   other signal   11 versions: old win 84 avg -0.031 | new win 97 avg +0.127, never lost at all 0
+   other filter    4 versions: old win 94 avg +0.082 | new win 100 avg +0.170, never lost at all 1
+   other entry     5 versions: old win 84 avg -0.031 | new win 92 avg +0.064, never lost at all 0
+   other exit     30 versions: old win 84 avg +0.095 | new win 90 avg +0.269, never lost at all 1
+('AUDCAD sell', 'rsi<5', 'calm', 'lim.5', '(1.5, 0.35, 10)')
+   rule: old n 35 win 100 | new n 11 win 100 avg +0.200; a full stop costs 5.1 wins; per year 2.9
+   other signal   18 versions: old win 85 avg +0.025 | new win 95 avg +0.147, never lost at all 0
+   other filter    2 versions: old win 96 avg +0.153 | new win 88 avg +0.037, never lost at all 0
+   other entry     3 versions: old win 91 avg +0.097 | new win 89 avg +0.073, never lost at all 0
+   other exit     30 versions: old win 93 avg +0.125 | new win 92 avg +0.097, never lost at all 2
+('D JPY+AUD+EUR', '2down', 't50', 'lim1.5', '(1.5, 0.35, 10)')
+   rule: old n 30 win 100 | new n 14 win 100 avg +0.215; a full stop costs 4.9 wins; per year 2.8
+   other signal    4 versions: old win 78 avg -0.057 | new win 98 avg +0.190, never lost at all 0
+   other filter    4 versions: old win 83 avg +0.001 | new win 84 avg +0.022, never lost at all 0
+   other entry     5 versions: old win 84 avg +0.015 | new win 83 avg +0.005, never lost at all 0
+   other exit     30 versions: old win 91 avg +0.086 | new win 89 avg +0.080, never lost at all 2
+true win rate that still gives a perfect run half the time: 45 trades 98.5 ; lowest true rate not ruled out (95%): 45 of 45 93.6

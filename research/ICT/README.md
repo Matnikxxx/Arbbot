@@ -72,6 +72,8 @@ The ten folders:
 
 **Buy the dollar after a dip in a quiet market**: `41_DOLLAR_DIP_CALM/` (USDJPY buys, AUDUSD sells; 89% wins before 2022, 59 of 61 since, about 12 trades a year, 2 to 5% a year at 2% risk; number 4 of 5, accepted by the user).
 
+**Not a strategy**: `42_PERFECT_RECORD_SEARCH/` (rules that never lost before 2022 won 86.6% afterwards, the same as shuffled signals).
+
 **Not a strategy**: `36_FRESH_START_SEARCH/` (gap fills, stretched forex crosses and pair ratios, 11,235 versions: nothing accepted).
 
 **Not a strategy**: `34_FAIR_LOSS_SEARCH/` (high win rate with stops of at most 1.5 targets: real and scrambled data look the same; the gold flush of card 31 is the best match on file).
