@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf", "propportfolio", "fxspreads", "propfast", "etfdip", "indexdip", "indexrecent", "multi"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf", "propportfolio", "fxspreads", "propfast", "etfdip", "indexdip", "indexrecent", "multi", "down3check"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -185,6 +185,9 @@ def main(argv=None):
     elif a.cmd in ("propfrozen", "propetf", "propportfolio"):
         from arbbot.ict import prop_swing
         print({"propfrozen": prop_swing.run_frozen, "propetf": prop_swing.run_etf, "propportfolio": prop_swing.run_portfolio}[a.cmd](cfg))
+    elif a.cmd == "down3check":
+        from arbbot.ict import etf_dip, multi
+        print(multi.etf_history(cfg), etf_dip.index_recent(cfg))
     elif a.cmd == "multi":
         from arbbot.ict import multi
         print(multi.run(cfg))

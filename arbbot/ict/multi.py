@@ -23,17 +23,43 @@ from arbbot.ict import etf_dip as ed, prop_fast as pf
 COLS = ["market", "signal", "bought", "sold", "entry", "exit", "gross", "ret"]
 
 
-def daily(m, panel, c, cfg):
-    d = panel["close"]
+def signal_arrays(d: pd.DataFrame, model: str) -> dict:
     q = ed.arrays(d)
     cl, h, l = d["close"], d["high"], d["low"]
-    one = np.timedelta64(1, "M")
-    sig = {"weak_close": q["up"] & ((cl - l) < 0.2 * (h - l)).to_numpy(),
-           "down3": q["up"] & (cl.diff() < 0).rolling(3).sum().eq(3).to_numpy(),
-           "monday": q["up"] & (cl.diff() < 0).to_numpy() & (d.index.weekday == 0),
-           "month_turn": np.array([np.busday_count(t, t.astype("datetime64[M]") + one) == 2 for t in d.index.to_numpy().astype("datetime64[D]")])}[c["model"]]
-    q = {**q, "up": sig, "rsi": np.zeros(len(d)), "higher": (cl.diff() > 0).to_numpy(), "never": np.zeros(len(d), bool)}
-    return ed._index_trades(m, d, {"rsi": 1, "stop_atr": 1000.0, **c}, "close", cfg, q)
+    lower = lambda n: q["up"] & (cl.diff() < 0).rolling(n).sum().eq(n).to_numpy()
+    if model == "month_turn":
+        one = np.timedelta64(1, "M")
+        sig = np.array([np.busday_count(t, t.astype("datetime64[M]") + one) == 2 for t in d.index.to_numpy().astype("datetime64[D]")])
+    else:
+        sig = {"weak_close": q["up"] & ((cl - l) < 0.2 * (h - l)).to_numpy(), "down3": lower(3), "down2": lower(2),
+               "monday": q["up"] & (cl.diff() < 0).to_numpy() & (d.index.weekday == 0)}[model]
+    return {**q, "up": sig, "rsi": np.zeros(len(d)), "higher": (cl.diff() > 0).to_numpy(), "never": np.zeros(len(d), bool)}
+
+
+def daily(m, panel, c, cfg):
+    d = panel["close"]
+    return ed._index_trades(m, d, {"rsi": 1, "stop_atr": 1000.0, **c}, "close", cfg, signal_arrays(d, c["model"]))
+
+
+def etf_history(cfg: dict):
+    """The frozen rule on US index ETF daily bars before the one-minute data: filled at the next open, and at the signal close."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    c, z, T = {"rsi": 1, "stop_atr": 1000.0, **cfg["rule"]}, cfg["etf"], {"next open": [], "signal close": []}
+    L = ["# DOWN DAYS HISTORY", "", cfg["label"], "", "| ETF | Fill | Summary |", "|---|---|---|"]
+    for s in z["symbols"]:
+        d = fetch_prices(s, "1993-01-01", z["end"])[["open", "high", "low", "close"]].astype(float)
+        d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
+        m = {"symbol": s, "assumed_spread": 0.0004 * float(d["close"].median())}
+        for w, x, lag in (("next open", d, "open"), ("signal close", d.assign(open=d["close"].shift()).iloc[1:], "close")):
+            t = ed._index_trades(m, x, c, lag, cfg, signal_arrays(x, c["model"])); T[w].append(t)
+            L.append(f"| {s} | {w} | {ed.summary(t)} |")
+    for w, t in T.items():
+        a = pd.concat(t); u = ed.summary(a)
+        L += ["", f"All, {w}: {u}; before costs {100 * a['gross'].mean():.3f}%. Confirmed: {u['t'] >= 1.65 and u['win_pct'] >= 60}"]
+    out = Path(cfg["out"] + "-history"); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out
 
 
 def _trade(m, x, side, a, stop, tgt, end, signal, cfg):
@@ -90,9 +116,9 @@ def _market(args):
     from pathlib import Path
     from arbbot.ict import histdata
     from arbbot.ict.run import _years
-    df = histdata.load(m["symbol"], _years(cfg["data"]), Path(cfg["data"]["cache"]), m.get("assumed_spread", 0), tuple(m["price_range"]))
-    x = pf.light(df, tuple(m["session"]))
-    panel = ed._index_bars({**m, "tz": "America/New_York"}, cfg) if m["group"] == "index" else None
+    df = histdata.load(m["symbol"], _years({**cfg["data"], "end": m.get("end", cfg["data"]["end"])}), Path(cfg["data"]["cache"]), m.get("assumed_spread", 0), tuple(m["price_range"]))
+    x = pf.light(df, tuple(m["session"]), m.get("tz", "America/New_York"))
+    panel = ed._index_bars({"tz": "America/New_York", **m}, cfg) if m["group"] != "fx" else None
     if m["group"] == "fx":
         s = np.array(json.loads(Path(cfg["fx_spreads"]).read_text())[m["symbol"]])[x["min"] // 30]
         sunday = x["ny"].weekday == 6
@@ -131,7 +157,7 @@ def run(cfg: dict):
         sets = {f"{v[1]} {k[1]}": v[2] for k, v in use.items()}
         for n, t in {**sets, "ALL": pd.concat(sets.values())}.items():
             L += [f"| {n} | {k} | {ed.summary(q) if len(q := cut(t, k)) > 2 else len(q)} | {ed.weeks(q, *p)} |" for k, p in per.items()]
-        a = pd.concat(sets.values())
+        a = pd.concat(sets.values(), ignore_index=True)
         for f, nm, z in (("Y", "Year", "2011"), ("M", "Month", "2026-01")):
             g = a[a["sold"] >= z].groupby(a["sold"].dt.to_period(f))["ret"].agg(["count", "sum", lambda v: (v > 0).mean()])
             L += ["", f"| {nm} | Trades | Sum of trade results % | Win % |", "|---|---|---|---|"] + [f"| {k} | {int(r.iloc[0])} | {100 * r.iloc[1]:.2f} | {100 * r.iloc[2]:.0f} |" for k, r in g.iterrows()]

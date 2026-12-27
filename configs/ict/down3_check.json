@@ -1,0 +1,75 @@
+{
+  "label": "Round 14, pre-registered 2026-12-27 before its results. Round 13's down3 rule passed on US100/US500 (2019-2026: 123 trades, 79.7% wins, t 3.88). Here: does it hold elsewhere, and can it trade more often? down3 unchanged on seven other index markets, and down2 (two lower closes) on all; a market or variant joins with t >= 1.65, 60% wins and a positive average on 2011-2018. Only then 2019-2026 is read. Separately (down3_check.json): down3 unchanged on SPY, QQQ, DIA and IWM daily bars before 2011, and on SPY and QQQ five-minute bars in 2026. Cumulative trials 373. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "rule": {
+    "model": "down3",
+    "exit": "ma5",
+    "max_days": 10
+  },
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "recent": {
+    "start": "2026-01-01",
+    "end": "2026-12-26",
+    "proxies": [
+      [
+        "SPXUSD",
+        "SPY",
+        7e-05
+      ],
+      [
+        "NSXUSD",
+        "QQQ",
+        6e-05
+      ]
+    ],
+    "chunks": [
+      [
+        "2026-01-01",
+        "2026-03-01"
+      ],
+      [
+        "2026-03-01",
+        "2026-05-01"
+      ],
+      [
+        "2026-05-01",
+        "2026-07-01"
+      ],
+      [
+        "2026-07-01",
+        "2026-09-01"
+      ],
+      [
+        "2026-09-01",
+        "2026-11-01"
+      ],
+      [
+        "2026-11-01",
+        "2026-12-26"
+      ]
+    ],
+    "weeks": {
+      "Last week": [
+        "2026-12-14",
+        "2026-12-18"
+      ],
+      "This week": [
+        "2026-12-21",
+        "2026-12-24"
+      ]
+    }
+  },
+  "etf": {
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "DIA",
+      "IWM"
+    ],
+    "end": "2010-12-31"
+  },
+  "out": "results/ict/down3"
+}

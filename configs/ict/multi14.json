@@ -1,0 +1,190 @@
+{
+  "label": "Round 14, pre-registered 2026-12-27 before its results. Round 13's down3 rule passed on US100/US500 (2019-2026: 123 trades, 79.7% wins, t 3.88). Here: does it hold elsewhere, and can it trade more often? down3 unchanged on seven other index markets, and down2 (two lower closes) on all; a market or variant joins with t >= 1.65, 60% wins and a positive average on 2011-2018. Only then 2019-2026 is read. Separately (down3_check.json): down3 unchanged on SPY, QQQ, DIA and IWM daily bars before 2011, and on SPY and QQQ five-minute bars in 2026. Cumulative trials 373. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "group": "index",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    },
+    {
+      "symbol": "SPXUSD",
+      "group": "index",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    },
+    {
+      "symbol": "GRXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        3000,
+        60000
+      ],
+      "tz": "Europe/Berlin",
+      "session": [
+        540,
+        1050
+      ],
+      "group": "GRXEUR"
+    },
+    {
+      "symbol": "UKXGBP",
+      "assumed_spread": 1.5,
+      "price_range": [
+        3000,
+        20000
+      ],
+      "tz": "Europe/London",
+      "session": [
+        480,
+        990
+      ],
+      "group": "UKXGBP"
+    },
+    {
+      "symbol": "JPXJPY",
+      "assumed_spread": 10,
+      "price_range": [
+        5000,
+        90000
+      ],
+      "tz": "Asia/Tokyo",
+      "session": [
+        540,
+        900
+      ],
+      "group": "JPXJPY"
+    },
+    {
+      "symbol": "FRXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        2000,
+        15000
+      ],
+      "tz": "Europe/Paris",
+      "session": [
+        540,
+        1050
+      ],
+      "group": "FRXEUR"
+    },
+    {
+      "symbol": "ETXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1500,
+        12000
+      ],
+      "tz": "Europe/Berlin",
+      "session": [
+        540,
+        1050
+      ],
+      "end": "2019-12-31",
+      "group": "ETXEUR"
+    },
+    {
+      "symbol": "AUXAUD",
+      "assumed_spread": 2.0,
+      "price_range": [
+        3000,
+        15000
+      ],
+      "tz": "Australia/Sydney",
+      "session": [
+        600,
+        960
+      ],
+      "group": "AUXAUD"
+    },
+    {
+      "symbol": "HKXHKD",
+      "assumed_spread": 10,
+      "price_range": [
+        10000,
+        50000
+      ],
+      "tz": "Asia/Hong_Kong",
+      "session": [
+        570,
+        960
+      ],
+      "group": "HKXHKD"
+    }
+  ],
+  "components": [
+    {
+      "name": "down3",
+      "model": "down3",
+      "groups": [
+        "index",
+        "GRXEUR",
+        "UKXGBP",
+        "JPXJPY",
+        "FRXEUR",
+        "ETXEUR",
+        "AUXAUD",
+        "HKXHKD"
+      ],
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "down2",
+      "model": "down2",
+      "groups": [
+        "index",
+        "GRXEUR",
+        "UKXGBP",
+        "JPXJPY",
+        "FRXEUR",
+        "ETXEUR",
+        "AUXAUD",
+        "HKXHKD"
+      ],
+      "exit": "ma5",
+      "max_days": 10
+    }
+  ],
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "min_t": 1.65,
+  "min_win": 60,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/multi14"
+}

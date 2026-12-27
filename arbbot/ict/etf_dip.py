@@ -365,7 +365,9 @@ def index_recent(cfg: dict):
     """The frozen close-timing rule on SPY and QQQ five-minute bars this year, standing in for US500 and US100 (HistData lags)."""
     from pathlib import Path
     from arbbot.twelvedata import fetch_prices
-    c, z, T, P = cfg["rule"], cfg["recent"], [], {}
+    from arbbot.ict.multi import signal_arrays
+    c, z, T, P = {"rsi": 1, "stop_atr": 1000.0, **cfg["rule"]}, cfg["recent"], [], {}
+    calc = (lambda x: signal_arrays(x, c["model"])) if "model" in c else arrays
     L = ["# INDEX DIP RECENT", "", cfg["label"], ""]
     for sym, etf, frac in z["proxies"]:
         day = fetch_prices(etf, "2024-06-01", z["end"], adjust="splits")[["open", "high", "low", "close"]].astype(float)
@@ -384,9 +386,9 @@ def index_recent(cfg: dict):
         x["open"] = late.reindex(x.index).fillna(x["close"]).shift()
         x = x.iloc[1:]
         m = {"symbol": sym, "assumed_spread": frac * float(x["close"].iloc[-1])}
-        T.append(_index_trades(m, x, c, "close", cfg)); P[sym] = x
-        q = arrays(x)
-        L += [f"{sym} on {etf}: five-minute days {b.index[0].date()} to {b.index[-1].date()}, {len(b)} used, skipped {[str(s.date()) for s in short]}; last close {q['close'][-1]:.2f}, 200-day average {np.mean(q['close'][-200:]):.2f}, RSI {q['rsi'][-1]:.0f}, above 5-day average {bool(q['ma5'][-1])}"]
+        q = calc(x)
+        T.append(_index_trades(m, x, c, "close", cfg, q)); P[sym] = x
+        L += [f"{sym} on {etf}: five-minute days {b.index[0].date()} to {b.index[-1].date()}, {len(b)} used, skipped {[str(s.date()) for s in short]}; last close {q['close'][-1]:.2f}, 200-day average {np.mean(q['close'][-200:]):.2f}, buy signal now {bool(q['up'][-1] and q['rsi'][-1] < c['rsi'])}, above 5-day average {bool(q['ma5'][-1])}"]
         L += [f"{sym} open trade: {[(str(x.index[t['i']].date()), round(100 * t['ret'], 2)) for t in trades(q, c, 0.0) if t['reason'] == 'open']}"]
     tr = pd.concat(T); tr = tr[tr["bought"] >= z["start"]].sort_values("bought")
     e = _index_equity(tr, {s: x.loc[z["start"]:] for s, x in P.items()}, 1.0)
