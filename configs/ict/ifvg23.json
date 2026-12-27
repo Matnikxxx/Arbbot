@@ -1,0 +1,109 @@
+{
+ "label": "Rounds 23 to 25, frozen 2026-12-27 before any inversion-gap result from 2023 on was read. Chosen on US100 2011-2022 from 34176 parameter sets (6,912 of the video model with tweaks, 13,440 of our own mix, 13,824 with a weak-day bias), so a dev t of 2.6 to 3.6 is expected from luck alone. T1: video model with tweaks. T2: our trend mix with runners. T3: weak-day longs. bounce and down3: the saved rules of cards 27 and 25 on US100 at the next open; their years from 2019 have been seen before. Sizes: equal monthly volatility on 2012-2022. Pass: t >= 1.65 on 2023 to 2026-11-13 for each rule, and for the account. [Experimental]",
+ "data": {
+  "source": "histdata",
+  "symbol": "NSXUSD",
+  "start": "2010-11-14",
+  "end": "2026-12-31",
+  "cache": "data/ict/histdata",
+  "pause_seconds": 5.0
+ },
+ "market": {
+  "symbol": "NSXUSD",
+  "price_range": [
+   1000,
+   60000
+  ]
+ },
+ "cost": 0.0001,
+ "cost_mult": [
+  1,
+  2
+ ],
+ "rules": {
+  "T1": {
+   "tfs": [
+    5
+   ],
+   "until": 720,
+   "sweep": true,
+   "tap": true,
+   "stack": 2,
+   "pos": 0,
+   "bias": [],
+   "exit": "swing_1.5_0.0",
+   "per_day": 2
+  },
+  "T2": {
+   "tfs": [
+    5,
+    10,
+    15,
+    30
+   ],
+   "until": 600,
+   "sweep": false,
+   "tap": false,
+   "stack": 0,
+   "pos": 0.6,
+   "bias": [
+    "ema15"
+   ],
+   "exit": "swing_20.0_1.0",
+   "per_day": 2
+  },
+  "T3": {
+   "tfs": [
+    5,
+    10,
+    15,
+    30
+   ],
+   "until": 720,
+   "sweep": true,
+   "tap": false,
+   "stack": 0,
+   "pos": 0,
+   "bias": [
+    "ema15",
+    "weak",
+    "side"
+   ],
+   "exit": "swing_20.0_1.0",
+   "per_day": 2
+  }
+ },
+ "accounts": {
+  "all5": {
+   "T1": 0.0025,
+   "T2": 0.0015,
+   "T3": 0.003,
+   "bounce": 0.25,
+   "down3": 0.45
+  },
+  "ifvg_only": {
+   "T1": 0.0025,
+   "T2": 0.0015,
+   "T3": 0.003
+  }
+ },
+ "periods": {
+  "dev": [
+   "2012-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2026-11-13"
+  ],
+  "y2025": [
+   "2025-01-01",
+   "2025-12-31"
+  ],
+  "y2026": [
+   "2026-01-01",
+   "2026-11-13"
+  ]
+ },
+ "out": "results/ict/ifvg23"
+}
