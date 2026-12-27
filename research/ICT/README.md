@@ -60,6 +60,8 @@ The ten folders:
 
 **Not a strategy**: `30_MIX_AND_LEARNING_SEARCH/` (momentum plus dips, a yearly re-trained model, month-end).
 
+**Not a strategy**: `34_FAIR_LOSS_SEARCH/` (high win rate with stops of at most 1.5 targets: real and scrambled data look the same; the gold flush of card 31 is the best match on file).
+
 **High win-rate, rare setups**: `33_OVERSOLD_HIGH_WIN/` (US500 oversold: 92% wins, 91 trades since 2022; USDJPY four down: 26 trades, no loss; both picked after seeing 2022-2026).
 
 **US100 three rules**: `32_US100_THREE_RULES/` (two dip rules plus intraday momentum, sized by volatility; about 25% a year at double size with a -24% worst drop; 46% wins).
