@@ -1,0 +1,174 @@
+{
+  "label": "Round 11, pre-registered 2026-12-27 before its results. Round 10 missed its bar on 1999-2012 (t 1.57 and 1.70 against 2.0), so 2013-2026 is unread for this strategy. 14 variants on 1999-2012 only: buy at the next open or with a one-day limit order 0.5 ATR under the signal close (filled only if price trades through it; one order per free slot); stop 3 ATR or none; sell after a close above the previous high or above the 5-day average; RSI(2) under 10 or 25. The bar is raised to t >= 2.5 and 60% wins; of those that clear it, the one with the most active weeks is kept. Then 2013 to 2026-12-24 is read once; it passes with t >= 1.65, 60% wins and a profit in 2025-2026. Everything else as round 10. SPY, QQQ, DIA and IWM were seen in earlier rounds in all years under a similar rule. Cumulative trials 348. [Experimental]",
+  "index": [
+    "SPY",
+    "QQQ",
+    "DIA",
+    "IWM"
+  ],
+  "sector": [
+    "XLB",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "end": "2026-12-26",
+  "cost": 0.0006,
+  "slots": 5,
+  "min_t": 2.5,
+  "min_win": 60,
+  "confirm_t": 1.65,
+  "variants": [
+    {
+      "name": "rsi10_open_stop_ma5",
+      "rsi": 10,
+      "limit_atr": 0,
+      "stop_atr": 3.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_open_nostop_high",
+      "rsi": 10,
+      "limit_atr": 0,
+      "stop_atr": 1000.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_open_nostop_ma5",
+      "rsi": 10,
+      "limit_atr": 0,
+      "stop_atr": 1000.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_limit_stop_high",
+      "rsi": 10,
+      "limit_atr": 0.5,
+      "stop_atr": 3.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_limit_stop_ma5",
+      "rsi": 10,
+      "limit_atr": 0.5,
+      "stop_atr": 3.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_limit_nostop_high",
+      "rsi": 10,
+      "limit_atr": 0.5,
+      "stop_atr": 1000.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi10_limit_nostop_ma5",
+      "rsi": 10,
+      "limit_atr": 0.5,
+      "stop_atr": 1000.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_open_stop_ma5",
+      "rsi": 25,
+      "limit_atr": 0,
+      "stop_atr": 3.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_open_nostop_high",
+      "rsi": 25,
+      "limit_atr": 0,
+      "stop_atr": 1000.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_open_nostop_ma5",
+      "rsi": 25,
+      "limit_atr": 0,
+      "stop_atr": 1000.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_limit_stop_high",
+      "rsi": 25,
+      "limit_atr": 0.5,
+      "stop_atr": 3.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_limit_stop_ma5",
+      "rsi": 25,
+      "limit_atr": 0.5,
+      "stop_atr": 3.0,
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_limit_nostop_high",
+      "rsi": 25,
+      "limit_atr": 0.5,
+      "stop_atr": 1000.0,
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "rsi25_limit_nostop_ma5",
+      "rsi": 25,
+      "limit_atr": 0.5,
+      "stop_atr": 1000.0,
+      "exit": "ma5",
+      "max_days": 10
+    }
+  ],
+  "periods": {
+    "dev": [
+      "1999-01-01",
+      "2012-12-31"
+    ],
+    "test": [
+      "2013-01-01",
+      "2026-12-24"
+    ],
+    "recent": [
+      "2025-01-01",
+      "2026-12-24"
+    ],
+    "all": [
+      "1993-01-01",
+      "2026-12-24"
+    ]
+  },
+  "months_from": "2026-01",
+  "weeks": {
+    "Last week": [
+      "2026-12-14",
+      "2026-12-18"
+    ],
+    "This week": [
+      "2026-12-21",
+      "2026-12-24"
+    ]
+  },
+  "data": {
+    "source": "twelvedata"
+  },
+  "out": "results/ict/etf11-dip",
+  "title": "buy-only ETF dip rule, improved on 1999-2012"
+}

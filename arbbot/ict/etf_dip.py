@@ -1,7 +1,8 @@
 """Buy-only dip rule on US index and sector ETFs, daily bars, cash account (round 10). [Experimental]
 
-Signal at the close: close above its 200-day average and RSI(2) under a threshold. Buy at the next open. Sell at the
-next open after a close above the previous day's high, or after max_days closes; hard stop stop_atr x ATR(14) under the
+Signal at the close: close above its 200-day average and RSI(2) under a threshold. Buy at the next open or with a one-day
+limit order below the close. Sell at the next open after a close above the previous day's high (exit "high") or above the
+5-day average (exit "ma5"), or after max_days closes; hard stop stop_atr x ATR(14) under the
 entry, checked in every bar from the entry bar on, filled at the open when the bar opens below it.
 
 This is a second implementation, written apart from prop_swing.swing: run() refuses to report if the two disagree on
@@ -22,23 +23,33 @@ def indicators(df: pd.DataFrame) -> pd.DataFrame:
     gain = ch.where(ch > 0, 0.0).ewm(alpha=0.5, adjust=False).mean()
     loss = (-ch).where(ch < 0, 0.0).ewm(alpha=0.5, adjust=False).mean()
     tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
-    return df.assign(rsi=100 * gain / (gain + loss), atr=tr.rolling(14).mean(), up=c > c.rolling(200).mean(), sell=c > h.shift())
+    return df.assign(rsi=100 * gain / (gain + loss), atr=tr.rolling(14).mean(), up=c > c.rolling(200).mean(), high=c > h.shift(), ma5=c > c.rolling(5).mean())
+
+
+def fill(q: dict, i: int, c: dict) -> float | None:
+    """Next open, or a one-day limit order limit_atr x ATR under the signal close: filled only when price trades through it."""
+    if not c.get("limit_atr"):
+        return q["open"][i + 1]
+    lim = q["close"][i] - c["limit_atr"] * q["atr"][i]
+    return min(lim, q["open"][i + 1]) if q["low"][i + 1] < lim else None
 
 
 def one(q: dict, i: int, c: dict, cost: float) -> dict | None:
-    """Trade signalled at the close of bar i. None if there is no next bar."""
+    """Trade signalled at the close of bar i. None if there is no next bar or no fill."""
     a, n = i + 1, len(q["open"])
     if a >= n:
         return None
-    entry = q["open"][a]
+    entry = fill(q, i, c)
+    if entry is None:
+        return None
     risk = c["stop_atr"] * q["atr"][i]
     stop = entry - risk
     for j in range(a, n):
         if q["low"][j] <= stop:
             e, px, why = j, min(stop, q["open"][j]), "stop"
             break
-        if (q["sell"][j] or j - i >= c["max_days"]) and j + 1 < n:
-            e, px, why = j + 1, q["open"][j + 1], "target" if q["sell"][j] else "time"
+        if (q[c["exit"]][j] or j - i >= c["max_days"]) and j + 1 < n:
+            e, px, why = j + 1, q["open"][j + 1], "target" if q[c["exit"]][j] else "time"
             break
     else:
         e, px, why = n - 1, q["close"][n - 1], "open"
@@ -59,7 +70,7 @@ def trades(q: dict, c: dict, cost: float) -> list[dict]:
             continue
         t = one(q, i, c, cost)
         if t is None:
-            break
+            continue
         out.append(t)
         free = t["e"] if t["reason"] == "stop" else t["e"] - 1   # the day of the exit decision may signal again
     return out
@@ -83,9 +94,9 @@ def account(data: dict, c: dict, cost: float, slots: int, start, end) -> tuple[p
     for t in days:
         for s in [s for s, p in held.items() if p["sell"] and t in at[s]]:
             close_out(s, q[s]["open"][at[s][t]], held[s]["sell"], t)
-        for s, i in buy:
-            if len(held) < slots and s not in held and t in at[s] and at[s][t] == i + 1:
-                px = q[s]["open"][i + 1]
+        for s, i in buy[:slots - len(held)]:                   # one order per free slot; an unfilled limit order leaves it empty
+            px = fill(q[s], i, c) if s not in held and t in at[s] and at[s][t] == i + 1 else None
+            if px is not None:
                 n = min(last / slots, cash) / px
                 if n > 0:
                     cash -= n * px
@@ -100,8 +111,8 @@ def account(data: dict, c: dict, cost: float, slots: int, start, end) -> tuple[p
             i = at[s].get(t)
             p["mark"] = q[s]["close"][i] if i is not None else p.get("mark", p["entry"])
             last += p["n"] * p["mark"]
-            if i is not None and (q[s]["sell"][i] or i - p["i"] >= c["max_days"]):
-                p["sell"] = "target" if q[s]["sell"][i] else "time"
+            if i is not None and (q[s][c["exit"]][i] or i - p["i"] >= c["max_days"]):
+                p["sell"] = "target" if q[s][c["exit"]][i] else "time"
         eq.append(last)
         for s in data:
             i = at[s].get(t)
@@ -151,6 +162,19 @@ def cross_check(data: dict, c: dict, cost: float) -> int:
     return n
 
 
+def account_check(data: dict, c: dict, cost: float) -> int:
+    """With a slot for every ETF the account must take exactly the trades of trades()."""
+    _, tr = account(data, c, cost, len(data), "1900-01-01", "2100-01-01")
+    n = 0
+    for s, d in data.items():
+        a = [t for t in trades(arrays(d), c, cost) if t["reason"] != "open"]
+        b = tr[tr["market"] == s].sort_values("bought")
+        if len(a) != len(b) or not np.allclose([t["ret"] for t in a], b["ret"]):
+            raise AssertionError(f"{s}: trades and account disagree ({len(a)} and {len(b)})")
+        n += len(a)
+    return n
+
+
 def run(cfg: dict):
     """Choose on dev, read the test once, then try to break the result."""
     from pathlib import Path
@@ -162,12 +186,12 @@ def run(cfg: dict):
         d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
         data[s] = d
         print("DATA", s, d.index[0].date(), d.index[-1].date(), len(d), "bad bars", int(bad.sum()), "largest day %", round(100 * d["close"].pct_change().abs().max(), 1))
-    cost, per, L = cfg["cost"], cfg["periods"], [f"# ROUND TEN: buy-only ETF dip rule\n\n{cfg['label']}\n"]
+    cost, per, L = cfg["cost"], cfg["periods"], [f"# ROUND TEN: {cfg.get('title', 'buy-only ETF dip rule')}\n\n{cfg['label']}\n"]
     ac = lambda c, p, k=cost, dd=data: account(dd, c, k, cfg["slots"], *p)
     L += ["| Variant | Trades checked in both engines | Dev summary | Weeks with a buy % |", "|---|---|---|---|"]
     ok = []
     for c in cfg["variants"]:
-        n = cross_check(data, c, cost); _, tr = ac(c, per["dev"]); s = summary(tr); w = weeks(tr, *per["dev"])
+        n = cross_check(data, c, cost) if c.get("swing_entry") else account_check(data, c, cost); _, tr = ac(c, per["dev"]); s = summary(tr); w = weeks(tr, *per["dev"])
         L.append(f"| {c['name']} | {n} | {s} | {w} |")
         if s["t"] >= cfg["min_t"] and s["win_pct"] >= cfg["min_win"]:
             ok.append((w, c["name"]))

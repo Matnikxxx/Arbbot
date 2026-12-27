@@ -29,14 +29,16 @@
       "rsi": 10,
       "swing_entry": "rsi2",
       "stop_atr": 3.0,
-      "max_days": 10
+      "max_days": 10,
+      "exit": "high"
     },
     {
       "name": "rsi25",
       "rsi": 25,
       "swing_entry": "rsi2_25",
       "stop_atr": 3.0,
-      "max_days": 10
+      "max_days": 10,
+      "exit": "high"
     }
   ],
   "periods": {

@@ -453,20 +453,19 @@ def test_fxcm_load_skips_broken_weeks(tmp_path):
 
 
 def _etf_panel(n=2500, drift=0.0004, seed=21):
+    """Daily bars cut from intraday random paths: a limit order needs a realistic low, not one tied to the close."""
     rng = np.random.default_rng(seed)
     out = {}
     for s in "ABCDEF":
-        c = 50 * np.exp(np.cumsum(rng.normal(drift, 0.012, n)))
-        o = np.r_[50, c[:-1]] * np.exp(rng.normal(0, 0.003, n))
-        out[s] = pd.DataFrame({"open": o, "high": np.maximum(o, c) * 1.003, "low": np.minimum(o, c) * 0.997, "close": c},
-                              index=pd.bdate_range("2005-01-03", periods=n))
+        p = 50 * np.exp(np.cumsum(rng.normal(drift / 40, 0.012 / 40 ** 0.5, (n, 40)).ravel()).reshape(n, 40))
+        out[s] = pd.DataFrame({"open": p[:, 0], "high": p.max(1), "low": p.min(1), "close": p[:, -1]}, index=pd.bdate_range("2005-01-03", periods=n))
     return out
 
 
 def test_etf_dip_engines_agree_and_the_account_adds_up():
     from arbbot.ict import etf_dip as ed
     data = _etf_panel()
-    c = {"rsi": 10, "swing_entry": "rsi2", "stop_atr": 3.0, "max_days": 10}
+    c = {"rsi": 10, "swing_entry": "rsi2", "stop_atr": 3.0, "max_days": 10, "exit": "high"}
     n = ed.cross_check(data, c, 0.0006)
     eq, tr = ed.account(data, c, 0.0006, 6, "2005-01-01", "2030-01-01")
     assert n > 200 and len(tr) >= n - 6                    # a slot for every market: the account takes every trade
@@ -482,6 +481,8 @@ def test_etf_dip_engines_agree_and_the_account_adds_up():
 
 def test_etf_dip_has_no_edge_on_random_prices():
     from arbbot.ict import etf_dip as ed
-    c = {"rsi": 10, "stop_atr": 3.0, "max_days": 10}
-    r = np.array([t["ret"] for s in range(4) for d in _etf_panel(4000, 0.0, s).values() for t in ed.trades(ed.arrays(d), c, 0.0)])
-    assert len(r) > 1000 and abs(r.mean()) < 3 * r.std() / len(r) ** 0.5
+    q = [ed.arrays(d) for s in range(4) for d in _etf_panel(4000, 0.0, s).values()]
+    for c in ({"stop_atr": 3.0, "exit": "high"}, {"stop_atr": 1000.0, "exit": "ma5"}, {"stop_atr": 3.0, "exit": "ma5", "limit_atr": 0.5}):
+        r = np.array([t["ret"] for x in q for t in ed.trades(x, {"rsi": 10, "max_days": 10, **c}, 0.0)])
+        assert len(r) > 700 and abs(r.mean()) < 3 * r.std() / len(r) ** 0.5
+    assert ed.account_check(_etf_panel(), {"rsi": 25, "max_days": 10, "stop_atr": 3.0, "exit": "ma5", "limit_atr": 0.5}, 0.0006) > 200
