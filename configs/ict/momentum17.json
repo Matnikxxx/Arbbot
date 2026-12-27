@@ -1,0 +1,267 @@
+{
+  "label": "Round 17, pre-registered 2026-12-27 before its results. The user now asks for a trade every week and +10% in 2026 and drops the win-rate condition. 12 momentum rules on US100, gold and nine forex pairs = 36 trials. Dev 2011-2018: t >= 2 (weekly sums), positive after costs, most markets ahead. Only then 2019 onward and 2026 are read; 2026 is a condition checked last, never used to choose. Cumulative trials 477. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "XAUUSD",
+      "assumed_spread": 0.35,
+      "price_range": [
+        1000,
+        10000
+      ],
+      "session": [
+        480,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "EURGBP",
+      "price_range": [
+        0.6,
+        1.1
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "EURCHF",
+      "price_range": [
+        0.8,
+        1.6
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "AUDNZD",
+      "price_range": [
+        0.95,
+        1.5
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "AUDCAD",
+      "price_range": [
+        0.75,
+        1.15
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "NZDCAD",
+      "price_range": [
+        0.65,
+        1.1
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "GBPCHF",
+      "price_range": [
+        0.95,
+        1.9
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "EURUSD",
+      "price_range": [
+        0.8,
+        1.6
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "USDCHF",
+      "price_range": [
+        0.7,
+        1.2
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    },
+    {
+      "symbol": "USDCAD",
+      "price_range": [
+        0.9,
+        1.6
+      ],
+      "commission": 5e-05,
+      "session": [
+        180,
+        720
+      ],
+      "finance": 0.02
+    }
+  ],
+  "components": [
+    {
+      "name": "noise1.0",
+      "model": "noise",
+      "band": 1.0,
+      "short": true
+    },
+    {
+      "name": "noise1.0_long",
+      "model": "noise",
+      "band": 1.0,
+      "short": false
+    },
+    {
+      "name": "noise1.5",
+      "model": "noise",
+      "band": 1.5,
+      "short": true
+    },
+    {
+      "name": "noise1.5_long",
+      "model": "noise",
+      "band": 1.5,
+      "short": false
+    },
+    {
+      "name": "orb5",
+      "model": "orb",
+      "n": 5,
+      "short": true
+    },
+    {
+      "name": "orb15",
+      "model": "orb",
+      "n": 15,
+      "short": true
+    },
+    {
+      "name": "orb30",
+      "model": "orb",
+      "n": 30,
+      "short": true
+    },
+    {
+      "name": "last30",
+      "model": "last30"
+    },
+    {
+      "name": "trend20",
+      "model": "trend",
+      "n": 20,
+      "out": 10,
+      "short": true
+    },
+    {
+      "name": "trend20_long",
+      "model": "trend",
+      "n": 20,
+      "out": 10,
+      "short": false
+    },
+    {
+      "name": "trend55",
+      "model": "trend",
+      "n": 55,
+      "out": 20,
+      "short": true
+    },
+    {
+      "name": "trend55_long",
+      "model": "trend",
+      "n": 55,
+      "out": 20,
+      "short": false
+    }
+  ],
+  "sets": {
+    "us100": [
+      "NSXUSD"
+    ],
+    "gold": [
+      "XAUUSD"
+    ],
+    "forex": [
+      "EURGBP",
+      "EURCHF",
+      "AUDNZD",
+      "AUDCAD",
+      "NZDCAD",
+      "GBPCHF",
+      "EURUSD",
+      "USDCHF",
+      "USDCAD"
+    ]
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "slip": 0.5,
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/momentum17"
+}

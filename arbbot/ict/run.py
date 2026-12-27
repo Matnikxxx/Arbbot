@@ -161,7 +161,7 @@ def report(s: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="arbbot.ict.run")
-    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf", "propportfolio", "fxspreads", "propfast", "etfdip", "indexdip", "indexrecent", "multi", "down3check", "dips", "spot"])
+    ap.add_argument("cmd", choices=["download", "test", "cem", "daytrade", "winrate", "filters", "grid", "learn", "propsearch", "propswing", "propfrozen", "propetf", "propportfolio", "fxspreads", "propfast", "etfdip", "indexdip", "indexrecent", "multi", "down3check", "dips", "spot", "momentum"])
     ap.add_argument("--config", default="configs/ict/default.json")
     a = ap.parse_args(argv)
     cfg = json.loads(Path(a.config).read_text())
@@ -191,6 +191,9 @@ def main(argv=None):
     elif a.cmd == "spot":
         from arbbot.ict import multi
         print(multi.spot_run(cfg))
+    elif a.cmd == "momentum":
+        from arbbot.ict import momentum
+        print(momentum.run(cfg))
     elif a.cmd == "dips":
         from arbbot.ict import multi
         print(multi.dips_run(cfg))
