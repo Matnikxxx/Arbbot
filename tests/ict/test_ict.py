@@ -450,3 +450,38 @@ def test_fxcm_load_skips_broken_weeks(tmp_path):
     (tmp_path / "EURUSD_2024_03.csv.gz").write_bytes((tmp_path / "EURUSD_2024_01.csv.gz").read_bytes()[:-12])
     (tmp_path / "EURUSD_2024_04.csv.gz").write_bytes(b"\0" * 50)
     assert len(fxcm.load("EURUSD", "2024-01-01", "2024-12-31", tmp_path, (1, 2))) == 1
+
+
+def _etf_panel(n=2500, drift=0.0004, seed=21):
+    rng = np.random.default_rng(seed)
+    out = {}
+    for s in "ABCDEF":
+        c = 50 * np.exp(np.cumsum(rng.normal(drift, 0.012, n)))
+        o = np.r_[50, c[:-1]] * np.exp(rng.normal(0, 0.003, n))
+        out[s] = pd.DataFrame({"open": o, "high": np.maximum(o, c) * 1.003, "low": np.minimum(o, c) * 0.997, "close": c},
+                              index=pd.bdate_range("2005-01-03", periods=n))
+    return out
+
+
+def test_etf_dip_engines_agree_and_the_account_adds_up():
+    from arbbot.ict import etf_dip as ed
+    data = _etf_panel()
+    c = {"rsi": 10, "swing_entry": "rsi2", "stop_atr": 3.0, "max_days": 10}
+    n = ed.cross_check(data, c, 0.0006)
+    eq, tr = ed.account(data, c, 0.0006, 6, "2005-01-01", "2030-01-01")
+    assert n > 200 and len(tr) >= n - 6                    # a slot for every market: the account takes every trade
+    ref = pd.concat([pd.DataFrame(ed.trades(ed.arrays(d), c, 0.0006)).query("reason != 'open'") for d in data.values()])
+    assert np.isclose(tr["ret"].sum(), ref["ret"].sum()) and len(tr) == len(ref)
+    if not tr.attrs["open"]:
+        assert np.isclose(eq.iloc[-1], 1 + tr["pnl"].sum())
+    # no future data: the account's past does not change when later bars are removed
+    cut = {s: d.iloc[:1800] for s, d in data.items()}
+    e2, _ = ed.account(cut, c, 0.0006, 6, "2005-01-01", "2030-01-01")
+    assert np.allclose(eq.iloc[:1800], e2)
+
+
+def test_etf_dip_has_no_edge_on_random_prices():
+    from arbbot.ict import etf_dip as ed
+    c = {"rsi": 10, "stop_atr": 3.0, "max_days": 10}
+    r = np.array([t["ret"] for s in range(4) for d in _etf_panel(4000, 0.0, s).values() for t in ed.trades(ed.arrays(d), c, 0.0)])
+    assert len(r) > 1000 and abs(r.mean()) < 3 * r.std() / len(r) ** 0.5

@@ -1,0 +1,238 @@
+"""Buy-only dip rule on US index and sector ETFs, daily bars, cash account (round 10). [Experimental]
+
+Signal at the close: close above its 200-day average and RSI(2) under a threshold. Buy at the next open. Sell at the
+next open after a close above the previous day's high, or after max_days closes; hard stop stop_atr x ATR(14) under the
+entry, checked in every bar from the entry bar on, filled at the open when the bar opens below it.
+
+This is a second implementation, written apart from prop_swing.swing: run() refuses to report if the two disagree on
+any trade. account() then trades the signals in one cash account with a fixed number of equal slots, no
+leverage and no interest on idle cash.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from arbbot.ict import prop_swing as ps
+
+
+def indicators(df: pd.DataFrame) -> pd.DataFrame:
+    c, h, l = df["close"], df["high"], df["low"]
+    ch = c.diff()
+    gain = ch.where(ch > 0, 0.0).ewm(alpha=0.5, adjust=False).mean()
+    loss = (-ch).where(ch < 0, 0.0).ewm(alpha=0.5, adjust=False).mean()
+    tr = pd.concat([h - l, (h - c.shift()).abs(), (l - c.shift()).abs()], axis=1).max(axis=1)
+    return df.assign(rsi=100 * gain / (gain + loss), atr=tr.rolling(14).mean(), up=c > c.rolling(200).mean(), sell=c > h.shift())
+
+
+def one(q: dict, i: int, c: dict, cost: float) -> dict | None:
+    """Trade signalled at the close of bar i. None if there is no next bar."""
+    a, n = i + 1, len(q["open"])
+    if a >= n:
+        return None
+    entry = q["open"][a]
+    risk = c["stop_atr"] * q["atr"][i]
+    stop = entry - risk
+    for j in range(a, n):
+        if q["low"][j] <= stop:
+            e, px, why = j, min(stop, q["open"][j]), "stop"
+            break
+        if (q["sell"][j] or j - i >= c["max_days"]) and j + 1 < n:
+            e, px, why = j + 1, q["open"][j + 1], "target" if q["sell"][j] else "time"
+            break
+    else:
+        e, px, why = n - 1, q["close"][n - 1], "open"
+    paid = cost * entry * (2 if why == "stop" else 1)
+    return {"i": i, "a": a, "e": e, "entry": entry, "exit": px, "reason": why, "ret": (px - entry - paid) / entry, "net_r": (px - entry - paid) / risk}
+
+
+def arrays(df: pd.DataFrame) -> dict:
+    d = indicators(df)
+    return {k: d[k].to_numpy() for k in d}
+
+
+def trades(q: dict, c: dict, cost: float) -> list[dict]:
+    go = np.flatnonzero(q["up"] & (q["rsi"] < c["rsi"]) & np.isfinite(q["atr"]))
+    out, free = [], -1
+    for i in go:
+        if i < free:
+            continue
+        t = one(q, i, c, cost)
+        if t is None:
+            break
+        out.append(t)
+        free = t["e"] if t["reason"] == "stop" else t["e"] - 1   # the day of the exit decision may signal again
+    return out
+
+
+def account(data: dict, c: dict, cost: float, slots: int, start, end) -> tuple[pd.Series, pd.DataFrame]:
+    """Daily closing equity (start 1.0) and the trades taken. More signals than free slots: lowest RSI first."""
+    q = {s: arrays(d) for s, d in data.items()}
+    at = {s: {t: i for i, t in enumerate(d.index)} for s, d in data.items()}
+    days = sorted({t for d in data.values() for t in d.index if pd.Timestamp(start) <= t <= pd.Timestamp(end)})
+    cash, held, buy, eq, last, log = 1.0, {}, [], [], 1.0, []
+
+    def close_out(s, px, why, t):
+        nonlocal cash
+        p = held.pop(s)
+        paid = cost * p["entry"] * (2 if why == "stop" else 1)
+        cash += p["n"] * (px - paid)
+        log.append({"market": s, "signal": p["signal"], "bought": p["day"], "sold": t, "reason": why, "ret": (px - paid) / p["entry"] - 1,
+                    "net_r": (px - paid - p["entry"]) / p["risk"], "pnl": p["n"] * (px - paid - p["entry"]), "size": p["n"] * p["entry"]})
+
+    for t in days:
+        for s in [s for s, p in held.items() if p["sell"] and t in at[s]]:
+            close_out(s, q[s]["open"][at[s][t]], held[s]["sell"], t)
+        for s, i in buy:
+            if len(held) < slots and s not in held and t in at[s] and at[s][t] == i + 1:
+                px = q[s]["open"][i + 1]
+                n = min(last / slots, cash) / px
+                if n > 0:
+                    cash -= n * px
+                    risk = c["stop_atr"] * q[s]["atr"][i]
+                    held[s] = {"n": n, "entry": px, "risk": risk, "stop": px - risk, "i": i, "day": t, "signal": data[s].index[i], "sell": None}
+        buy = []
+        for s in list(held):
+            if t in at[s] and q[s]["low"][at[s][t]] <= held[s]["stop"]:
+                close_out(s, min(held[s]["stop"], q[s]["open"][at[s][t]]), "stop", t)
+        last = cash
+        for s, p in held.items():
+            i = at[s].get(t)
+            p["mark"] = q[s]["close"][i] if i is not None else p.get("mark", p["entry"])
+            last += p["n"] * p["mark"]
+            if i is not None and (q[s]["sell"][i] or i - p["i"] >= c["max_days"]):
+                p["sell"] = "target" if q[s]["sell"][i] else "time"
+        eq.append(last)
+        for s in data:
+            i = at[s].get(t)
+            if i is not None and q[s]["up"][i] and q[s]["rsi"][i] < c["rsi"] and np.isfinite(q[s]["atr"][i]) and (s not in held or held[s]["sell"]):
+                buy.append((s, i))
+        buy.sort(key=lambda b: q[b[0]]["rsi"][b[1]])
+    open_now = [{"market": s, "bought": p["day"], "ret": p["mark"] / p["entry"] - 1, "sell_next_open": bool(p["sell"])} for s, p in held.items()]
+    out = pd.DataFrame(log, columns=["market", "signal", "bought", "sold", "reason", "ret", "net_r", "pnl", "size"])
+    out.attrs = {"open": open_now, "buy_next_open": [s for s, _ in buy]}
+    return pd.Series(eq, index=pd.DatetimeIndex(days)), out
+
+
+def perf(e: pd.Series) -> dict:
+    r, y = e.pct_change().dropna(), (e.index[-1] - e.index[0]).days / 365.25
+    return {"per_year_pct": round(100 * float ((e.iloc[-1] / e.iloc[0]) ** (1 / y) - 1), 1), "max_drawdown_pct": round(100 * float((e / e.cummax() - 1).min()), 1),
+            "sharpe": round(float(r.mean() / r.std() * 252 ** 0.5), 2)}
+
+
+def weeks(tr: pd.DataFrame, start, end, col="bought") -> float:
+    return round(100 * tr[col].dt.strftime("%G-%V").nunique() / ((pd.Timestamp(end) - pd.Timestamp(start)).days / 7), 0)
+
+
+def tstat(tr: pd.DataFrame) -> float:
+    """On sums per signal week, because the ETFs fall and signal together."""
+    w = tr.groupby(tr["signal"].dt.strftime("%G-%V"))["ret"].sum()
+    return round(float(w.mean() / w.std() * len(w) ** 0.5), 2)
+
+
+def summary(tr: pd.DataFrame) -> dict:
+    w, l = tr["ret"][tr["ret"] > 0], tr["ret"][tr["ret"] <= 0]
+    return {"trades": len(tr), "win_pct": round(100 * len(w) / len(tr), 1), "avg_trade_pct": round(100 * float(tr["ret"].mean()), 3), "avg_win_pct": round(100 * float(w.mean()), 2),
+            "avg_loss_pct": round(100 * float(l.mean()), 2), "worst_pct": round(100 * float(tr["ret"].min()), 1), "t": tstat(tr)}
+
+
+def cross_check(data: dict, c: dict, cost: float) -> int:
+    """Both engines must give the same trades; returns how many were compared."""
+    n = 0
+    for s, d in data.items():
+        a = pd.DataFrame([t for t in trades(arrays(d), c, cost) if t["i"] < len(d) - 2])
+        b = ps.swing(ps.daily_context(d, cost), {"entry": c["swing_entry"], "side": "long", "stop_atr": c["stop_atr"], "max_days": c["max_days"]},
+                     {"slip_mult": 1.0, "finance_long": 0.0, "finance_short": 0.0})
+        b = b[b["a"] - 1 < len(d) - 2]
+        # the exit cost basis differs (spread at the fill bar's close there, entry price here), so prices are compared, not net R
+        if len(a) != len(b) or not (np.array_equal(a["a"], b["a"]) and np.array_equal(a["e"], b["e"]) and np.allclose(a["exit"], b["exit"])):
+            raise AssertionError(f"{s}: the two engines disagree ({len(a)} and {len(b)} trades)")
+        n += len(a)
+    return n
+
+
+def run(cfg: dict):
+    """Choose on dev, read the test once, then try to break the result."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    data = {}
+    for s in cfg["index"] + cfg["sector"]:
+        d = fetch_prices(s, "1993-01-01", cfg["end"])[["open", "high", "low", "close"]].astype(float).dropna()
+        bad = (d["high"] < d[["open", "close"]].max(axis=1) - 1e-6 * d["close"]) | (d["low"] > d[["open", "close"]].min(axis=1) + 1e-6 * d["close"])
+        d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
+        data[s] = d
+        print("DATA", s, d.index[0].date(), d.index[-1].date(), len(d), "bad bars", int(bad.sum()), "largest day %", round(100 * d["close"].pct_change().abs().max(), 1))
+    cost, per, L = cfg["cost"], cfg["periods"], [f"# ROUND TEN: buy-only ETF dip rule\n\n{cfg['label']}\n"]
+    ac = lambda c, p, k=cost, dd=data: account(dd, c, k, cfg["slots"], *p)
+    L += ["| Variant | Trades checked in both engines | Dev summary | Weeks with a buy % |", "|---|---|---|---|"]
+    ok = []
+    for c in cfg["variants"]:
+        n = cross_check(data, c, cost); _, tr = ac(c, per["dev"]); s = summary(tr); w = weeks(tr, *per["dev"])
+        L.append(f"| {c['name']} | {n} | {s} | {w} |")
+        if s["t"] >= cfg["min_t"] and s["win_pct"] >= cfg["min_win"]:
+            ok.append((w, c["name"]))
+    pick = max(ok)[1] if ok else None
+    L.append(f"\nChosen on dev: {pick}")
+    if pick:
+        c = next(v for v in cfg["variants"] if v["name"] == pick)
+        L += ["", "| Period | Trades | Weeks with a buy % | Weeks with a position or trade % | Account | SPY buy and hold | Time in market % |", "|---|---|---|---|---|---|---|"]
+        for k, p in per.items():
+            e, tr = ac(c, p); spy = data["SPY"]["close"].loc[p[0]:p[1]]
+            act = set()
+            for a, b in zip(tr["bought"], tr["sold"]):
+                act |= set(pd.date_range(a, b).strftime("%G-%V"))
+            inv = tr["size"].mul((tr["sold"] - tr["bought"]).dt.days).sum() / (e.mean() * (e.index[-1] - e.index[0]).days)
+            L.append(f"| {k} | {summary(tr)} | {weeks(tr, *p)} | {round(100 * len(act) / ((e.index[-1] - e.index[0]).days / 7))} | {perf(e)} | {perf(spy)} | {round(100 * inv)} |")
+        p = per["test"]; e, tr = ac(c, p); s = summary(tr); r = summary(ac(c, per["recent"])[1])
+        L.append(f"\nPassed the test: {s['t'] >= cfg['confirm_t'] and s['win_pct'] >= cfg['min_win'] and r['avg_trade_pct'] > 0}")
+        full, ft = ac(c, per["all"])
+        g = {k: ft[ft["market"].isin(cfg[k])] for k in ("index", "sector")}
+        L += ["", f"Index ETFs, all years: {summary(g['index'])}", f"Sector ETFs (never used before), all years: {summary(g['sector'])}"]
+        L += ["", "| ETF | Trades | Win % | Avg trade % |", "|---|---|---|---|"] + [f"| {m} | {len(x)} | {100 * (x['ret'] > 0).mean():.0f} | {100 * x['ret'].mean():.2f} |" for m, x in ft.groupby("market")]
+        y = full.groupby(full.index.year).last().pct_change(); y.iloc[0] = full[full.index.year == y.index[0]].iloc[-1] / full.iloc[0] - 1
+        sy = data["SPY"]["close"].loc[full.index[0]:]; sy = sy.groupby(sy.index.year).last().pct_change()
+        L += ["", "| Year | Account % | SPY % | Trades sold | Win % |", "|---|---|---|---|---|"]
+        for k, v in y.items():
+            q = ft[ft["sold"].dt.year == k]
+            L.append(f"| {k} | {100 * v:.1f} | {100 * sy.get(k, np.nan):.1f} | {len(q)} | {100 * (q['ret'] > 0).mean():.0f} |")
+        m = full.groupby(full.index.to_period("M")).last().pct_change(); L += ["", "| Month | Account % | Trades sold | Wins |", "|---|---|---|---|"]
+        for k, v in m[m.index >= cfg["months_from"]].items():
+            q = ft[ft["sold"].dt.to_period("M") == k]; L.append(f"| {k} | {100 * v:.2f} | {len(q)} | {int((q['ret'] > 0).sum())} |")
+        for nm, (a, b) in cfg["weeks"].items():
+            z = full.loc[:a].iloc[-2] if pd.Timestamp(a) in full.index else full.loc[:a].iloc[-1]
+            L += ["", f"{nm} ({a} to {b}): account {100 * (full.loc[:b].iloc[-1] / z - 1):.2f}%", "", "| ETF | Bought | Sold | Reason | Result % |", "|---|---|---|---|---|"]
+            q = ft[(ft["sold"] >= a) & (ft["bought"] <= b)]
+            L += [f"| {t.market} | {t.bought.date()} | {t.sold.date()} | {t.reason} | {100 * t.ret:.2f} |" for t in q.itertuples()]
+        L += ["", f"Open at the end: {[{**o, 'bought': str(o['bought'].date()), 'ret': round(100 * float(o['ret']), 2)} for o in ft.attrs['open']]}", f"Buy at the next open: {ft.attrs['buy_next_open']}"]
+        L += ["", "## Trying to break it (test period)", "", f"- As tested: {s}"]
+        for t, k in (("twice", 2), ("five times", 5)):
+            x, xt = ac(c, p, cost * k); L.append(f"- Costs {t} as high: {summary(xt)}, {perf(x)}")
+        sh = []
+        for d in data.values():
+            q = arrays(d); q["rsi"], q["up"] = np.r_[np.nan, q["rsi"][:-1]], np.r_[False, q["up"][:-1]]
+            sh += [t["ret"] for t in trades(q, c, cost) if pd.Timestamp(p[0]) <= d.index[t["i"]] <= pd.Timestamp(p[1])]
+        L.append(f"- Every buy one day late: {len(sh)} trades, win {100 * np.mean(np.array(sh) > 0):.1f}%, average {100 * np.mean(sh):.3f}%")
+        base, null, rng = [], [], np.random.default_rng(1)
+        qs = {k: (arrays(d), (d.index >= p[0]) & (d.index <= p[1])) for k, d in data.items()}
+        freq = {k: ((q["rsi"] < c["rsi"]) & q["up"] & w).sum() / max((q["up"] & w).sum(), 1) for k, (q, w) in qs.items()}
+        for k, (q, w) in qs.items():
+            base += [t["ret"] for t in trades({**q, "up": q["up"] & w}, c, cost)]
+        for _ in range(200):
+            z = []
+            for k, (q, w) in qs.items():
+                z += [t["ret"] for t in trades({**q, "up": q["up"] & w, "rsi": np.where(rng.random(len(w)) < freq[k], 0.0, 100.0)}, c, cost)]
+            null.append((np.mean(z), np.mean(np.array(z) > 0)))
+        null = np.array(null)
+        L.append(f"- Random buy days in the same uptrends, same exits, 200 tries: average {100 * null[:, 0].mean():.3f}% a trade (best try {100 * null[:, 0].max():.3f}%), win {100 * null[:, 1].mean():.1f}%; "
+                 f"the rule: {100 * np.mean(base):.3f}%, win {100 * np.mean(np.array(base) > 0):.1f}%")
+        r = e.groupby(e.index.to_period("M")).last().pct_change().dropna().to_numpy()
+        boot = np.sort([np.prod(1 + rng.choice(r, 12)) - 1 for _ in range(10000)])
+        L.append(f"- Twelve months ahead, resampled test months: bad case (1 in 10) {100 * boot[1000]:.1f}%, middle {100 * boot[5000]:.1f}%, good case (1 in 10) {100 * boot[9000]:.1f}%, chance of a losing year {100 * (boot < 0).mean():.0f}%")
+        L.append(f"- Months in profit in the test: {100 * (r > 0).mean():.0f}% (flat or no trades {100 * (r == 0).mean():.0f}%); worst month {100 * r.min():.1f}%")
+        run_ = worst = 0
+        for v in tr.sort_values("sold")["ret"]:
+            run_ = run_ + 1 if v <= 0 else 0; worst = max(worst, run_)
+        L.append(f"- Longest run of losing trades: {worst}")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out

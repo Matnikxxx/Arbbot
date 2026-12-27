@@ -1,0 +1,75 @@
+{
+  "label": "Pre-registered 2026-12-27 before any result. Goal changed by the user: no prop rules; win rate over 60%, a trade nearly every week, profit in the past and now. Card 23's dip rule, buy-only, in a cash account: 5 equal slots, no leverage, 0.06% cost a round trip (double on stops), signals at the close, fills at the next open. Markets: SPY, QQQ, DIA, IWM and the nine original sector SPDRs, which no earlier round used. Two variants: RSI(2) under 10 and under 25; the one with the most active weeks is kept if on 1999-2012 its t is at least 2 (weekly sums) and it wins 60%. Then 2013 to 2026-12-24 is read once; it passes with t >= 1.65, 60% wins and a profit in 2025-2026. SPY, QQQ, DIA and IWM were seen in earlier rounds in all years. Cumulative trials 334. [Experimental]",
+  "index": [
+    "SPY",
+    "QQQ",
+    "DIA",
+    "IWM"
+  ],
+  "sector": [
+    "XLB",
+    "XLE",
+    "XLF",
+    "XLI",
+    "XLK",
+    "XLP",
+    "XLU",
+    "XLV",
+    "XLY"
+  ],
+  "end": "2026-12-26",
+  "cost": 0.0006,
+  "slots": 5,
+  "min_t": 2.0,
+  "min_win": 60,
+  "confirm_t": 1.65,
+  "variants": [
+    {
+      "name": "rsi10",
+      "rsi": 10,
+      "swing_entry": "rsi2",
+      "stop_atr": 3.0,
+      "max_days": 10
+    },
+    {
+      "name": "rsi25",
+      "rsi": 25,
+      "swing_entry": "rsi2_25",
+      "stop_atr": 3.0,
+      "max_days": 10
+    }
+  ],
+  "periods": {
+    "dev": [
+      "1999-01-01",
+      "2012-12-31"
+    ],
+    "test": [
+      "2013-01-01",
+      "2026-12-24"
+    ],
+    "recent": [
+      "2025-01-01",
+      "2026-12-24"
+    ],
+    "all": [
+      "1993-01-01",
+      "2026-12-24"
+    ]
+  },
+  "months_from": "2026-01",
+  "weeks": {
+    "Last week": [
+      "2026-12-14",
+      "2026-12-18"
+    ],
+    "This week": [
+      "2026-12-21",
+      "2026-12-24"
+    ]
+  },
+  "data": {
+    "source": "twelvedata"
+  },
+  "out": "results/ict/etf10-dip"
+}
