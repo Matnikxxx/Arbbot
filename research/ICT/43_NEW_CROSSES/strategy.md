@@ -16,3 +16,16 @@ NZDUSD, XAGUSD, WTIUSD. HistData minute bars, assumed cost 0.02% a trade (0.05% 
 
 **Target.** 80% wins or more, loss of at most 4 wins, 24 or more trades a year, up in each year 2022-2026, and fewer losing months in 2026 for all
 five together.
+
+## Choice, written before 2022-2026 was read on these markets
+
+Step 1 failed: card 39's rule on eight of the nine main crosses won 74.1% and lost 0.044R a trade in 2011-2021.
+
+Step 2 searched dips and strength on 2011-2021 (about 300,000 versions on eight crosses). As a whole it found no more good versions than shuffled signals did (730 against 679 with
+80% wins, loss up to 4 wins and t above 2). One group stood out on two NZD crosses, and grew stronger when GBPNZD was added (t 4.53 to 4.77).
+
+**Chosen rule.** Buy EURNZD, GBPNZD and NZDCHF. Close below the 200-day average, with at least three of the six strength signs (the mirror of card 37's
+signs). Limit a quarter of an average day range below the close, from 20:00 to 16:39 New York. Stop 3 ranges, target 0.5 range, ten days at most.
+
+2011-2021: 251 trades, 91.6% wins, +0.096R, t 4.77, loss 3.5 wins, 11 of 11 years up. **It passes if, on 2022-2026, it wins 80% or more, gains, and beats
+random days with the same order and exits.** 2022-2026 will be read once for this rule.
