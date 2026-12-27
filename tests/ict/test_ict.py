@@ -556,3 +556,28 @@ def test_momentum_rules_have_no_edge_on_a_random_walk_and_use_no_later_bars():
         a, b = f(m, P, c), f(m, Q, c)
         assert a.iloc[:len(b) - 1].equals(b.iloc[:-1]) and len(b) > 20
         assert abs(a["gross"].mean()) < 3 * a["gross"].std() / len(a) ** 0.5
+
+
+def test_inversion_gaps_have_no_edge_on_a_random_walk_and_use_no_later_bars():
+    """Fine steps inside the minute: with coarse steps a fill at the exact stop price flatters every rule."""
+    from arbbot.ict import ifvg
+    rng = np.random.default_rng(6)
+    idx = pd.date_range("2021-01-04", "2021-12-31", freq="1min", tz="America/New_York")
+    idx = idx[(idx.weekday < 5) & (idx.hour != 17)]
+    rows, q = [], 20000.0
+    for a in range(0, len(idx), 20000):
+        z = q + np.cumsum(rng.standard_normal((min(20000, len(idx) - a), 500)) * 0.23, axis=None).reshape(-1, 500)
+        q = z[-1, -1]; rows.append(np.c_[z.max(1), z.min(1), z[:, -1]])
+    p = np.vstack(rows); o = np.r_[20000.0, p[:-1, 2]]
+    df = pd.DataFrame({"open": o, "high": np.maximum(o, p[:, 0]), "low": np.minimum(o, p[:, 1]), "close": p[:, 2]}, index=idx.tz_convert("UTC"))
+    exits = [("swing", 1.0, 0.0), ("swing", 1.5, 0.0), ("swing", 1.0, 0.3), ("swing", 20.0, 1.0)]
+    s = ifvg.table(df, 1e-9, tfs=(5,), workers=2, exits=exits)
+    for e in exits:
+        r = s["%s_%s_%s" % e].dropna()
+        assert len(r) > 1000 and abs(r.mean()) < 3.5 * r.std() / len(r) ** 0.5
+    # cutting the future off just after a signal must not change that signal
+    k = s[s["side"] > 0].iloc[-40]
+    x = ifvg.arrays(df.iloc[:int(k["t"]) + 2])
+    again = ifvg.setups(x, ifvg.context(x), 5, 1).iloc[-1]
+    for c in again.index:
+        assert again[c] == k[c] or (pd.isna(again[c]) and pd.isna(k[c])), c
