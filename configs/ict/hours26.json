@@ -1,0 +1,148 @@
+{
+ "label": "Round 26, frozen 2026-12-27 before any time-of-day result from 2023 on was read. 163,800 windows (15 markets, 14 day signs, all half-hour pairs from 20:00 to 16:00 New York) were scanned on 2011-2022, so a dev t near 3 is expected from luck. Weekday signs were left out. For each market the window with the best average t over itself and its eight neighbours was kept if that average is 2 or more and both halves have t above 1: six markets. Sizes: 1% monthly volatility each on 2012-2022. Pass: t >= 1.65 from 2023 to 2026-11-13. The primary test is the account of all six; the second account adds cards 27 and 25, whose years from 2019 have been seen. Costs are assumed: 0.01% a round trip, 0.015% on crosses. [Experimental]",
+ "data": {
+  "source": "histdata",
+  "start": "2011-01-01",
+  "end": "2026-12-31",
+  "cache": "data/ict/histdata",
+  "pause_seconds": 5.0,
+  "symbols": [
+   {
+    "symbol": "NSXUSD"
+   },
+   {
+    "symbol": "XAUUSD"
+   },
+   {
+    "symbol": "EURUSD"
+   },
+   {
+    "symbol": "EURGBP"
+   },
+   {
+    "symbol": "USDCAD"
+   },
+   {
+    "symbol": "NZDCAD"
+   }
+  ]
+ },
+ "rules": {
+  "us100_night": {
+   "symbol": "NSXUSD",
+   "when": "all",
+   "in": 23.0,
+   "out": 7.5,
+   "side": 1,
+   "cost": 0.0001,
+   "price_range": [
+    1000,
+    60000
+   ]
+  },
+  "gold_london": {
+   "symbol": "XAUUSD",
+   "when": "week_down",
+   "in": 2.0,
+   "out": 8.5,
+   "side": -1,
+   "cost": 0.0001,
+   "price_range": [
+    500,
+    9000
+   ]
+  },
+  "eurusd_london": {
+   "symbol": "EURUSD",
+   "when": "above50",
+   "in": 4.5,
+   "out": 8.5,
+   "side": -1,
+   "cost": 0.0001,
+   "price_range": [
+    0.8,
+    1.7
+   ]
+  },
+  "eurgbp_london": {
+   "symbol": "EURGBP",
+   "when": "above50",
+   "in": 3.5,
+   "out": 8.5,
+   "side": -1,
+   "cost": 0.00015,
+   "price_range": [
+    0.6,
+    1.1
+   ]
+  },
+  "usdcad_morning": {
+   "symbol": "USDCAD",
+   "when": "below50",
+   "in": 7.0,
+   "out": 9.5,
+   "side": 1,
+   "cost": 0.0001,
+   "price_range": [
+    0.8,
+    1.7
+   ]
+  },
+  "nzdcad_night": {
+   "symbol": "NZDCAD",
+   "when": "above50",
+   "in": 20.5,
+   "out": 9.5,
+   "side": 1,
+   "cost": 0.00015,
+   "price_range": [
+    0.6,
+    1.2
+   ]
+  }
+ },
+ "accounts": {
+  "six": {
+   "us100_night": 0.59,
+   "gold_london": 0.57,
+   "eurusd_london": 1.31,
+   "eurgbp_london": 1.15,
+   "usdcad_morning": 1.66,
+   "nzdcad_night": 0.7
+  },
+  "six_plus_dips": {
+   "us100_night": 0.59,
+   "gold_london": 0.57,
+   "eurusd_london": 1.31,
+   "eurgbp_london": 1.15,
+   "usdcad_morning": 1.66,
+   "nzdcad_night": 0.7,
+   "bounce": 0.25,
+   "down3": 0.45
+  }
+ },
+ "cost_mult": [
+  1,
+  1.5,
+  2
+ ],
+ "periods": {
+  "dev": [
+   "2012-01-01",
+   "2022-12-31"
+  ],
+  "test": [
+   "2023-01-01",
+   "2026-11-13"
+  ],
+  "y2025": [
+   "2025-01-01",
+   "2025-12-31"
+  ],
+  "y2026": [
+   "2026-01-01",
+   "2026-11-13"
+  ]
+ },
+ "out": "results/ict/hours26"
+}
