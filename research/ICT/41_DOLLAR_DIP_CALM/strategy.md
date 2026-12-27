@@ -1,4 +1,4 @@
-# 41. Buy the dollar after a dip in a quiet market [Experimental]: candidate 4 of 5
+# 41. Buy the dollar after a dip in a quiet market [Experimental]: number 4 of 5, accepted by the user 2026-12-27
 
 2026-12-27. Aim set by the user: 90% wins. HistData minute bars to 2026-11-13. Net of an assumed 0.015% a trade and 2% a year financing. R is the
 amount lost at the stop, before costs. Scripts and output: `results/ict/dollar-dip-calm` (the scripts read price files from the session's
