@@ -58,6 +58,8 @@ The ten folders:
 
 ## Saved strategies
 
+**ETF Dip**: `24_ETF_DIP/`, config `configs/ict/etf_dip2.json` (buy-only US ETFs, daily; passed its unseen 2013-2026 test; trails holding SPY; no live record).
+
 Candidate for prop challenges: `23_US_INDEX_DIP/` (US indices, daily; not an ICT entry; no forward record).
 
 Cards 13, 18 and 21 (ICT Index and Gold, ICT Forex Frequent, ICT Index Scalp) were deleted on 2026-12-26 at the
