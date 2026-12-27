@@ -13,6 +13,7 @@ import pandas as pd
 from arbbot.ict.ifvg import MIN, arrays, bars, mirror
 
 EXITS = {"a": (0.15, 0.15), "b": (0.15, 0.30), "c": (0.30, 0.30)}
+SWING = {"a": (0.5, 0.5), "b": (0.5, 1.0), "c": (1.0, 1.0)}          # held up to five days
 HOURS = {"asia": (1200, 1440), "midnight": (0, 120), "london": (120, 300), "pre": (300, 510), "news": (510, 570), "open": (570, 600), "am": (600, 660),
          "late_am": (660, 720), "lunch": (720, 810), "pm": (810, 870), "close": (870, 945)}
 
@@ -156,6 +157,24 @@ def facts(x: dict, y: np.ndarray | None = None) -> tuple[dict, dict, np.ndarray]
     return F, T, adr
 
 
+def swing_outcomes(x: dict, adr: np.ndarray, cost: float, at: np.ndarray, finance: float, hold: int = 5 * 1380) -> dict:
+    """As `outcomes`, held through the night for up to `hold` minute bars; `finance` a year is charged for the time held."""
+    o, h, l, t = x["o"], x["h"], x["l"], x["t"]; f, en, res = at + 1, o[at + 1], {}
+    for k, (s, g) in SWING.items():
+        risk = s * adr[at]; stop, tgt = en - risk, en + g * adr[at]
+        out, dur, act = np.full(len(at), np.nan), np.zeros(len(at), int), np.arange(len(at))
+        for j in range(hold + 1):
+            act = act[f[act] + j < len(o)]; i = f[act] + j                # still open at the end of the data: no result
+            lose = l[i] <= stop[act]; win = ~lose & (h[i] > tgt[act]); fin = lose | win | (j == hold)
+            q = np.where(lose, np.minimum(stop[act], o[i]), np.where(win, np.maximum(tgt[act], o[i]), o[i]))
+            out[act[fin]] = ((q - en[act]) / risk[act])[fin]; dur[act[fin]] = j; act = act[~fin]
+            if not len(act):
+                break
+        days = (t[np.minimum(f + dur, len(o) - 1)] - t[f]) / (1440 * MIN)
+        res[k] = (out - (cost + finance * days / 365) * np.abs(en) / risk, dur)
+    return res
+
+
 def outcomes(x: dict, adr: np.ndarray, cost: float, at: np.ndarray, hold: int = 360) -> dict:
     """Net R and minutes held of a long from the open after each minute in `at`. Out at 15:55 or after `hold` minutes."""
     o, h, l, c, m, day = (x[k] for k in ("o", "h", "l", "c", "m", "day"))
@@ -187,8 +206,8 @@ def thin(t: np.ndarray, gap: int = 30) -> np.ndarray:
     return np.array(keep, int)
 
 
-def table(df: pd.DataFrame, cost: float, sister: pd.DataFrame | None = None, inverse: bool = False) -> list:
-    """For each side: events (trigger, minute, day, results) and their fact matrix."""
+def table(df: pd.DataFrame, cost: float, sister: pd.DataFrame | None = None, finance: float | None = None) -> list:
+    """For each side: events (trigger, minute, day, results) and their fact matrix. With `finance`, swing exits."""
     out = []
     for side in (1, -1):
         x = arrays(df)
@@ -202,7 +221,7 @@ def table(df: pd.DataFrame, cost: float, sister: pd.DataFrame | None = None, inv
         names, ev = list(F), []
         for t, v in T.items():
             i = thin(np.flatnonzero(np.asarray(v, bool) & ok)); i = i[i + 1 < len(ok)]
-            r = outcomes(x, adr, cost, i)
+            r = outcomes(x, adr, cost, i) if finance is None else swing_outcomes(x, adr, cost, i, finance)
             ev.append(pd.DataFrame({"trigger": t, "side": side, "i": i, "t": x["t"][i], "day": x["day"][i], "m": x["m"][i], **{k: q[0] for k, q in r.items()}, **{"dur_" + k: q[1] for k, q in r.items()}}))
         ev = pd.concat(ev, ignore_index=True)
         out.append((ev, np.stack([np.asarray(F[k], bool)[ev["i"].to_numpy()] for k in names], axis=1), names))

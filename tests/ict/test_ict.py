@@ -620,6 +620,11 @@ def test_candle_facts_use_no_later_bars_and_have_no_edge_on_a_random_walk():
             for _, g in ev.groupby("trigger"):                           # trades of one day overlap, so the day is the unit
                 d = g.groupby("day")[e].sum()
                 assert abs(d.sum()) < 4 * (d ** 2).sum() ** 0.5
+    for ev, _, _ in candles.table(df, 0.0, sister, 0.0):                 # swing trades overlap for days: the week is the unit
+        for e in candles.SWING:
+            for _, g in ev.dropna(subset=[e]).groupby("trigger"):
+                d = g.groupby(g["day"] // (7 * 86400 * 10**9))[e].sum()
+                assert abs(d.sum()) < 4 * (d ** 2).sum() ** 0.5
     x = ifvg.arrays(df)
     F, T, adr = candles.facts(x, sister["low"].to_numpy()); F |= candles.calendar(x)
     for cut in (150001, 180034, 211237, 240608):
