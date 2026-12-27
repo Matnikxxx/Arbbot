@@ -1,0 +1,196 @@
+{
+  "label": "Round 21, pre-registered 2026-12-27 before its results. Overnight holds with 50 to 60% wins in mind: 16 settings on US100 and gold (US500 is a cross-check) = 32 trials. 2011-2018 at 0.01% a round trip plus 6% a year overnight fee: t >= 2, 55% wins, positive. If several qualify on a market, the one with the highest t among those trading in at least 80% of weeks. Then 2019 onward at the real point cost: t >= 1.65, 53% wins. Round 7 tested plain overnight holding at a fixed point cost and it failed. Cumulative trials 538. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "SPXUSD",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "XAUUSD",
+      "assumed_spread": 0.35,
+      "price_range": [
+        1000,
+        10000
+      ],
+      "session": [
+        480,
+        960
+      ],
+      "finance": 0.06
+    }
+  ],
+  "components": [
+    {
+      "name": "any_up_open",
+      "model": "overnight",
+      "when": "any",
+      "up": true,
+      "exit": "open"
+    },
+    {
+      "name": "any_up_close",
+      "model": "overnight",
+      "when": "any",
+      "up": true,
+      "exit": "close"
+    },
+    {
+      "name": "any_open",
+      "model": "overnight",
+      "when": "any",
+      "up": false,
+      "exit": "open"
+    },
+    {
+      "name": "any_close",
+      "model": "overnight",
+      "when": "any",
+      "up": false,
+      "exit": "close"
+    },
+    {
+      "name": "down_up_open",
+      "model": "overnight",
+      "when": "down",
+      "up": true,
+      "exit": "open"
+    },
+    {
+      "name": "down_up_close",
+      "model": "overnight",
+      "when": "down",
+      "up": true,
+      "exit": "close"
+    },
+    {
+      "name": "down_open",
+      "model": "overnight",
+      "when": "down",
+      "up": false,
+      "exit": "open"
+    },
+    {
+      "name": "down_close",
+      "model": "overnight",
+      "when": "down",
+      "up": false,
+      "exit": "close"
+    },
+    {
+      "name": "half_up_open",
+      "model": "overnight",
+      "when": "half",
+      "up": true,
+      "exit": "open"
+    },
+    {
+      "name": "half_up_close",
+      "model": "overnight",
+      "when": "half",
+      "up": true,
+      "exit": "close"
+    },
+    {
+      "name": "half_open",
+      "model": "overnight",
+      "when": "half",
+      "up": false,
+      "exit": "open"
+    },
+    {
+      "name": "half_close",
+      "model": "overnight",
+      "when": "half",
+      "up": false,
+      "exit": "close"
+    },
+    {
+      "name": "low30_up_open",
+      "model": "overnight",
+      "when": "low30",
+      "up": true,
+      "exit": "open"
+    },
+    {
+      "name": "low30_up_close",
+      "model": "overnight",
+      "when": "low30",
+      "up": true,
+      "exit": "close"
+    },
+    {
+      "name": "low30_open",
+      "model": "overnight",
+      "when": "low30",
+      "up": false,
+      "exit": "open"
+    },
+    {
+      "name": "low30_close",
+      "model": "overnight",
+      "when": "low30",
+      "up": false,
+      "exit": "close"
+    }
+  ],
+  "sets": {
+    "us100": [
+      "NSXUSD"
+    ],
+    "us500_check": [
+      "SPXUSD"
+    ],
+    "gold": [
+      "XAUUSD"
+    ]
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "slip": 0.5,
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/overnight21",
+  "dev_cost": 0.0001,
+  "min_win": 55,
+  "dev_fin": 0.06
+}

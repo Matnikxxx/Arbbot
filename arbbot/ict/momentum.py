@@ -143,7 +143,7 @@ def run(cfg: dict):
         for o in res.values():
             for t in o.values():
                 k = t["signal"] <= per["dev"][1]
-                t.loc[k, "ret"] = t.loc[k, "gross"] - cfg["dev_cost"]
+                t.loc[k, "ret"] = t.loc[k, "gross"] - cfg["dev_cost"] - (t.loc[k, "sold"] - t.loc[k, "bought"]).dt.days / 365 * cfg.get("dev_fin", 0)
     L = [f"# MOMENTUM\n\n{cfg['label']}\n", "| Rule | Set | Dev summary | Before costs, average % | Weeks with a trade % | Markets ahead |", "|---|---|---|---|---|---|"]
     ok = []
     for g, S in cfg["sets"].items():
@@ -289,3 +289,19 @@ def first_break(m, p, c):
             L.append((d, d, s, en, ex))
             break
     return _rows(m, p, L)
+
+
+def overnight(m, p, c):
+    """Buy at the last minute of the session, sell one minute after the next open (`exit` open) or at the last minute of the
+    next session (`exit` close). `when`: any day, a down day, or a price in the bottom half or 30% of the day's range, on
+    prices two minutes before the fill. `up` asks for a price above the 200-day average."""
+    O, C, d = p["open"], p["close"], p["days"]
+    x = pd.Series(C[:, -3])
+    hi, lo = p["high"][:, :-2].max(1), p["low"][:, :-2].min(1)
+    pos = (x.to_numpy() - lo) / np.maximum(hi - lo, 1e-9)
+    on = {"any": np.ones(len(x), bool), "down": (x < pd.Series(C[:, -1]).shift()).to_numpy(), "half": pos < 0.5, "low30": pos < 0.3}[c["when"]]
+    if c["up"]:
+        on = on & (x > pd.Series(C[:, -1]).rolling(200).mean().shift()).to_numpy()
+    j = 1 if c["exit"] == "open" else -1
+    L = [(i, i + 1, 1, O[i, -1], O[i + 1, j]) for i in range(200, len(O) - 1) if on[i] and (d[i + 1] - d[i]).days <= 5]
+    return _rows(m, p, L, m["finance"])
