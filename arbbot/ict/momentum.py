@@ -139,6 +139,11 @@ def run(cfg: dict):
     cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
     with ProcessPoolExecutor(3) as ex:
         res = dict(ex.map(_market, [(m, cfg) for m in cfg["markets"]]))
+    if "dev_cost" in cfg:                                     # today's relative cost on the old, much lower prices
+        for o in res.values():
+            for t in o.values():
+                k = t["signal"] <= per["dev"][1]
+                t.loc[k, "ret"] = t.loc[k, "gross"] - cfg["dev_cost"]
     L = [f"# MOMENTUM\n\n{cfg['label']}\n", "| Rule | Set | Dev summary | Before costs, average % | Weeks with a trade % | Markets ahead |", "|---|---|---|---|---|---|"]
     ok = []
     for g, S in cfg["sets"].items():

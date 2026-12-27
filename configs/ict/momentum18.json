@@ -1,0 +1,90 @@
+{
+  "label": "Round 18, pre-registered 2026-12-27. Changed after seeing round 17's 2011-2018 numbers: the four noise-band rules made money before costs on US100, but a fixed 1.5-point spread is 0.03 to 0.1% of the old prices and under 0.01% today. So 2011-2018 is charged 0.01% a round trip, and 2019 onward the real point cost (1.5 points plus half for slippage). Qualify: t >= 2 on 2011-2018. If several do, the one trading in the most weeks is the candidate. Pass: t >= 1.65 on US100 from 2019, which has not been read for these rules. US500 is a cross-check only. 2026 is checked last. Cumulative trials 485. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "SPXUSD",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    }
+  ],
+  "components": [
+    {
+      "name": "noise1.0",
+      "model": "noise",
+      "band": 1.0,
+      "short": true
+    },
+    {
+      "name": "noise1.0_long",
+      "model": "noise",
+      "band": 1.0,
+      "short": false
+    },
+    {
+      "name": "noise1.5",
+      "model": "noise",
+      "band": 1.5,
+      "short": true
+    },
+    {
+      "name": "noise1.5_long",
+      "model": "noise",
+      "band": 1.5,
+      "short": false
+    }
+  ],
+  "sets": {
+    "us100": [
+      "NSXUSD"
+    ],
+    "us500_check": [
+      "SPXUSD"
+    ]
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "slip": 0.5,
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/momentum18",
+  "dev_cost": 0.0001
+}
