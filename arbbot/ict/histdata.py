@@ -7,7 +7,7 @@ Assumptions and limits (see research/ICT/MARKETS.md):
 - Rows are `YYYYMMDD HHMMSS;open;high;low;close;volume`. HistData is commonly quoted as fixed EST
   (UTC-5, no DST), but for NSXUSD that is wrong: under fixed EST the 09:30 cash-open spike sat at
   10:30 NY in summer (first run, 2026-12-15). Timestamps are read as NY local time with DST, which
-  puts the spike at 09:30 in both seasons. Correction from a data check, not tuning; run_test
+  puts the spike at 09:30 in both seasons (from 2019 the clock changes on European dates, see parse). Correction from a data check, not tuning; run_test
   still reports both probes.
 - One broker feed, quote side not stated (assumed bid); no ask prices, so the spread is an
   assumed constant from the config, not a measurement. Licence terms not verified; raw files
@@ -74,9 +74,12 @@ def parse(raw_csv: bytes) -> pd.DataFrame:
                      names=["ts", "open", "high", "low", "close", "volume"])
     t = pd.to_datetime(df.pop("ts"), format="%Y%m%d %H%M%S")
     # NY local time with daylight saving: the 09:30 cash-open spike sits at 09:30 in winter and summer
-    # only under this reading (a fixed-EST reading put it at 10:30 in summer). DST-change hours are dropped.
-    t = t.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT")
-    df.index = pd.DatetimeIndex(t).tz_convert("UTC")
+    # under this reading (a fixed-EST reading put it at 10:30 in summer). DST-change hours are dropped.
+    # From 2019 the feed changes its clocks on European dates (London minus five hours): all 19 markets close one hour
+    # early in the weeks when US and European clocks differ, and none do before 2019 (checked 2026-12-27).
+    ny = t.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC")
+    ldn = (t + pd.Timedelta(hours=5)).dt.tz_localize("Europe/London", ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC")
+    df.index = pd.DatetimeIndex(ldn.where(t.dt.year >= 2019, ny))
     return df[df.index.notna()]
 
 

@@ -520,3 +520,10 @@ def test_multi_gap_models_have_no_edge_on_a_random_walk():
     for f, c in ((mu.weekend_gap, {"gap": 0.1, "stop_x": 1.5}), (mu.weekend_gap, {"gap": 0.1, "stop_x": 3.0}), (mu.open_gap, {"gap": 0.1})):
         g = f(m, panel, c, cfg, x)["gross"]
         assert len(g) > 100 and abs(g.mean()) < 3 * g.std() / len(g) ** 0.5
+
+
+def test_histdata_clock_changes_on_european_dates_from_2019():
+    from arbbot.ict import histdata
+    row = b"%s 151400;1;2;0.5;1.5;0\n"
+    ny = lambda d: histdata.parse(row % d).index[0].tz_convert("America/New_York").strftime("%H:%M")
+    assert [ny(d) for d in (b"20260312", b"20261029", b"20260605", b"20260115", b"20180315")] == ["16:14", "16:14", "15:14", "15:14", "15:14"]
