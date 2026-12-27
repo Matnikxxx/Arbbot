@@ -58,6 +58,8 @@ The ten folders:
 
 ## Saved strategies
 
+**Two dips on US100**: `29_TWO_DIPS/` (cards 25 and 27 together, half the account each; 59% wins since 2023, 2026 about flat). The same card records the failed time-of-day and trend searches.
+
 **Not a strategy, failed its test**: `28_INVERSION_GAP_VIDEOS/` (inversion gaps from seven videos and our own mixes; 34,176 parameter sets).
 
 **Index Bounce**: `27_INDEX_BOUNCE/`, configs `configs/ict/bounce22.json`, `bounce22_account.json` (US100 and US30, daily, buy-only; about 2.6 trades a week, 60% wins since 2019; passed its test, but 2026 depends on the fill; no live record).
