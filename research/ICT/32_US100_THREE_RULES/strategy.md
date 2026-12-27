@@ -49,5 +49,5 @@ Momentum produced no Hang Seng trades because the lunch break fails the session-
 ## Data fault found
 
 From 2020-06-15 to about 2023-12-03 the HistData GRXEUR (DAX) file holds prices near 3,000 while the DAX was near 12,000, probably the Euro
-Stoxx 50. Earlier rounds that used DAX over those years (`index_dip`, `index_dip_recent`, `multi14` and the round 26 scan) were not
+Stoxx 50. Earlier rounds that used DAX over those years (`index_dip`, `index_dip_recent`, `multi14`, `prop_search3` and the round 26 scan) were not
 re-run. None of the saved strategies trades DAX.
