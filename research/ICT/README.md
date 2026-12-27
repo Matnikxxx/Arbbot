@@ -62,6 +62,8 @@ The ten folders:
 
 **US100 ten-day low, and the stack of three**: `35_US100_TEN_DAY_LOW/` (73% wins with a loss of 1.6 wins; stacked with the gold flush and USDJPY four down: 141 trades since 2022, 77% wins, a gain every year).
 
+**Not a strategy**: `36_FRESH_START_SEARCH/` (gap fills, stretched forex crosses and pair ratios, 11,235 versions: nothing accepted).
+
 **Not a strategy**: `34_FAIR_LOSS_SEARCH/` (high win rate with stops of at most 1.5 targets: real and scrambled data look the same; the gold flush of card 31 is the best match on file).
 
 **High win-rate, rare setups**: `33_OVERSOLD_HIGH_WIN/` (US500 oversold: 92% wins, 91 trades since 2022; USDJPY four down: 26 trades, no loss; both picked after seeing 2022-2026).

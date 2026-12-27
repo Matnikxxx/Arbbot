@@ -1,0 +1,9 @@
+26 trades/yr, 75% wins, loss 1 wins: losing months/yr 1.4, a year with at most 2: 83%, all five years: 40%
+26 trades/yr, 75% wins, loss 1.5 wins: losing months/yr 3.0, a year with at most 2: 40%, all five years: 1%
+26 trades/yr, 75% wins, loss 2 wins: losing months/yr 3.1, a year with at most 2: 36%, all five years: 1%
+52 trades/yr, 75% wins, loss 1 wins: losing months/yr 1.1, a year with at most 2: 91%, all five years: 64%
+52 trades/yr, 75% wins, loss 1.5 wins: losing months/yr 2.5, a year with at most 2: 52%, all five years: 4%
+52 trades/yr, 75% wins, loss 2 wins: losing months/yr 3.2, a year with at most 2: 34%, all five years: 0%
+130 trades/yr, 75% wins, loss 1 wins: losing months/yr 0.4, a year with at most 2: 99%, all five years: 97%
+130 trades/yr, 75% wins, loss 1.5 wins: losing months/yr 1.5, a year with at most 2: 82%, all five years: 37%
+130 trades/yr, 75% wins, loss 2 wins: losing months/yr 2.7, a year with at most 2: 48%, all five years: 2%

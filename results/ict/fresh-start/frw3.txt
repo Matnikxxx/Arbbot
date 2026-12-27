@@ -1,0 +1,6 @@
+(0.75, 0.75) 30169 avg R -0.0202 t by random world -0.96
+(1.0, 0.5) 29903 avg R -0.0179 t by random world -1.15
+(1.0, 1.0) 25694 avg R -0.0196 t by random world -0.9
+(1.5, 0.75) 23698 avg R -0.0111 t by random world -0.75
+(1.5, 1.0) 22426 avg R -0.0128 t by random world -0.72
+(2.0, 1.0) 20839 avg R -0.0114 t by random world -0.79
