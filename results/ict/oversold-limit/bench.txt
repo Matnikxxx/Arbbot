@@ -1,0 +1,10 @@
+2011-2021 any day: trades 2488 win 66.3 avg R 0.03 | rule 73.0 0.153 | random picks as good: 0.0001 win 0.0197
+2022-2026 any day: trades 1193 win 63.0 avg R 0.024 | rule 72.9 0.174 | random picks as good: 0.0002 win 0.00865
+risk 1% a trade: by year {2022: np.float64(5.7), 2023: np.float64(2.7), 2024: np.float64(1.0), 2025: np.float64(8.3), 2026: np.float64(7.4)} worst closed drop -3.3
+   since 2011 worst -4.0 avg year 3.9
+risk 2% a trade: by year {2022: np.float64(11.6), 2023: np.float64(5.4), 2024: np.float64(1.9), 2025: np.float64(17.1), 2026: np.float64(15.3)} worst closed drop -6.5
+   since 2011 worst -7.8 avg year 7.9
+stop distance % of price {'count': 362.0, 'mean': 3.49, 'std': 1.77, 'min': 1.02, '25%': 2.32, '50%': 3.1, '75%': 4.21, 'max': 17.08}
+hold days {'count': 362.0, 'mean': 1.87, 'std': 1.57, 'min': 0.04, '25%': 0.75, '50%': 1.33, '75%': 3.02, 'max': 12.28} open together 
+months with 2+ entries {2022: 11, 2023: 4, 2024: 7, 2025: 5, 2026: 6} with any {2022: 11, 2023: 7, 2024: 7, 2025: 8, 2026: 9}
+loss in wins by year {2022: 1.17, 2023: 0.97, 2024: 1.59, 2025: 1.52, 2026: 0.58}

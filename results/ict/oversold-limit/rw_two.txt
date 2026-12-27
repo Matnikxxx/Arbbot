@@ -1,0 +1,9 @@
+candidate trades 1481 avg R 0.0125 t by world 0.72 win 0.627
+all signs now trades 2091547 avg R 0.0026 t by world 0.37 win 0.603
+all signs lim.25 trades 1661053 avg R -0.0002 t by world -0.03 win 0.601
+all signs lim.5 trades 1359275 avg R -0.0001 t by world -0.02 win 0.597
+all signs open trades 2114675 avg R -0.0024 t by world -0.38 win 0.588
+signal exit now trades 105727 avg R -0.0006 t by world -0.1 win 0.642
+signal exit lim.25 trades 85753 avg R -0.0037 t by world -0.56 win 0.631
+signal exit lim.5 trades 70435 avg R -0.0024 t by world -0.28 win 0.609
+signal exit open trades 105411 avg R -0.0038 t by world -0.89 win 0.586
