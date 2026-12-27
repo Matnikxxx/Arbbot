@@ -58,6 +58,8 @@ The ten folders:
 
 ## Saved strategies
 
+**US100 Dip**: `26_US100_DIP/`, config `configs/ict/dips15.json` (US100, daily, buy-only; passed its test, but fragile to the decision time; about 28 trades a year; no live record).
+
 **Three Down Days**: `25_THREE_DOWN_DAYS/`, configs `configs/ict/multi14.json`, `down3_check.json` (US100 and US500, daily, buy-only; passed its unseen data; about 17 trades a year; no live record).
 
 **ETF Dip**: `24_ETF_DIP/`, config `configs/ict/etf_dip2.json` (buy-only US ETFs, daily; passed its unseen 2013-2026 test; trails holding SPY; no live record).
