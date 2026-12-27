@@ -1,24 +1,29 @@
 {
-  "label": "Round 15, pre-registered 2026-12-27 before its results. The user wants more trades than card 25 gives. 10 dip rules x 2 market sets = 20 trials, on daily ETF bars standing in for US500, US100, US30 and US2000. Dev 1993-2018: t >= 2.5 (weekly sums), 60% wins, positive average; of those, the one that buys in the most weeks. Test 2019 onward read once: t >= 1.65, 60% wins, positive. 2026 reported, never used to choose. Costs 0.06% a round trip plus 6% a year overnight fee. The test years were seen under related dip rules, so they are not fresh for the idea. Cumulative trials 393. [Experimental]",
+  "label": "Round 15, re-registered 2026-12-27 before its results. The user asked for US100, US30 and gold (forex is tested beside it, spot15.json). The first version (SPY, QQQ, DIA, IWM) was cancelled and its output was not read. 10 dip rules x 4 market sets = 40 trials, on daily QQQ, DIA and GLD bars standing in for US100, US30 and gold. Dev up to 2018 (GLD from 2004): t >= 2.5 (weekly sums), 60% wins, positive average; of those, the one that buys in the most weeks. Test 2019 onward read once: t >= 1.65, 60% wins, positive. 2026 reported, never used to choose. Costs 0.06% a round trip plus 6% a year overnight fee. The test years were seen under related dip rules on US indices, so they are not fresh for the idea. Cumulative trials 433 with the forex round. [Experimental]",
   "data": {
     "source": "twelvedata"
   },
   "symbols": [
-    "SPY",
     "QQQ",
     "DIA",
-    "IWM"
+    "GLD"
   ],
   "sets": {
-    "two": [
-      "SPY",
+    "us100": [
       "QQQ"
     ],
-    "four": [
-      "SPY",
+    "us100_us30": [
+      "QQQ",
+      "DIA"
+    ],
+    "us100_gold": [
+      "QQQ",
+      "GLD"
+    ],
+    "us100_us30_gold": [
       "QQQ",
       "DIA",
-      "IWM"
+      "GLD"
     ]
   },
   "end": "2026-12-26",

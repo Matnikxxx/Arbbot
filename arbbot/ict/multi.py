@@ -218,9 +218,9 @@ def dips_run(cfg: dict):
         won, r = ed.summary(cut(tr, "test")), ed.summary(cut(tr, "y2026"))
         L += ["", f"Passed the test: {won['t'] >= 1.65 and won['win_pct'] >= 60 and won['avg_trade_pct'] > 0}. Ahead in 2026: {r['avg_trade_pct'] > 0}"]
         e = ed._index_equity(tr, {s: D[s] for s in S}, size)
-        spy = D["SPY"]["close"].reindex(e.index).ffill()
-        L += ["", "| Period | Account, equal slice each | Holding SPY |", "|---|---|---|"]
-        L += [f"| {k} | {ed.perf(e.loc[p[0]:p[1]] / e.loc[p[0]:p[1]].iloc[0])} | {ed.perf(spy.loc[p[0]:p[1]] / spy.loc[p[0]:p[1]].iloc[0])} |" for k, p in per.items()]
+        hold = (1 + pd.concat([D[s]["close"].pct_change() for s in S], axis=1).reindex(e.index).fillna(0).mean(axis=1)).cumprod()
+        L += ["", "| Period | Account, equal slice each | Holding them all in equal parts |", "|---|---|---|"]
+        L += [f"| {k} | {ed.perf(e.loc[p[0]:p[1]] / e.loc[p[0]:p[1]].iloc[0])} | {ed.perf(hold.loc[p[0]:p[1]] / hold.loc[p[0]:p[1]].iloc[0])} |" for k, p in per.items()]
         for f, nm, z in (("Y", "Year", "1994"), ("M", "Month", "2026-01"), ("W-SUN", "Week", "2026-12-07")):
             g = e.groupby(e.index.to_period(f)).last(); g = g / g.shift().fillna(1) - 1
             L += ["", f"| {nm} | Account % | Trades sold | Wins |", "|---|---|---|---|"]
@@ -245,4 +245,60 @@ def dips_run(cfg: dict):
             L.append(f"{s}: last bar {x.index[-1].date()}, buy sign on it {bool(q['up'][-1])}, open {[(str(x.index[t['i']].date()), round(100 * t['ret'], 2)) for t in ed.trades(q, c, 0.0) if t['reason'] == 'open']}")
         L += ["", "| ETF | Bought | Sold | Result % |", "|---|---|---|---|"] + [f"| {t.market} | {t.bought.date()} | {t.sold.date()} | {100 * t.ret:.2f} |" for t in tr[tr["sold"] >= "2026-11-15"].sort_values("sold").itertuples()]
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out
+
+
+def _spot(args):
+    """Every dip rule on one gold or forex market, bought and sold short, decided at 15:50 New York and filled on the next minute."""
+    import json
+    from pathlib import Path
+    from arbbot.ict import histdata
+    from arbbot.ict.run import _years
+    m, cfg = args
+    df = histdata.load(m["symbol"], _years(cfg["data"]), Path(cfg["data"]["cache"]), 0, tuple(m["price_range"]))
+    # shifting by 8h10m makes each 15:50-to-15:50 day one calendar date; Sunday evening falls in Monday
+    day = (df.index.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=8, minutes=10)).normalize()
+    b = df.groupby(day).agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), n=("open", "size"))
+    fill = b["open"].reindex(b.index + pd.Timedelta(days=1)).to_numpy()      # first price after the decision
+    b = b.assign(fill=fill)
+    b = b[(b["n"] >= 1000) & (b.index.weekday < 5) & b["fill"].notna()]
+    spread = m["assumed_spread"] if "assumed_spread" in m else json.loads(Path(cfg["fx_spreads"]).read_text())[m["symbol"]][31]
+    cost = spread * (1 + cfg["slip"]) / float(b["close"].median()) + m.get("commission", 0)
+    out = {}
+    for side in ("buy", "sell"):
+        d = b[["open", "high", "low", "close", "fill"]]
+        if side == "sell":                                    # a short is a buy of the upside-down price
+            d = (1 / d).rename(columns={"high": "low", "low": "high"})
+        d = d.assign(open=d["fill"].shift()).iloc[1:][["open", "high", "low", "close"]]
+        for v in cfg["variants"]:
+            c = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, **v}
+            t = ed._index_trades({"symbol": f"{m['symbol']} {side}", "assumed_spread": 0.0}, d, c, "close", cfg, dip_arrays(d, c))
+            out[v["name"], side] = t.assign(ret=t["ret"] - cost)
+    return m["symbol"], out
+
+
+def spot_run(cfg: dict):
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
+    per = cfg["periods"]
+    cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
+    with ProcessPoolExecutor(3) as ex:
+        res = dict(ex.map(_spot, [(m, cfg) for m in cfg["markets"]]))
+    L = [f"# SPOT DIPS\n\n{cfg['label']}\n", "| Rule | Set | Dev summary | Before costs, average % | Weeks with a trade % | Markets ahead |", "|---|---|---|---|---|---|"]
+    best = {}
+    for name, (S, sides) in cfg["sets"].items():
+        for v in cfg["variants"]:
+            t = pd.concat([res[s][v["name"], k] for s in S for k in sides], ignore_index=True)
+            q = cut(t, "dev"); s, w = ed.summary(q), ed.weeks(q, *per["dev"]); up = q.groupby("market")["ret"].sum() > 0
+            L.append(f"| {v['name']} | {name} | {s} | {100 * q['gross'].mean():.3f} | {w} | {up.sum()}/{len(up)} |")
+            if s["t"] >= cfg["min_t"] and s["win_pct"] >= 60 and s["avg_trade_pct"] > 0 and up.mean() > 0.5 and w > best.get(name, (0,))[0]:
+                best[name] = (w, v["name"], t)
+    L += ["", f"Qualified on dev: {[(k, b[1]) for k, b in best.items()]}"]
+    for k, (_, n, t) in best.items():
+        L += ["", f"## {k}: {n}", ""] + [f"- {p}: {ed.summary(cut(t, p))}, weeks {ed.weeks(cut(t, p), *per[p])}%" for p in per]
+        for f, z in (("Y", "2011"), ("M", "2026-01")):
+            g = t.groupby(t["sold"].dt.to_period(f))["ret"].agg(["count", "sum"]); L.append(f"- {({str(i): (int(r['count']), round(100 * r['sum'], 2)) for i, r in g[g.index >= z].iterrows()})}")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    print("\n".join(L))
     return out
