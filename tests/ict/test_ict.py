@@ -486,3 +486,17 @@ def test_etf_dip_has_no_edge_on_random_prices():
         r = np.array([t["ret"] for x in q for t in ed.trades(x, {"rsi": 10, "max_days": 10, **c}, 0.0)])
         assert len(r) > 700 and abs(r.mean()) < 3 * r.std() / len(r) ** 0.5
     assert ed.account_check(_etf_panel(), {"rsi": 25, "max_days": 10, "stop_atr": 3.0, "exit": "ma5", "limit_atr": 0.5}, 0.0006) > 200
+
+
+def test_index_dip_account_and_close_timing():
+    from arbbot.ict import etf_dip as ed
+    d = _etf_panel()["A"]
+    m, cfg = {"symbol": "A", "assumed_spread": 0.01}, {"slip": 0.5, "finance_long": 0.06}
+    c = {"rsi": 25, "stop_atr": 1000.0, "max_days": 10, "exit": "ma5"}
+    late = d.assign(open=d["close"].shift() * 1.0001).iloc[1:]    # a fill just after the signal, stored in the next row
+    for w, x in (("open", d), ("close", late)):
+        tr = ed._index_trades(m, x, c, w, cfg)
+        assert len(tr) > 50 and (tr["ret"] < tr["gross"]).all()
+        assert (tr["bought"] == tr["signal"]).all() if w == "close" else (tr["bought"] > tr["signal"]).all()
+        one = tr.iloc[[7]]
+        assert np.isclose(ed._index_equity(one, {"A": d}, 1.0).iloc[-1] - 1, one["ret"].iloc[0], atol=2e-3)   # compounding only

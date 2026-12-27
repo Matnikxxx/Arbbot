@@ -260,3 +260,102 @@ def run(cfg: dict):
     out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
     return out
+
+
+def _index_bars(m: dict, cfg: dict) -> dict:
+    """Two daily panels from one-minute bars. "open": full session, filled one minute after the next open.
+    "close": the session up to 10 minutes before its end, filled on the next minute; "open"[i + 1] then holds day i's fill."""
+    from pathlib import Path
+    from arbbot.ict import histdata
+    from arbbot.ict.run import _years
+    dc = {**cfg["data"], "end": m.get("end", cfg["data"]["end"])}
+    d = histdata.load(m["symbol"], _years(dc), Path(dc["cache"]), 0, tuple(m["price_range"]))
+    t = d.index.tz_convert(m["tz"])
+    s0, s1 = m["session"]
+    d = d.assign(day=t.tz_localize(None).normalize(), mm=t.hour * 60 + t.minute)
+    d = d[(d["mm"] >= s0) & (d["mm"] < s1)]
+    agg = dict(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"), n=("open", "size"))
+    a = d.groupby("day").agg(**agg)
+    a = a[a["n"] >= 0.8 * (s1 - s0)]                          # half days and gaps are skipped
+    a["open"] = d[d["mm"] > s0].groupby("day")["open"].first().reindex(a.index)
+    b = d[d["mm"] < s1 - 10].groupby("day").agg(**agg).reindex(a.index)
+    late = d[d["mm"] >= s1 - 10].groupby("day")["open"].first().reindex(a.index)
+    b["open"] = late.shift()
+    keep = b["open"].notna()
+    return {"open": a[["open", "high", "low", "close"]], "close": b.loc[keep, ["open", "high", "low", "close"]]}
+
+
+def _index_trades(m: dict, d: pd.DataFrame, c: dict, timing: str, cfg: dict, q: dict | None = None) -> pd.DataFrame:
+    rows, days = [], d.index
+    lag = 1 if timing == "close" else 0                       # the fill in row a happened on the day before it
+    for t in trades(q or arrays(d), c, 0.0):
+        if t["reason"] == "open":
+            continue
+        b, s = days[t["a"] - lag], days[t["e"] - lag]
+        gross = t["exit"] / t["entry"] - 1
+        fee = m["assumed_spread"] * (1 + cfg["slip"]) / t["entry"]
+        swap = (s - b).days / 365 * cfg["finance_long"]
+        rows.append({"market": m["symbol"], "signal": days[t["i"]], "bought": b, "sold": s, "entry": t["entry"], "exit": t["exit"], "gross": gross, "ret": gross - fee - swap})
+    return pd.DataFrame(rows, columns=["market", "signal", "bought", "sold", "entry", "exit", "gross", "ret"])
+
+
+def _index_equity(tr: pd.DataFrame, panels: dict, size: float) -> pd.Series:
+    """Compounded daily account; each position is `size` x the account, marked at session closes, costs booked at the exit."""
+    days = sorted(set().union(*[set(p.index) for p in panels.values()]))
+    r = pd.Series(0.0, index=pd.DatetimeIndex(days))
+    for t in tr.itertuples():
+        c = panels[t.market]["close"].loc[t.bought:t.sold]
+        px = np.r_[t.entry, c.to_numpy()[:-1], t.exit]        # closes from the buying day to the day before the sale, then the exit
+        step = np.diff(px) / t.entry
+        step[-1] += t.ret - t.gross
+        r.loc[c.index] += size * step
+    return (1 + r).cumprod()
+
+
+def index_run(cfg: dict):
+    from pathlib import Path
+    c, per, M = cfg["rule"], cfg["periods"], cfg["markets"]
+    bars = {m["symbol"]: _index_bars(m, cfg) for m in M}
+    cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
+    T = {(m["symbol"], w): _index_trades(m, bars[m["symbol"]][w], c, w, cfg) for m in M for w in ("open", "close")}
+    L = [f"# INDEX DIP\n\n{cfg['label']}\n", "| Market | Timing | Dev summary |", "|---|---|---|"]
+    L += [f"| {s} | {w} | {summary(cut(t, 'dev'))} |" for (s, w), t in T.items()]
+    core = [m["symbol"] for m in M if m.get("core")]
+    pooled = {w: summary(cut(pd.concat([T[s, w] for s in core]), "dev")) for w in ("open", "close")}
+    w = max(pooled, key=lambda k: pooled[k]["t"])
+    use = core + [m["symbol"] for m in M if not m.get("core") and (z := summary(cut(T[m["symbol"], w], "dev")))["t"] >= cfg["min_t"] and z["avg_trade_pct"] > 0]
+    L += ["", f"Core pooled on dev: {pooled}", f"Chosen on dev: timing {w}, markets {use}", "", "| Set | Period | Summary | Before costs, average % | Weeks with a buy % | Account, 100% a position | Account, 50% a position |", "|---|---|---|---|---|---|---|"]
+    panel = {s: bars[s]["open"] for s in use}
+    for nm, S in (("chosen", use), *((s, [s]) for s in use)):
+        tr = pd.concat([T[s, w] for s in S])
+        for k, p in per.items():
+            q = cut(tr, k)
+            e = [perf(_index_equity(q, {s: panel[s].loc[p[0]:p[1]] for s in S}, z)) for z in (1.0, 0.5)]
+            L.append(f"| {nm} | {k} | {summary(q)} | {100 * q['gross'].mean():.3f} | {weeks(q, *p)} | {e[0]} | {e[1]} |")
+    tr = pd.concat([T[s, w] for s in use]).sort_values("sold")
+    s, r = summary(cut(tr, "test")), summary(cut(tr, "y2026"))
+    L += ["", f"Passed the test: {s['t'] >= cfg['confirm_t'] and s['win_pct'] >= 60 and s['avg_trade_pct'] > 0}. Ahead in 2026: {r['avg_trade_pct'] > 0}"]
+    e = _index_equity(tr, panel, 1.0)
+    for f, nm in (("Y", "Year"), ("M", "Month")):
+        g = e.groupby(e.index.to_period(f)).last(); g = g / g.shift().fillna(1) - 1
+        L += ["", f"| {nm} | Account %, 100% a position | Trades sold | Wins |", "|---|---|---|---|"]
+        for k, v in g[g.index >= ("2011" if f == "Y" else "2026-01")].items():
+            q = tr[tr["sold"].dt.to_period(f) == k]; L.append(f"| {k} | {100 * v:.2f} | {len(q)} | {int((q['ret'] > 0).sum())} |")
+    p = per["test"]; rng = np.random.default_rng(1); null = []
+    qs = {}
+    for m in M:
+        if m["symbol"] in use:
+            d = bars[m["symbol"]][w]; q = arrays(d); on = q["up"] & (d.index >= p[0]) & (d.index <= p[1])
+            qs[m["symbol"]] = (m, d, q, on, (on & (q["rsi"] < c["rsi"])).sum() / on.sum())
+    for _ in range(200):
+        z = pd.concat([_index_trades(m, d, c, w, cfg, {**q, "up": on, "rsi": np.where(rng.random(len(on)) < f, 0.0, 100.0)}) for m, d, q, on, f in qs.values()])
+        null.append(z["ret"].mean())
+    L += ["", f"Random buy days in the same uptrends, 200 tries: average {100 * np.mean(null):.3f}% a trade, best {100 * np.max(null):.3f}%; the rule {s['avg_trade_pct']}%"]
+    wm = e.loc[p[0]:p[1]]; wm = wm.groupby(wm.index.to_period("M")).last().pct_change().dropna().to_numpy()
+    boot = np.sort([np.prod(1 + rng.choice(wm, 12)) - 1 for _ in range(10000)])
+    L.append(f"Twelve months ahead (100% a position), resampled test months: 1 in 10 below {100 * boot[1000]:.1f}%, middle {100 * boot[5000]:.1f}%, 1 in 10 above {100 * boot[9000]:.1f}%, losing year {100 * (boot < 0).mean():.0f}%")
+    L.append(f"Data end: {({s: str(bars[s]['open'].index[-1].date()) for s in use})}")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return out

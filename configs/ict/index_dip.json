@@ -1,0 +1,158 @@
+{
+  "label": "Round 12, pre-registered 2026-12-27 before its results. User wants forex or indices, not ETFs. The ETF Dip rule (card 24) unchanged on index one-minute bars with CFD costs: assumed spread, half a spread of slippage, 6% a year overnight financing. Two timings: one minute after the next open, or 10 minutes before the close. Timing chosen on 2011-2018 for US100 and US500 together (higher t); a non-US index joins only if on 2011-2018 its average is positive with t >= 1.65. Test 2019-01 onward, passed with t >= 1.65, 60% wins and a positive average. 2026 is reported, not used to choose. US100 and US500 were seen in round 11's cross-check with the open timing (positive), and the test years are not fresh for the dip idea. Cumulative trials 350. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "tz": "America/New_York",
+      "session": [
+        570,
+        960
+      ],
+      "core": true
+    },
+    {
+      "symbol": "SPXUSD",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "tz": "America/New_York",
+      "session": [
+        570,
+        960
+      ],
+      "core": true
+    },
+    {
+      "symbol": "GRXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        3000,
+        60000
+      ],
+      "tz": "Europe/Berlin",
+      "session": [
+        540,
+        1050
+      ]
+    },
+    {
+      "symbol": "UKXGBP",
+      "assumed_spread": 1.5,
+      "price_range": [
+        3000,
+        20000
+      ],
+      "tz": "Europe/London",
+      "session": [
+        480,
+        990
+      ]
+    },
+    {
+      "symbol": "JPXJPY",
+      "assumed_spread": 10,
+      "price_range": [
+        5000,
+        90000
+      ],
+      "tz": "Asia/Tokyo",
+      "session": [
+        540,
+        900
+      ]
+    },
+    {
+      "symbol": "FRXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        2000,
+        15000
+      ],
+      "tz": "Europe/Paris",
+      "session": [
+        540,
+        1050
+      ]
+    },
+    {
+      "symbol": "ETXEUR",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1500,
+        12000
+      ],
+      "tz": "Europe/Berlin",
+      "session": [
+        540,
+        1050
+      ],
+      "end": "2019-12-31"
+    },
+    {
+      "symbol": "AUXAUD",
+      "assumed_spread": 2.0,
+      "price_range": [
+        3000,
+        15000
+      ],
+      "tz": "Australia/Sydney",
+      "session": [
+        600,
+        960
+      ]
+    },
+    {
+      "symbol": "HKXHKD",
+      "assumed_spread": 10,
+      "price_range": [
+        10000,
+        50000
+      ],
+      "tz": "Asia/Hong_Kong",
+      "session": [
+        570,
+        960
+      ]
+    }
+  ],
+  "rule": {
+    "name": "rsi25_open_nostop_ma5",
+    "rsi": 25,
+    "limit_atr": 0,
+    "stop_atr": 1000.0,
+    "exit": "ma5",
+    "max_days": 10
+  },
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "min_t": 1.65,
+  "confirm_t": 1.65,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/index12-dip"
+}
