@@ -1,0 +1,40 @@
+{
+  "label": "Round 19, pre-registered 2026-12-27 before its results. The noise-band rule (band 1.0, chosen as the busiest that qualified in round 18; its own test t of 1.51 missed 1.65) together with a saved dip rule on US100. Card 25 or card 26 is chosen on 2011-2018 only (higher weekly t of the pair). Pass: t >= 2 from 2019. The parts' 2019-2026 results, 2026 included, had been seen separately, so this is not a fresh test. Cumulative trials 487. [Experimental]",
+  "market": {
+    "symbol": "NSXUSD",
+    "assumed_spread": 1.5,
+    "price_range": [
+      1000,
+      60000
+    ],
+    "session": [
+      570,
+      960
+    ],
+    "finance": 0.06
+  },
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "dev_cost": 0.0001,
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/combo19"
+}

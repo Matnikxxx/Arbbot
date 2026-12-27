@@ -162,3 +162,96 @@ def run(cfg: dict):
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
     print("\n".join(L))
     return out
+
+
+def _down3(m, bars, mode):
+    """The saved dip rules on US100: card 25 (three lower closes, 15:50) or card 26 (three signs, next open)."""
+    from arbbot.ict import multi
+    c = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, "exit": "ma5"}
+    cfg = {"slip": 0.5, "finance_long": 0.06}
+    if mode == "card25":
+        return ed._index_trades(m, bars["close"], c, "close", cfg, multi.signal_arrays(bars["close"], "down3"))
+    c |= {"signs": ["down3", "weak", "monday"], "need": 1, "trend": True}
+    return ed._index_trades(m, bars["open"], c, "open", cfg, multi.dip_arrays(bars["open"], c))
+
+
+def daily_returns(noise_t, dip_t, bars, z=(1.0, 1.0)):
+    """Account return per day: the intraday rule plus the dip rule marked to market, `z` times the account in each."""
+    days = bars["open"].index
+    e = ed._index_equity(dip_t, {dip_t["market"].iloc[0]: bars["open"]}, z[1])
+    r = e.pct_change().fillna(e.iloc[0] - 1)
+    n = noise_t.groupby("sold")["ret"].sum() * z[0]
+    return r.reindex(r.index.union(n.index)).fillna(0).add(n, fill_value=0)
+
+
+def combo(cfg: dict):
+    from pathlib import Path
+    from arbbot.ict import histdata
+    from arbbot.ict.run import _years
+    m, per = cfg["market"], cfg["periods"]
+    df = histdata.load(m["symbol"], _years(cfg["data"]), Path(cfg["data"]["cache"]), 0, tuple(m["price_range"]))
+    p = panel(df, 570, 960)
+    n = noise({**m, "cost_abs": m["assumed_spread"] * 1.5, "cost_frac": 0}, p, {"band": 1.0, "short": True})
+    k = n["signal"] <= per["dev"][1]
+    n.loc[k, "ret"] = n.loc[k, "gross"] - cfg["dev_cost"]
+    bars = ed._index_bars({"tz": "America/New_York", **m}, cfg)
+    dip = {c: _down3(m, bars, c) for c in ("card25", "card26")}
+    R = {c: daily_returns(n, d, bars) for c, d in dip.items()}
+    wk = lambda r: r.groupby(r.index.to_period("W")).sum()
+    t = lambda r: float(wk(r).mean() / wk(r).std() * len(wk(r)) ** 0.5)
+    dev = {c: t(r.loc[per["dev"][0]:per["dev"][1]]) for c, r in R.items()}
+    best = max(dev, key=dev.get)
+    L = [f"# MOMENTUM PLUS DIPS\n\n{cfg['label']}\n", f"Dev t of the pair: {dev}; chosen {best}", "", "| Part | Period | t | Account, 100% in each | Account, 50% in each | Weeks with a trade % |", "|---|---|---|---|---|---|"]
+    zero = dip[best].iloc[:0]
+    d50 = daily_returns(n, dip[best], bars, (0.5, 0.5))
+    all_t = pd.concat([n[["signal", "bought", "sold", "ret"]], dip[best][["signal", "bought", "sold", "ret"]]])
+    seen = set(p["days"].to_period("W"))
+    for k, (a, b) in per.items():
+        r, h = R[best].loc[a:b], d50.loc[a:b]
+        q = all_t[(all_t["bought"] >= a) & (all_t["bought"] <= b)]
+        w = {x for x in seen if pd.Timestamp(a) <= x.start_time and x.end_time <= pd.Timestamp(b) + pd.Timedelta(days=7)}
+        L.append(f"| both | {k} | {t(r):.2f} | {ed.perf((1 + r).cumprod())} | {ed.perf((1 + h).cumprod())} | {100 * len(w & set(q['bought'].dt.to_period('W'))) / len(w):.0f} |")
+    x = pd.concat([n.groupby("sold")["ret"].sum().rename("n"), daily_returns(n.iloc[:0], dip[best], bars).rename("d")], axis=1).fillna(0)
+    L.append(f"\nCorrelation of weekly results between the two parts: {wk(x['n']).corr(wk(x['d'])):.2f}")
+    for f, z in (("Y", "2011"), ("M", "2026-01")):
+        g = pd.DataFrame({"100": R[best], "50": d50}).groupby(R[best].index.to_period(f)).apply(lambda v: (1 + v).prod() - 1)
+        L += ["", "| Period | 100% in each | 50% in each |", "|---|---|---|"] + [f"| {i} | {100 * v['100']:.1f} | {100 * v['50']:.1f} |" for i, v in g[g.index >= z].iterrows()]
+    w = R[best].loc[per["test"][0]:per["test"][1]]; w = w.groupby(w.index.to_period("M")).sum().to_numpy(); rng = np.random.default_rng(1)
+    b = np.sort([np.prod(1 + rng.choice(w, 12)) - 1 for _ in range(10000)])
+    L.append(f"\nTwelve months ahead at 100% in each: 1 in 10 below {100 * b[1000]:.1f}%, middle {100 * b[5000]:.1f}%, 1 in 10 above {100 * b[9000]:.1f}%, losing year {100 * (b < 0).mean():.0f}%, a year of 10% or more {100 * (b >= .1).mean():.0f}%")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    print("\n".join(L))
+    return out
+
+
+def vendor(cfg: dict):
+    """The frozen noise rule on Twelve Data one-minute ETF bars (QQQ for US100, DIA for US30)."""
+    from pathlib import Path
+    from arbbot.twelvedata import TwelveDataError, fetch_prices
+    L = [f"# MOMENTUM ON ETF MINUTES\n\n{cfg['label']}\n"]
+    for m in cfg["markets"]:
+        parts = []
+        for a, b in m["ranges"]:
+            for s in pd.date_range(a, b, freq="14D"):         # at most 11 sessions, so one page of 5,000 bars
+                e = min(s + pd.Timedelta(days=14), pd.Timestamp(b))
+                if s >= e:
+                    continue
+                try:
+                    parts.append(fetch_prices(m["symbol"], str(s.date()), str(e.date()), interval="1min", adjust="splits", timezone="America/New_York"))
+                except TwelveDataError as err:
+                    if "no data" not in str(err).lower():
+                        raise
+                    L.append(f"{m['symbol']} {s.date()}: no data")
+        d = pd.concat(parts).sort_index(); d = d[~d.index.duplicated()]
+        d.index = pd.DatetimeIndex(d.index).tz_localize("America/New_York").tz_convert("UTC")
+        p = panel(d, 570, 960)
+        t = noise({"symbol": m["symbol"], "cost_abs": 0.0, "cost_frac": cfg["cost"]}, p, {"band": 1.0, "short": True})
+        L += ["", f"## {m['symbol']}: {len(p['days'])} full days, {p['days'][0].date()} to {p['days'][-1].date()}", "", f"All: {ed.summary(t)}, before costs {100 * t['gross'].mean():.3f}% a trade"]
+        for f, z in (("Y", "2011"), ("M", "2026-01"), ("W", "2026-11-09")):
+            g = t.groupby(t["sold"].dt.to_period(f))["ret"].agg(["count", "sum", lambda v: (v > 0).sum()])
+            L += ["", f"| {f} | Trades | Sum % | Wins |", "|---|---|---|---|"] + [f"| {i} | {int(r.iloc[0])} | {100 * r.iloc[1]:.2f} | {int(r.iloc[2])} |" for i, r in g[g.index >= pd.Period(z, f)].iterrows()]
+        weeks = set(p["days"].to_period("W")); L.append(f"\nWeeks with a trade: {len(weeks & set(t['bought'].dt.to_period('W')))} of {len(weeks)}")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out

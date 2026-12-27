@@ -1,0 +1,32 @@
+{
+  "label": "Round 18 follow-up, pre-registered 2026-12-27: the frozen noise-band rule (band 1.0, long and short) on ETF one-minute bars. QQQ covers what HistData lacks (2023 gap) and all of 2026; DIA (US30) is a market the rule has never been run on. DIA counts as support if its average after costs is positive with t >= 1.65. Cost 0.015% a round trip. Cumulative trials 488. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "cost": 0.00015,
+  "markets": [
+    {
+      "symbol": "QQQ",
+      "ranges": [
+        [
+          "2023-01-02",
+          "2023-08-31"
+        ],
+        [
+          "2025-12-01",
+          "2026-12-26"
+        ]
+      ]
+    },
+    {
+      "symbol": "DIA",
+      "ranges": [
+        [
+          "2020-01-02",
+          "2026-12-26"
+        ]
+      ]
+    }
+  ],
+  "out": "results/ict/momentum18-etf"
+}
