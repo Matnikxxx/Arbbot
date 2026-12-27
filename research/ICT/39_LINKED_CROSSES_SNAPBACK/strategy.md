@@ -1,4 +1,4 @@
-# 39. AUDCAD, NZDCAD and EURGBP snap-back [Experimental]: candidate 2 of 5, replaces card 38
+# 39. AUDCAD, NZDCAD and EURGBP snap-back [Experimental]: number 2 of 5, accepted by the user 2026-12-27, replaces card 38
 
 2026-12-27. The user found card 38's returns too low and asked for at least 5% every year. Same data, costs and definitions as card 38.
 Scripts and output: `results/ict/commodity-cross-fade` (`five.py`, `ver5`, `pair13`).

@@ -66,7 +66,7 @@ The ten folders:
 
 **AUDCAD and NZDCAD snap-back**: `38_AUDCAD_NZDCAD_SNAPBACK/` (86% wins since 2022, a loss of 2.6 wins, about 15 trades a year, all five years up; returns too low for the user, replaced by card 39).
 
-**AUDCAD, NZDCAD and EURGBP snap-back**: `39_LINKED_CROSSES_SNAPBACK/` (83% wins since 2022, a loss of 3.1 wins, about 45 trades a year, 6 to 15% a year at 2% risk; candidate 2 of 5).
+**AUDCAD, NZDCAD and EURGBP snap-back**: `39_LINKED_CROSSES_SNAPBACK/` (83% wins since 2022, a loss of 3.1 wins, about 45 trades a year, 6 to 15% a year at 2% risk; number 2 of 5, accepted by the user).
 
 **Not a strategy**: `36_FRESH_START_SEARCH/` (gap fills, stretched forex crosses and pair ratios, 11,235 versions: nothing accepted).
 
