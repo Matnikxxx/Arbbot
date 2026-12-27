@@ -1,0 +1,35 @@
+base                       old n  251 win 91.6 avg +0.096 t +4.77 loss 3.5 up 11/11
+2 signs                    old n  423 win 87.0 avg +0.054 t +3.11 loss 4.0 up 10/11
+4 signs                    old n  152 win 92.8 avg +0.102 t +4.28 loss 3.8 up 10/11
+no limit                   old n  319 win 87.8 avg +0.065 t +3.30 loss 3.7 up 11/11
+limit .15                  old n  270 win 89.3 avg +0.071 t +3.55 loss 4.0 up 10/11
+limit .4                   old n  183 win 90.2 avg +0.083 t +3.74 loss 3.7 up 10/11
+limit .5                   old n  155 win 91.0 avg +0.080 t +3.27 loss 4.3 up 11/11
+stop 2                     old n  252 win 88.5 avg +0.099 t +3.35 loss 4.0 up 10/11
+stop 2.5                   old n  252 win 90.5 avg +0.092 t +3.63 loss 4.3 up 10/11
+stop 4                     old n  251 win 91.6 avg +0.074 t +5.19 loss 3.3 up 11/11
+target .35                 old n  255 win 93.7 avg +0.058 t +3.70 loss 6.2 up 11/11
+target .75                 old n  229 win 82.5 avg +0.099 t +3.36 loss 2.3 up 11/11
+target 1                   old n  198 win 75.3 avg +0.102 t +2.73 loss 1.7 up 11/11
+5 days                     old n  253 win 83.4 avg +0.063 t +3.55 loss 2.5 up 11/11
+7 days                     old n  251 win 86.9 avg +0.077 t +4.29 loss 2.9 up 11/11
+15 days                    old n  247 win 93.5 avg +0.087 t +3.89 loss 5.7 up 11/11
+below 150-day              old n  235 win 91.5 avg +0.098 t +4.97 loss 3.3 up 11/11
+below 100-day              old n  200 win 92.5 avg +0.096 t +4.37 loss 4.1 up 10/11
+above 200-day              old n  492 win 76.8 avg -0.047 t -2.16 loss 4.6 up 1/11
+any trend                  old n  741 win 81.8 avg +0.001 t +0.07 loss 4.5 up 6/11
+cost x2                    old n  251 win 91.6 avg +0.088 t +4.52 loss 3.8 up 11/11
+cost x3                    old n  251 win 91.6 avg +0.080 t +4.25 loss 4.0 up 11/11
+financing 5%               old n  251 win 91.6 avg +0.085 t +4.35 loss 4.0 up 11/11
+mirror: sells              old n  268 win 84.0 avg +0.022 t +0.98 loss 4.3 up 6/11
+any day below 200-day      old n 2662 win 82.6 avg +0.008 t +0.61 loss 4.5 up 6/11
+EURNZD                     old n   83 win 91.6 avg +0.096 t +3.21 loss 3.4 up 11/11
+GBPNZD                     old n   78 win 91.0 avg +0.090 t +2.51 loss 3.6 up 10/11
+NZDCHF                     old n   90 win 92.2 avg +0.102 t +3.27 loss 3.5 up 8/11
+EURAUD same rule           old n   75 win 81.3 avg +0.010 t +0.29 loss 4.0 up 6/11
+GBPAUD same rule           old n   70 win 85.7 avg +0.006 t +0.14 loss 5.7 up 6/11
+EURCAD same rule           old n   89 win 69.7 avg -0.094 t -2.30 loss 4.4 up 2/11
+GBPCAD same rule           old n   79 win 83.5 avg +0.010 t +0.25 loss 4.7 up 5/11
+AUDCHF same rule           old n  110 win 79.1 avg -0.014 t -0.44 loss 4.2 up 6/11
+CADCHF same rule           old n   97 win 80.4 avg -0.053 t -1.29 loss 5.9 up 4/11
+NZDUSD same rule           old n   89 win 80.9 avg -0.005 t -0.13 loss 4.4 up 6/11

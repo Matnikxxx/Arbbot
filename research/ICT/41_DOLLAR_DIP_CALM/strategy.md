@@ -71,6 +71,8 @@ with the other three: 0.08, -0.03, -0.14.
 
 ## Limits
 
+- **Failed a clean test on 2001-2010 prices (2026-12-27, card 43)**: 157 trades, 79.0% wins, -0.031R, down in six of ten years. Trading it is not
+  supported by this evidence.
 - **It is a bet on a strong dollar.** The mirror rule, selling the dollar after a rise, lost in both periods (-0.04R and -0.10R). The dollar rose
   against both currencies over most of 2011 to 2026. A long dollar fall would hurt this rule.
 - USDJPY and AUDUSD were picked from six dollar pairs. The same rule on EURUSD, GBPUSD, USDCAD and USDCHF gave -0.07 to +0.04R.

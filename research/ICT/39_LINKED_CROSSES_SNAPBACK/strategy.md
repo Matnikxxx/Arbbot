@@ -52,6 +52,8 @@ At 2% a trade each, 2022 to 2026: +21.6, +12.0, +17.0, +24.2, +22.4%; 60 to 103 
 
 ## Limits
 
+- **Clean test on 2003-2010 prices (2026-12-27, card 43)**: 203 trades, 79.3% wins, +0.036R, t 0.87. A gain, but about half as large as since 2011, and not
+  significant.
 - The 5% floor was a search target read on 2022-2026: two of 3,351 versions that had passed on old data met it (none of 1,117 shuffled ones),
   and EURGBP was added in that search. Before 2022, five of 11 years made 2.5R (about 5%) and two lost. A year under 5%, or a losing year,
   should be expected.

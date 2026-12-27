@@ -1,0 +1,19 @@
+AUDCADold suspect days 2 ['2008-10-08', '2008-10-24']
+NZDCADold suspect days 1 ['2008-10-08']
+EURGBPold suspect days 1 ['2004-03-26']
+USDJPYold suspect days 1 ['2008-10-24']
+AUDUSDold suspect days 5 ['2004-11-24', '2005-11-21', '2008-10-10', '2008-10-27', '2008-10-28']
+card 39
+all trades             n  203 win 79.3 avg +0.036 t +0.87 worst -1.55
+any day                n 2611 win 75.8 avg -0.016 t -1.47 worst -1.76
+without suspect days   n  202 win 79.7 avg +0.041 t +0.96 worst -1.55
+any day, without       n 2567 win 75.8 avg -0.016 t -1.46 worst -1.76
+any day, R above -2    n 2567 win 75.8 avg -0.016 t -1.46 worst -1.76
+  random days as good: avg 0.0534 win 0.0629 random avg -0.026 win 74.8
+card 41
+all trades             n  157 win 79.0 avg -0.031 t -0.96 worst -1.26
+any day                n 1688 win 76.3 avg -1.315 t -1.04 worst -2131.14
+without suspect days   n  156 win 78.8 avg -0.033 t -1.00 worst -1.26
+any day, without       n 1659 win 76.2 avg -0.055 t -2.96 worst -1.66
+any day, R above -2    n 1659 win 76.2 avg -0.055 t -2.96 worst -1.66
+  random days as good: avg 0.2663 win 0.2307 random avg -0.057 win 76.0
