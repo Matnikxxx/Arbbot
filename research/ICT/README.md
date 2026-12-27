@@ -58,6 +58,8 @@ The ten folders:
 
 ## Saved strategies
 
+**Not a strategy**: `30_MIX_AND_LEARNING_SEARCH/` (momentum plus dips, a yearly re-trained model, month-end).
+
 **Two dips on US100**: `29_TWO_DIPS/` (cards 25 and 27 together, half the account each; 59% wins since 2023, 2026 about flat). The same card records the failed time-of-day and trend searches.
 
 **Not a strategy, failed its test**: `28_INVERSION_GAP_VIDEOS/` (inversion gaps from seven videos and our own mixes; 34,176 parameter sets).

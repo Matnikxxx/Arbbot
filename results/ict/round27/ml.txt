@@ -1,0 +1,16 @@
+fx day ridge  | n 7532 win 48 sh -0.7 losing 55 | n 3315 win 48 sh -0.13 losing 23 | n 941 win 42 sh -3.0 losing 7
+fx day gb  | n 7382 win 48 sh -0.93 losing 63 | n 3108 win 49 sh -0.33 losing 25 | n 811 win 46 sh -2.08 losing 9
+fx 24h ridge  | n 8056 win 47 sh -1.93 losing 66 | n 3271 win 49 sh -0.14 losing 22 | n 784 win 48 sh -0.6 losing 6
+fx 24h gb  | n 7798 win 49 sh -0.95 losing 56 | n 3037 win 48 sh -0.38 losing 27 | n 801 win 47 sh -1.89 losing 8
+gold day ridge  | n 724 win 47 sh -0.49 losing 45 | n 306 win 46 sh -0.56 losing 31 | n 53 win 49 sh -1.11 losing 8
+gold day gb  | n 589 win 47 sh -0.66 losing 51 | n 283 win 51 sh 0.44 losing 20 | n 65 win 46 sh -1.61 losing 8
+gold 24h ridge  | n 614 win 44 sh -1.08 losing 59 | n 445 win 56 sh 1.15 losing 17 | n 99 win 48 sh -0.24 losing 4
+gold 24h gb  | n 582 win 47 sh -0.39 losing 47 | n 245 win 54 sh 0.94 losing 19 | n 70 win 50 sh -0.58 losing 5
+us100 day ridge  | n 796 win 51 sh 0.27 losing 41 | n 220 win 56 sh 0.74 losing 14 | n 41 win 49 sh -0.39 losing 4
+us100 day gb  | n 652 win 50 sh 0.14 losing 43 | n 220 win 52 sh 0.33 losing 18 | n 40 win 62 sh 2.7 losing 4
+us100 24h ridge  | n 769 win 53 sh -0.0 losing 41 | n 255 win 49 sh -0.1 losing 22 | n 58 win 45 sh -0.67 losing 5
+us100 24h gb  | n 645 win 52 sh 0.22 losing 47 | n 245 win 49 sh -0.14 losing 21 | n 51 win 53 sh 0.91 losing 3
+gold_us100 day ridge  | n 1278 win 50 sh -0.11 losing 55 | n 476 win 50 sh 0.18 losing 24 | n 124 win 46 sh 0.16 losing 7
+gold_us100 day gb  | n 1172 win 51 sh -0.03 losing 47 | n 617 win 50 sh 0.54 losing 25 | n 106 win 48 sh -0.05 losing 7
+gold_us100 24h ridge  | n 1304 win 49 sh -0.58 losing 53 | n 816 win 53 sh 0.48 losing 26 | n 175 win 47 sh -0.4 losing 6
+gold_us100 24h gb  | n 1159 win 48 sh -0.25 losing 53 | n 545 win 49 sh 0.11 losing 26 | n 126 win 55 sh 0.75 losing 5

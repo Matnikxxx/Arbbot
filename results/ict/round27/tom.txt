@@ -1,0 +1,13 @@
+        bounce  down3  noise1.0  noise1.0_long  noise1.5  noise1.5_long  first_0.25_0.25  first_0.25_0.5  first_0.5_0.5  first_eod
+bounce    1.00   0.23     -0.03           0.05      0.00          -0.00             0.05            0.09          -0.01       0.01
+down3     0.23   1.00      0.33          -0.05      0.35           0.02             0.39            0.38           0.27       0.16
+{'bounce': 0.27, 'down3': 0.42, 'noise1.0': 0.44, 'noise1.0_long': 0.92, 'noise1.5': 0.56, 'noise1.5_long': 1.21, 'first_0.25_0.25': 0.72, 'first_0.25_0.5': 0.58, 'first_0.5_0.5': 0.5, 'first_eod': 0.35}
+2012 t 0.64 tom n 132 win 52 weekswon 52 | yr 0.7 dd -10.6 sh 0.23 losing [5, 3, 7, 9, 8, 6, 7, 4, 3, 6, 5]
+   +dips n 990 win 62 weekswon 66 | yr 5.8 dd -8.7 sh 0.83 losing [2, 3, 4, 4, 7, 4, 5, 2, 2, 3, 6]
+   +dips+noise1.0 n 3513 win 45 weekswon 61 | yr 8.6 dd -14.5 sh 1.06 losing [2, 2, 2, 5, 8, 5, 3, 2, 3, 3, 4]
+2023 t 0.45 tom n 46 win 59 weekswon 57 | yr 0.7 dd -5.1 sh 0.22 losing [7, 3, 6, 4]
+   +dips n 358 win 60 weekswon 63 | yr 7.8 dd -6.4 sh 1.51 losing [2, 4, 4, 4]
+   +dips+noise1.0 n 1122 win 47 weekswon 59 | yr 10.9 dd -6.0 sh 1.88 losing [3, 3, 4, 6]
+2026 t 0.72 tom n 10 win 60 weekswon 64 | yr 2.9 dd -1.8 sh 0.8 losing [4]
+   +dips n 85 win 51 weekswon 63 | yr 3.7 dd -3.6 sh 0.6 losing [4]
+   +dips+noise1.0 n 290 win 42 weekswon 60 | yr 6.7 dd -3.0 sh 1.14 losing [6]
