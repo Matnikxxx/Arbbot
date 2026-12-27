@@ -240,7 +240,8 @@ def vendor(cfg: dict):
                 try:
                     parts.append(fetch_prices(m["symbol"], str(s.date()), str(e.date()), interval="1min", adjust="splits", timezone="America/New_York"))
                 except TwelveDataError as err:
-                    if "no data" not in str(err).lower():
+                    # the vendor answers 400 before its one-minute history starts; after that an error is an error
+                    if parts or not any(k in str(err).lower() for k in ("no data", "400")):
                         raise
                     L.append(f"{m['symbol']} {s.date()}: no data")
         d = pd.concat(parts).sort_index(); d = d[~d.index.duplicated()]
