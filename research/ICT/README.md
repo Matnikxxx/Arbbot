@@ -60,6 +60,8 @@ The ten folders:
 
 **Not a strategy**: `30_MIX_AND_LEARNING_SEARCH/` (momentum plus dips, a yearly re-trained model, month-end).
 
+**Weekly flush, and the four-part account**: `31_WEEKLY_FLUSH/` (gold and US100 flush buys plus the two dip rules; 61% wins, 1.9 trades a week since 2023; assembled after seeing the results). The same card records the failed every-candle pattern search.
+
 **Two dips on US100**: `29_TWO_DIPS/` (cards 25 and 27 together, half the account each; 59% wins since 2023, 2026 about flat). The same card records the failed time-of-day and trend searches.
 
 **Not a strategy, failed its test**: `28_INVERSION_GAP_VIDEOS/` (inversion gaps from seven videos and our own mixes; 34,176 parameter sets).

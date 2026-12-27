@@ -1,0 +1,40 @@
+AUDUSD: REAL best t 6.7, kept 3443, top50 old avg +0.217 new avg -0.045 new win 48% profitable 32% | LUCK best t 7.3, kept 3237, top50 old avg +0.252 new avg -0.024 new win 50% profitable 36% | 
+EURUSD: REAL best t 6.9, kept 3079, top50 old avg +0.226 new avg -0.092 new win 46% profitable 26% | LUCK best t 5.7, kept 3000, top50 old avg +0.225 new avg -0.012 new win 50% profitable 44% | 
+GBPUSD: REAL best t 6.2, kept 3279, top50 old avg +0.204 new avg -0.131 new win 43% profitable 20% | LUCK best t 6.8, kept 2936, top50 old avg +0.243 new avg -0.070 new win 46% profitable 38% | 
+NSXUSD: REAL best t 9.6, kept 3722, top50 old avg +0.170 new avg -0.009 new win 52% profitable 48% | LUCK best t 7.8, kept 3556, top50 old avg +0.198 new avg -0.020 new win 51% profitable 48% | 
+SPXUSD: REAL best t 8.0, kept 3696, top50 old avg +0.190 new avg -0.034 new win 48% profitable 32% | LUCK best t 8.5, kept 3538, top50 old avg +0.229 new avg -0.040 new win 49% profitable 48% | 
+USDJPY: REAL best t 6.6, kept 3204, top50 old avg +0.232 new avg -0.066 new win 46% profitable 28% | LUCK best t 7.7, kept 2931, top50 old avg +0.199 new avg -0.025 new win 49% profitable 48% | 
+XAUUSD: REAL best t 10.8, kept 3581, top50 old avg +0.106 new avg -0.043 new win 48% profitable 8% | LUCK best t 7.9, kept 3583, top50 old avg +0.248 new avg -0.006 new win 48% profitable 42% | 
+
+above the best scrambled t: 104 new avg -0.037 profitable 30
+     p    trigger  mode exit                                              facts     n   avg      t   win    h1    h2  n_t  avg_t  win_t
+XAUUSD tap_5m_gap    -1    c      4h_structure_up|D_close_top|PD_high_untouched  5070 0.114 10.844 0.562 0.108 0.121 1409 -0.037  0.485
+XAUUSD tap_5m_gap    -1    c        4h_structure_up|D_premium|PD_high_untouched  7921 0.086 10.128 0.554 0.087 0.084 1716 -0.060  0.470
+XAUUSD tap_5m_gap    -1    c             4h_premium|D_premium|PD_high_untouched  5837 0.096  9.682 0.555 0.094 0.099 1242 -0.052  0.461
+XAUUSD    ifvg_5m    -1    c      4h_structure_up|D_close_top|PD_high_untouched  3940 0.114  9.575 0.559 0.118 0.110 1180 -0.034  0.482
+NSXUSD tap_5m_gap     1    c                 4h_trend_up|D_discount|high_of_day  1609 0.176  9.556 0.622 0.169 0.183  430  0.065  0.574
+NSXUSD tap_5m_gap     1    c                    4h_trend_up|D_narrow|D_trend_dn  1327 0.176  9.477 0.628 0.149 0.217  280  0.056  0.536
+XAUUSD tap_5m_gap    -1    c      1h_structure_up|D_close_top|PD_high_untouched  4156 0.109  9.383 0.549 0.146 0.070 1046 -0.009  0.488
+NSXUSD tap_5m_gap     1    c                          4h_structure_dn|D_3dn|wed  1042 0.228  9.327 0.652 0.168 0.303  173 -0.027  0.503
+NSXUSD tap_5m_gap     1    c                D_narrow|D_trend_dn|above_week_open  1616 0.161  9.327 0.624 0.196 0.120  333 -0.128  0.435
+NSXUSD tap_5m_gap     1    c                        D_3dn|PW_high_untouched|wed  1115 0.221  9.325 0.648 0.177 0.276  196 -0.039  0.515
+NSXUSD tap_5m_gap     1    c                        D_3dn|PD_high_untouched|wed   955 0.236  9.274 0.659 0.195 0.286  180 -0.051  0.506
+NSXUSD tap_5m_gap     1    c                               D_3dn|range_left|wed   520 0.289  9.214 0.710 0.314 0.253   91 -0.152  0.473
+NSXUSD tap_5m_gap     1    c                                          D_3dn|wed  1136 0.215  9.191 0.644 0.170 0.271  196 -0.039  0.515
+NSXUSD tap_5m_gap     1    c                              D_3dn|D_candle_dn|wed  1136 0.215  9.191 0.644 0.170 0.271  196 -0.039  0.515
+NSXUSD tap_5m_gap     1    c             D_broke_up|PD_high_untouched|wild_week  1392 0.167  9.166 0.609 0.243 0.031  451 -0.067  0.457
+NSXUSD tap_5m_gap     1    c                              4h_discount|D_3dn|wed   786 0.253  9.040 0.670 0.242 0.265  169  0.002  0.527
+XAUUSD tap_5m_gap    -1    c       4h_structure_up|D_trend_up|PD_high_untouched 10503 0.066  9.010 0.543 0.069 0.063 2231 -0.060  0.464
+XAUUSD tap_5m_gap    -1    c            D_close_top|D_premium|PD_high_untouched  3726 0.109  8.916 0.565 0.092 0.126  753 -0.144  0.424
+NSXUSD tap_5m_gap     1    c            4h_trend_up|PD_high_untouched|wild_week  2507 0.126  8.872 0.591 0.179 0.043  809 -0.001  0.496
+XAUUSD tap_5m_gap     0    c      4h_structure_up|D_close_top|PD_high_untouched  9720 0.067  8.834 0.534 0.070 0.064 2510 -0.035  0.479
+NSXUSD tap_5m_gap     1    c                              4h_trend_dn|D_3dn|wed   990 0.223  8.797 0.646 0.189 0.265  181 -0.062  0.497
+NSXUSD tap_5m_gap     1    c                    D_narrow|D_trend_dn|high_of_day  1051 0.188  8.796 0.642 0.163 0.218  227 -0.182  0.396
+NSXUSD tap_5m_gap     1    c 15m_structure_dn|4h_structure_up|PD_high_untouched  6992 0.077  8.780 0.566 0.109 0.027 2161 -0.010  0.516
+NSXUSD tap_5m_gap     1    c 15m_structure_dn|PD_high_untouched|above_week_open  6419 0.081  8.772 0.564 0.101 0.048 2076  0.015  0.532
+XAUUSD tap_5m_gap    -1    c           4h_premium|D_close_top|PD_high_untouched  4226 0.100  8.706 0.548 0.099 0.102 1006 -0.021  0.488
+NSXUSD tap_5m_gap     1    c       D_trend_dn|PD_high_broken|london_high_broken  1673 0.154  8.698 0.619 0.165 0.137  439  0.079  0.583
+NSXUSD tap_5m_gap     1    c                          D_3dn|below_week_open|wed  1062 0.212  8.663 0.648 0.170 0.263  188 -0.045  0.505
+NSXUSD tap_5m_gap     1    c                 4h_trend_up|D_trend_dn|high_of_day  3201 0.113  8.655 0.591 0.113 0.112  897  0.037  0.545
+XAUUSD tap_5m_gap    -1    c       1h_structure_up|D_broke_up|PD_high_untouched  3765 0.107  8.622 0.555 0.126 0.084 1032 -0.012  0.480
+XAUUSD tap_5m_gap    -1    c       D_premium|PD_high_untouched|PW_low_untouched 12452 0.058  8.615 0.538 0.066 0.048 2804 -0.054  0.471

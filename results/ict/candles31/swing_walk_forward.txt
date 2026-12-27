@@ -1,0 +1,38 @@
+REAL any 464 avg -0.05 win 47.4 R by year {2023: 8.0, 2024: -23.0, 2025: -15.0, 2026: 7.0} losing months {2023: 5, 2024: 10, 2025: 7, 2026: 5}
+REAL us100 438 avg -0.013 win 50.2 R by year {2023: -2.0, 2024: -10.0, 2025: 21.0, 2026: -15.0} losing months {2023: 6, 2024: 7, 2025: 4, 2026: 7}
+REAL gold 482 avg 0.079 win 55.8 R by year {2023: 16.0, 2024: -12.0, 2025: 15.0, 2026: 20.0} losing months {2023: 5, 2024: 9, 2025: 6, 2026: 4}
+REAL fx 1172 avg 0.012 win 52.3 R by year {2023: -34.0, 2024: 41.0, 2025: -15.0, 2026: 23.0} losing months {2023: 7, 2024: 4, 2025: 7, 2026: 5}
+REAL pooled 2030 avg -0.048 win 49.7 R by year {2023: -10.0, 2024: -53.0, 2025: -41.0, 2026: 7.0} losing months {2023: 7, 2024: 9, 2025: 9, 2026: 5}
+LUCK any 1059 avg 0.019 win 51.4 R by year {2023: 50.0, 2024: 8.0, 2025: -12.0, 2026: -26.0} losing months {2023: 3, 2024: 4, 2025: 6, 2026: 5}
+LUCK us100 1136 avg -0.007 win 49.5 R by year {2023: 70.0, 2024: -17.0, 2025: -24.0, 2026: -37.0} losing months {2023: 2, 2024: 7, 2025: 8, 2026: 7}
+LUCK gold 518 avg -0.107 win 45.0 R by year {2023: -12.0, 2024: -26.0, 2025: -12.0, 2026: -5.0} losing months {2023: 6, 2024: 9, 2025: 8, 2026: 6}
+LUCK fx 896 avg -0.128 win 45.5 R by year {2023: -26.0, 2024: -9.0, 2025: -61.0, 2026: -19.0} losing months {2023: 9, 2024: 6, 2025: 10, 2026: 7}
+LUCK pooled 1925 avg -0.046 win 49.4 R by year {2023: 53.0, 2024: -100.0, 2025: -45.0, 2026: 3.0} losing months {2023: 4, 2024: 10, 2025: 9, 2026: 6}
+
+ fs_0.pkl candidates 128616 kept 47152
+ clustered t > 2 22156 old 0.149 next year -0.002 win 51.5 profitable 49
+ clustered t > 3 3467 old 0.196 next year -0.042 win 49.3 profitable 43
+ clustered t > 4 71 old 0.277 next year -0.025 win 49.7 profitable 39
+ clustered t > 5 0 old nan next year nan win nan profitable 
+          n    old    new   prof
+group                           
+all     793  0.149 -0.039  0.380
+fx      527  0.180  0.049  0.560
+fxgold  319  0.164  0.015  0.552
+gold    284  0.220 -0.022  0.440
+index   718  0.238 -0.132  0.301
+us100   826  0.220 -0.054  0.439
+
+ fs_1.pkl candidates 124694 kept 38309
+ clustered t > 2 16748 old 0.146 next year -0.045 win 49.3 profitable 41
+ clustered t > 3 3998 old 0.184 next year -0.009 win 50.9 profitable 45
+ clustered t > 4 538 old 0.213 next year -0.009 win 50.7 profitable 43
+ clustered t > 5 11 old 0.297 next year -0.057 win 47.6 profitable 27
+           n    old    new   prof
+group                            
+all      214  0.145 -0.040  0.397
+fx       191  0.197 -0.067  0.366
+fxgold   198  0.176 -0.047  0.313
+gold     465  0.226 -0.120  0.290
+index   1347  0.157  0.012  0.507
+us100   1583  0.199  0.023  0.495
