@@ -68,6 +68,8 @@ The ten folders:
 
 **AUDCAD, NZDCAD and EURGBP snap-back**: `39_LINKED_CROSSES_SNAPBACK/` (83% wins since 2022, a loss of 3.1 wins, about 45 trades a year, 6 to 15% a year at 2% risk; number 2 of 5, accepted by the user).
 
+**US100 strong day with the trend**: `40_US100_STRONG_DAY/` (76% wins since 2022, a loss of 2.2 wins, about 27 trades a year, 3 to 11% a year at 2% risk; weakest evidence of the three; candidate 3 of 5).
+
 **Not a strategy**: `36_FRESH_START_SEARCH/` (gap fills, stretched forex crosses and pair ratios, 11,235 versions: nothing accepted).
 
 **Not a strategy**: `34_FAIR_LOSS_SEARCH/` (high win rate with stops of at most 1.5 targets: real and scrambled data look the same; the gold flush of card 31 is the best match on file).

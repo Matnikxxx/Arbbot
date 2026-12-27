@@ -61,6 +61,8 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
   than the table: roughly 67 to 70% wins.
 - 2022-2026 was also read in earlier rounds with related dip rules. Only new prices are a clean test.
 - Both indexes often lose together: with 2% on each, a bad day costs about 4%. A gap can lose more than the stop.
+- **It does not carry over to other indexes.** The same rule, unchanged, on Japan, UK, France, Australia and Hong Kong made -0.06 to +0.07R before
+  2022 and -0.05 to +0.08R after, 50 to 67% wins (checked 2026-12-27, `results/ict/us100-strong-day/code/wi.py`).
 - 2023 has missing hours from February to July, so trades there may be missing. A sell version did not pass.
 - Trades come in bursts. In 2023 and 2025 fewer than half of the months had two entries.
 - No order has been placed and no paper or forward test has been started.

@@ -1,0 +1,43 @@
+win>=70 loss<=2.2 REAL 181 later win 68.5 avg 0.012 gained 0.51 5 up 0.039 5% each year 0
+win>=70 loss<=2.2 SHIFTED 107 later win 65.3 avg -0.023 gained 0.4 5 up 0.009 5% each year 0
+win>=70 loss<=2.2 SHIFTED 347 later win 64.4 avg -0.028 gained 0.36 5 up 0.006 5% each year 0
+              n    win   win2   old   new    up      n2
+g      side                                            
+AUXAUD 1      8  74.85  67.55  0.12  0.01  3.00   78.38
+Asia   1     10  73.52  67.97  0.09 -0.01  2.30  337.60
+Europe 1     33  74.40  68.01  0.11  0.01  2.06  105.79
+       2     19  74.39  64.12  0.14 -0.04  2.05   79.37
+FRXEUR 1     39  75.61  70.12  0.12  0.04  2.82   77.59
+       2     13  73.73  72.01  0.12  0.04  2.85   86.77
+JP+AU  1     22  74.74  69.42  0.11  0.03  2.64  151.50
+JPXJPY 1     10  73.84  65.53  0.10 -0.04  1.60  158.90
+all5   2     10  71.83  68.77  0.11  0.04  2.70  135.00
+win>=75 loss<=3.2 REAL 283 later win 74.1 avg 0.006 gained 0.52 5 up 0.018 5% each year 0
+win>=75 loss<=3.2 SHIFTED 121 later win 71.8 avg -0.014 gained 0.41 5 up 0.017 5% each year 0
+win>=75 loss<=3.2 SHIFTED 310 later win 70.6 avg -0.044 gained 0.26 5 up 0.016 5% each year 0
+              n    win   win2   old   new    up      n2
+g      side                                            
+AUXAUD  1     8  78.65  75.15  0.10  0.03  3.00   86.50
+Asia   -1     5  79.92  71.51  0.09 -0.05  1.00   69.40
+        1    11  78.42  73.80  0.07  0.00  2.27  316.82
+Europe  1    39  80.06  72.73  0.11 -0.01  2.31  102.15
+        2    22  79.58  71.40  0.14 -0.02  2.14   98.00
+FRXEUR  1    77  80.36  73.66  0.11  0.01  2.53   79.86
+        2    36  79.77  76.63  0.11  0.02  2.81  100.17
+JP+AU   1    27  78.72  74.90  0.10  0.03  3.00  145.04
+JPXJPY  1    12  78.56  74.19  0.09  0.01  2.50  124.75
+UK+AU   1     8  79.41  70.02  0.12 -0.02  1.88  107.00
+UK+JP   1    14  79.87  77.62  0.08  0.03  2.93   95.43
+all5    2     6  79.19  76.48  0.08  0.01  3.17  298.83
+win>=60 loss<=1.4 REAL 34 later win 63.5 avg 0.034 gained 0.68 5 up 0.059 5% each year 0
+win>=60 loss<=1.4 SHIFTED 17 later win 56.5 avg -0.058 gained 0.18 5 up 0.0 5% each year 0
+win>=60 loss<=1.4 SHIFTED 136 later win 59.8 avg 0.003 gained 0.58 5 up 0.0 5% each year 0
+             n    win   win2   old   new    up     n2
+g      side                                          
+Europe 2     7  69.86  60.88  0.15 -0.01  2.00  69.14
+JPXJPY 1     9  66.79  62.11  0.13  0.01  2.22  86.56
+    g  side    sig      trend entry             ex   n   win  avg    t  loss  up   lm  n2  win2  avg2   t2  loss2  up2  lm2  old5  y22  y23  y24  y25  y26   lo
+ all5     1  3down       t200   now   (2, 0.75, 8) 430 78.60 0.06 1.81  2.86   8 3.50 245 79.59  0.08 2.09   2.76    5  3.4     6 4.91 2.91 4.18 4.09 4.25 2.91
+ all5     1  3down       t200   now    (1.5, 1, 5) 447 66.89 0.09 2.00  1.57   8 3.50 249 65.06  0.08 1.29   1.52    5  4.0     7 6.56 2.71 5.07 2.09 2.68 2.09
+JP+AU     1 ibs<.2 against200   now (1.5, 9, -110) 279 69.18 0.13 2.36  1.55   9 2.45 123 69.92  0.12 1.63   1.66    5  1.8     7 1.77 3.87 3.45 1.67 4.15 1.67
+JP+AU     1 ibs<.2 against200   now (1.5, 9, -105) 280 68.93 0.12 2.25  1.56   9 2.45 124 69.35  0.11 1.51   1.66    5  2.0     7 1.77 3.87 3.45 1.67 3.14 1.67
