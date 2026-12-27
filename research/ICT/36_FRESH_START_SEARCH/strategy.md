@@ -26,8 +26,8 @@ day ranges, eight sessions at most.
 ## Bug checks
 
 On random prices the gap code makes about zero (t between -1.5 and 1.0). The first cross check, six random worlds, showed -0.05 to -0.11R.
-With 24 new worlds and financing also removed it is -0.01 to -0.02R, all t under 1.2 in size, so no edge comes from the code. An independent
-replay of the AUDCAD entries gave the same result for every trade.
+With 24 new worlds and financing also removed it is -0.01 to -0.02R, all t under 1.2 in size, so no edge comes from the code. A replay of the
+AUDCAD entries (same exit code, separate entry list) gave the same result for every trade.
 
 ## Can the wish list be met?
 
