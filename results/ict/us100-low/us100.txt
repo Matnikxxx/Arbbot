@@ -1,0 +1,94 @@
+
+## US100 10d low, uptrend 
+old n 181 win 75 avg +0.31% t +3.72 loss=1.5 wins 
+new n 79 win 73 avg +0.30% t +2.07 loss=1.6 wins
+sold     2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+n         1.0  17.0  18.0  26.0  19.0  17.0  16.0  19.0  12.0  12.0  24.0   4.0  13.0  23.0  21.0  18.0
+win     100.0  65.0  78.0  88.0  74.0  59.0  88.0  79.0  50.0  75.0  75.0  50.0  54.0  74.0  86.0  78.0
+roi       1.3   4.8   7.5  10.2   3.0  -2.6   6.5  10.9  -3.8   5.4  12.9  -4.4   1.2   9.8  11.9   5.0
+losing    0.0   0.0   2.0   0.0   4.0   4.0   2.0   2.0   2.0   1.0   2.0   1.0   3.0   4.0   2.0   1.0
+months with 2+ trades 21 of 59, by year [1, 4, 6, 6, 4] with none 24
+worst closed drop new -6.8 old -7.9 worst trade -3.9
+month-clustered t new 1.81
+       Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct   Nov   Dec
+2022  -4.4                                                                  
+2023        -1.1  +1.4  +1.5                    -0.3  +0.1  -1.1        +0.7
+2024  -0.9  +2.3  +0.1  -0.7  -1.8  +0.7  +0.7  +5.0  +4.2  +0.8  +0.9  -1.4
+2025  +4.8  -3.7  +2.7              +0.7        +1.4        +0.8  +5.7  -0.5
+2026  +0.8  +1.1  +1.6              +0.5  +0.3  -0.7  +0.6  +0.8            
+
+## US100 10d low, any trend 
+old n 228 win 73 avg +0.27% t +2.89 loss=1.7 wins 
+new n 129 win 69 avg +0.19% t +1.22 loss=1.7 wins
+sold    2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+n        7.0  22.0  18.0  27.0  24.0  30.0  16.0  28.0  17.0  15.0  24.0  43.0  14.0  23.0  29.0  20.0
+win     71.0  64.0  78.0  89.0  71.0  63.0  88.0  71.0  59.0  73.0  75.0  60.0  57.0  74.0  83.0  70.0
+roi      1.0   4.4   7.5  11.6   0.3   1.7   6.5  12.5  -3.0   5.9  12.9   0.7   2.4   9.8   9.2   2.8
+losing   0.0   1.0   2.0   0.0   5.0   3.0   2.0   2.0   3.0   1.0   2.0   4.0   3.0   4.0   3.0   2.0
+months with 2+ trades 32 of 59, by year [11, 4, 6, 7, 4] with none 12
+worst closed drop new -13.4 old -14.4 worst trade -7.9
+month-clustered t new 1.2
+        Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct   Nov   Dec
+2022  -11.9  +1.6  +5.4  +1.1  +8.7  -3.2        +0.9  -1.1  +0.1  +2.2  -3.2
+2023         -1.1  +2.6  +1.5                    -0.3  +0.1  -1.1        +0.7
+2024   -0.9  +2.3  +0.1  -0.7  -1.8  +0.7  +0.7  +5.0  +4.2  +0.8  +0.9  -1.4
+2025   +4.8  -3.7  +2.4  -2.4        +0.7        +1.4        +0.8  +5.7  -0.5
+2026   +0.8  +1.1  -0.6              +0.5  +0.3  -0.7  +0.6  +0.8            
+
+neighbours
+5d low 2 0.75 2 | US100 old n 308 win 68 avg +0.15% t +2.26 loss=1.6 wins | new n 131 win 72 avg +0.23% t +2.12 loss=1.7 wins | US500 new n 124 win 68 avg +0.05% t +0.53 loss=1.9 wins
+5d low 2 0.75 5 | US100 old n 296 win 77 avg +0.14% t +1.78 loss=2.6 wins | new n 121 win 78 avg +0.29% t +2.30 loss=2.2 wins | US500 new n 116 win 73 avg +0.01% t +0.08 loss=2.7 wins
+5d low 1.5 0.75 2 | US100 old n 344 win 67 avg +0.09% t +1.37 loss=1.7 wins | new n 144 win 71 avg +0.22% t +2.22 loss=1.6 wins | US500 new n 131 win 66 avg +0.05% t +0.70 loss=1.7 wins
+5d low 1.5 0.75 5 | US100 old n 336 win 69 avg +0.07% t +1.08 loss=2.0 wins | new n 140 win 72 avg +0.20% t +1.81 loss=1.9 wins | US500 new n 128 win 68 avg -0.02% t -0.24 loss=2.2 wins
+5d low 1.5 0.5 2 | US100 old n 377 win 73 avg +0.04% t +0.73 loss=2.5 wins | new n 158 win 76 avg +0.11% t +1.31 loss=2.5 wins | US500 new n 139 win 75 avg +0.07% t +1.11 loss=2.4 wins
+5d low 1.5 0.5 5 | US100 old n 373 win 76 avg +0.03% t +0.51 loss=3.0 wins | new n 155 win 77 avg +0.11% t +1.20 loss=2.7 wins | US500 new n 138 win 80 avg +0.08% t +1.20 loss=3.1 wins
+5d low 2 1 2 | US100 old n 297 win 64 avg +0.20% t +2.64 loss=1.2 wins | new n 125 win 64 avg +0.20% t +1.57 loss=1.3 wins | US500 new n 121 win 61 avg +0.07% t +0.76 loss=1.3 wins
+5d low 2 1 5 | US100 old n 280 win 72 avg +0.25% t +2.68 loss=1.8 wins | new n 111 win 68 avg +0.16% t +0.96 loss=1.8 wins | US500 new n 109 win 65 avg -0.00% t -0.00 loss=1.9 wins
+10d low 2 0.75 2 | US100 old n 181 win 75 avg +0.31% t +3.72 loss=1.5 wins | new n 79 win 73 avg +0.30% t +2.07 loss=1.6 wins | US500 new n 73 win 66 avg -0.02% t -0.18 loss=2.0 wins
+10d low 2 0.75 5 | US100 old n 173 win 82 avg +0.29% t +2.89 loss=2.6 wins | new n 75 win 77 avg +0.26% t +1.51 loss=2.3 wins | US500 new n 69 win 68 avg -0.11% t -0.73 loss=2.6 wins
+10d low 1.5 0.75 2 | US100 old n 197 win 72 avg +0.20% t +2.44 loss=1.7 wins | new n 87 win 72 avg +0.28% t +2.07 loss=1.6 wins | US500 new n 75 win 64 avg +0.03% t +0.25 loss=1.7 wins
+10d low 1.5 0.75 5 | US100 old n 194 win 75 avg +0.22% t +2.47 loss=2.0 wins | new n 86 win 72 avg +0.20% t +1.31 loss=1.9 wins | US500 new n 74 win 65 avg -0.06% t -0.50 loss=2.1 wins
+10d low 1.5 0.5 2 | US100 old n 213 win 77 avg +0.11% t +1.71 loss=2.5 wins | new n 96 win 75 avg +0.13% t +1.16 loss=2.3 wins | US500 new n 81 win 70 avg -0.02% t -0.20 loss=2.5 wins
+10d low 1.5 0.5 5 | US100 old n 210 win 80 avg +0.11% t +1.65 loss=2.9 wins | new n 96 win 78 avg +0.11% t +0.93 loss=2.9 wins | US500 new n 80 win 74 avg -0.04% t -0.40 loss=3.1 wins
+10d low 2 1 2 | US100 old n 174 win 71 avg +0.42% t +4.29 loss=1.2 wins | new n 74 win 66 avg +0.23% t +1.37 loss=1.4 wins | US500 new n 70 win 57 avg -0.01% t -0.09 loss=1.4 wins
+10d low 2 1 5 | US100 old n 164 win 79 avg +0.47% t +4.06 loss=1.9 wins | new n 68 win 66 avg +0.03% t +0.15 loss=1.9 wins | US500 new n 64 win 62 avg -0.12% t -0.66 loss=2.0 wins
+rsi2<10 2 0.75 2 | US100 old n 140 win 76 avg +0.21% t +2.09 loss=2.1 wins | new n 60 win 67 avg +0.04% t +0.25 loss=1.9 wins | US500 new n 64 win 66 avg -0.02% t -0.18 loss=2.0 wins
+rsi2<10 2 0.75 5 | US100 old n 135 win 79 avg +0.21% t +1.90 loss=2.6 wins | new n 59 win 73 avg +0.11% t +0.54 loss=2.3 wins | US500 new n 63 win 71 avg -0.07% t -0.43 loss=2.8 wins
+rsi2<10 1.5 0.75 2 | US100 old n 149 win 73 avg +0.22% t +2.48 loss=1.7 wins | new n 68 win 65 avg +0.00% t +0.01 loss=1.8 wins | US500 new n 69 win 62 avg -0.02% t -0.16 loss=1.7 wins
+rsi2<10 1.5 0.75 5 | US100 old n 146 win 74 avg +0.19% t +1.93 loss=2.0 wins | new n 68 win 65 avg -0.05% t -0.28 loss=2.0 wins | US500 new n 68 win 66 avg -0.05% t -0.41 loss=2.2 wins
+rsi2<10 1.5 0.5 2 | US100 old n 160 win 77 avg +0.09% t +1.28 loss=2.6 wins | new n 73 win 71 avg -0.01% t -0.05 loss=2.5 wins | US500 new n 73 win 73 avg -0.00% t -0.00 loss=2.7 wins
+rsi2<10 1.5 0.5 5 | US100 old n 158 win 79 avg +0.09% t +1.24 loss=3.0 wins | new n 73 win 73 avg -0.06% t -0.43 loss=3.0 wins | US500 new n 73 win 77 avg +0.02% t +0.21 loss=3.1 wins
+rsi2<10 2 1 2 | US100 old n 132 win 68 avg +0.22% t +1.85 loss=1.5 wins | new n 56 win 61 avg -0.00% t -0.02 loss=1.6 wins | US500 new n 62 win 56 avg -0.02% t -0.16 loss=1.4 wins
+rsi2<10 2 1 5 | US100 old n 128 win 75 avg +0.29% t +2.19 loss=1.9 wins | new n 55 win 67 avg +0.08% t +0.31 loss=1.9 wins | US500 new n 61 win 64 avg -0.05% t -0.28 loss=1.9 wins
+3 down 2 0.75 2 | US100 old n 128 win 77 avg +0.19% t +1.68 loss=2.3 wins | new n 49 win 63 avg -0.00% t -0.02 loss=1.7 wins | US500 new n 56 win 70 avg +0.07% t +0.52 loss=1.9 wins
+3 down 2 0.75 5 | US100 old n 127 win 76 avg +0.15% t +1.24 loss=2.5 wins | new n 48 win 71 avg -0.05% t -0.22 loss=2.6 wins | US500 new n 54 win 74 avg +0.02% t +0.14 loss=2.7 wins
+3 down 1.5 0.75 2 | US100 old n 136 win 74 avg +0.21% t +2.17 loss=1.8 wins | new n 56 win 61 avg -0.08% t -0.48 loss=1.8 wins | US500 new n 61 win 64 avg -0.02% t -0.19 loss=1.9 wins
+3 down 1.5 0.75 5 | US100 old n 135 win 72 avg +0.17% t +1.56 loss=1.9 wins | new n 56 win 61 avg -0.16% t -0.81 loss=2.0 wins | US500 new n 59 win 66 avg -0.02% t -0.18 loss=2.1 wins
+3 down 1.5 0.5 2 | US100 old n 142 win 76 avg +0.06% t +0.77 loss=2.7 wins | new n 58 win 71 avg +0.02% t +0.15 loss=2.3 wins | US500 new n 63 win 75 avg +0.02% t +0.17 loss=2.8 wins
+3 down 1.5 0.5 5 | US100 old n 141 win 76 avg +0.05% t +0.56 loss=2.8 wins | new n 58 win 72 avg -0.03% t -0.18 loss=2.8 wins | US500 new n 63 win 79 avg +0.08% t +0.82 loss=3.0 wins
+3 down 2 1 2 | US100 old n 125 win 67 avg +0.17% t +1.26 loss=1.6 wins | new n 48 win 60 avg +0.04% t +0.17 loss=1.4 wins | US500 new n 52 win 62 avg +0.08% t +0.56 loss=1.3 wins
+3 down 2 1 5 | US100 old n 123 win 71 avg +0.20% t +1.40 loss=1.8 wins | new n 47 win 66 avg -0.02% t -0.07 loss=2.0 wins | US500 new n 49 win 69 avg +0.10% t +0.59 loss=1.9 wins
+     p  side     sig  filt  stop   tp  days   n   win  avg    t  cost_wins    h  n2  win2  avg2    t2  cost2  yrs_up  maxlose
+EURUSD    -1  5d low up200  1.50 0.50     5 206 82.52 0.15 4.31       2.30 True  84 76.19  0.03  0.45   2.82       3        5
+NSXUSD     1 10d low up200  2.00 0.75     2 181 74.59 0.31 3.72       1.54 True  79 73.42  0.30  2.07   1.63       4        4
+SPXUSD     1 rsi2<15 up200  2.00 0.75    10 190 83.16 0.23 3.58       2.68 True  85 78.82  0.05  0.43   3.31       2        3
+USDJPY     1 rsi2<15   any  2.00 1.00    10 225 72.89 0.17 2.69       1.79 True  87 68.97  0.09  0.71   1.88       3        5
+AUDUSD     1  5d low up200  0.75 0.35     2 171 72.51 0.06 2.08       1.85 True 106 65.09 -0.03 -0.82   2.23       1        5
+
+## stack of the top old pick per market 
+old n 973 win 77 avg +0.19% t +6.99 loss=1.9 wins 
+new n 441 win 72 avg +0.08% t +1.70 loss=2.1 wins
+sold    2011   2012  2013   2014  2015   2016  2017  2018  2019  2020   2021  2022  2023   2024  2025   2026
+n       10.0  111.0  65.0  113.0  88.0  105.0  94.0  94.0  91.0  95.0  107.0  66.0  64.0  107.0  95.0  109.0
+win     80.0   73.0  78.0   86.0  81.0   76.0  73.0  76.0  75.0  73.0   80.0  65.0  70.0   69.0  80.0   73.0
+roi      3.4   13.0  20.4   32.6  22.4   13.5  13.2  15.6   4.0  11.7   30.7 -13.1   5.3    9.8  25.9    7.3
+losing   0.0    3.0   1.0    0.0   3.0    3.0   3.0   3.0   4.0   4.0    4.0   4.0   4.0    6.0   1.0    4.0
+months with 2+ trades 57 of 59, by year [12, 11, 12, 12, 10] with none 1
+worst closed drop new -16.3 old -14.5 worst trade -3.9
+month-clustered t new 1.4
+        Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct    Nov   Dec
+2022  -12.4  +0.4  +1.0  +1.4  -1.0  +2.6  -2.7  +1.5  +2.6  +1.0   -8.0  +0.5
+2023   +3.0  +1.1  -2.6  +4.0  +0.9  +0.3  +1.0  -1.7  +1.7  -1.4   -1.4  +0.5
+2024   -1.0  +3.5  -0.2  -0.9  -0.4  +1.8  -4.1  +5.8  +3.4  +1.1   +1.1  -0.3
+2025   +4.6  -5.8  +4.4  +0.9  +1.7  +0.5  +1.5  +2.0  +1.6  +3.4  +10.3  +0.9
+2026   +1.7  +4.4  -3.8  +0.2  +1.5  -0.2  -0.6  -0.3  +2.0  +2.3             
