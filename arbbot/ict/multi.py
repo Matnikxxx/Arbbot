@@ -171,7 +171,7 @@ def dip_arrays(d: pd.DataFrame, c: dict) -> dict:
     """Buy when at least `need` of the listed dip signs hold at the close; `trend` asks for a close above the 200-day average."""
     q = ed.arrays(d)
     cl, h, l = d["close"], d["high"], d["low"]
-    s = {"down2": (cl.diff() < 0).rolling(2).sum().eq(2), "down3": (cl.diff() < 0).rolling(3).sum().eq(3),
+    s = {"down1": cl.diff() < 0, "half": (cl - l) < 0.5 * (h - l), "down2": (cl.diff() < 0).rolling(2).sum().eq(2), "down3": (cl.diff() < 0).rolling(3).sum().eq(3),
          "weak": (cl - l) < 0.2 * (h - l), "rsi10": pd.Series(q["rsi"] < 10, d.index), "low5": cl <= cl.rolling(5).min(),
          "monday": (cl.diff() < 0) & (d.index.weekday == 0)}
     on = sum(s[k].to_numpy().astype(int) for k in c["signs"]) >= c["need"]
@@ -277,13 +277,35 @@ def _spot(args):
     return m["symbol"], out
 
 
+def _etf(args):
+    """Every dip rule on one index ETF from daily bars, bought and mirrored short, filled at the signal close."""
+    from arbbot.twelvedata import fetch_prices
+    m, cfg = args
+    d0 = fetch_prices(m["symbol"], "1993-01-01", cfg["end"])[["open", "high", "low", "close"]].astype(float)
+    d0.index = pd.DatetimeIndex(d0.index).tz_localize(None).normalize()
+    out = {}
+    for side in ("buy", "sell"):
+        d = d0 if side == "buy" else (1 / d0).rename(columns={"high": "low", "low": "high"})
+        for fill, lag in (("", "close"), (" next open", "open")):
+            x = d[["open", "high", "low", "close"]] if fill else d.assign(open=d["close"].shift()).iloc[1:][["open", "high", "low", "close"]]
+            for v in cfg["variants"]:
+                c = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, **v}
+                t = ed._index_trades({"symbol": f"{m['symbol']} {side}", "assumed_spread": 0.0}, x, c, lag, cfg, dip_arrays(x, c))
+                out[v["name"] + fill, side] = t.assign(ret=t["ret"] - cfg["cost"])
+    return m["symbol"], out
+
+
 def spot_run(cfg: dict):
     from concurrent.futures import ProcessPoolExecutor
     from pathlib import Path
     per = cfg["periods"]
     cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
-    with ProcessPoolExecutor(3) as ex:
-        res = dict(ex.map(_spot, [(m, cfg) for m in cfg["markets"]]))
+    jobs = [(m, cfg) for m in cfg["markets"]]
+    if cfg["data"].get("source") == "twelvedata":
+        res = dict(map(_etf, jobs))
+    else:
+        with ProcessPoolExecutor(3) as ex:
+            res = dict(ex.map(_spot, jobs))
     L = [f"# SPOT DIPS\n\n{cfg['label']}\n", "| Rule | Set | Dev summary | Before costs, average % | Weeks with a trade % | Markets ahead |", "|---|---|---|---|---|---|"]
     best = {}
     for name, (S, sides) in cfg["sets"].items():
@@ -291,13 +313,17 @@ def spot_run(cfg: dict):
             t = pd.concat([res[s][v["name"], k] for s in S for k in sides], ignore_index=True)
             q = cut(t, "dev"); s, w = ed.summary(q), ed.weeks(q, *per["dev"]); up = q.groupby("market")["ret"].sum() > 0
             L.append(f"| {v['name']} | {name} | {s} | {100 * q['gross'].mean():.3f} | {w} | {up.sum()}/{len(up)} |")
-            if s["t"] >= cfg["min_t"] and s["win_pct"] >= 60 and s["avg_trade_pct"] > 0 and up.mean() > 0.5 and w > best.get(name, (0,))[0]:
+            if s["t"] >= cfg["min_t"] and s["win_pct"] >= cfg.get("min_win", 60) and w >= cfg.get("min_weeks", 0) and s["avg_trade_pct"] > 0 and up.mean() > 0.5 and w > best.get(name, (0,))[0]:
                 best[name] = (w, v["name"], t)
     L += ["", f"Qualified on dev: {[(k, b[1]) for k, b in best.items()]}"]
     for k, (_, n, t) in best.items():
         L += ["", f"## {k}: {n}", ""] + [f"- {p}: {ed.summary(cut(t, p))}, weeks {ed.weeks(cut(t, p), *per[p])}%" for p in per]
-        for f, z in (("Y", "2011"), ("M", "2026-01")):
-            g = t.groupby(t["sold"].dt.to_period(f))["ret"].agg(["count", "sum"]); L.append(f"- {({str(i): (int(r['count']), round(100 * r['sum'], 2)) for i, r in g[g.index >= z].iterrows()})}")
+        S, sides = cfg["sets"][k]
+        if (n + " next open", sides[0]) in res[S[0]]:
+            u = pd.concat([res[x][n + " next open", y] for x in S for y in sides], ignore_index=True)
+            L += [f"- filled at the next open, {p}: {ed.summary(cut(u, p))}" for p in per]
+        for f, z in (("Y", "2000"), ("M", "2025-01"), ("W", "2026-11-30")):
+            g = t.groupby(t["sold"].dt.to_period(f))["ret"].agg(["count", "sum"]); L.append(f"- {({str(i): (int(r['count']), round(100 * r['sum'], 2)) for i, r in g[g.index >= pd.Period(z, f)].iterrows()})}")
     out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
     print("\n".join(L))

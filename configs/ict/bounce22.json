@@ -1,0 +1,184 @@
+{
+  "label": "Round 22, pre-registered 2026-12-27 before its results. The user wants 50 to 60% wins, a trade nearly every week and +10% in 2026 on US100 or US30. Buy after one lower close, or a close in the lower half of the day, and hold until the bounce; optionally the mirror image short. 12 rules x 4 sets = 48 trials on daily QQQ and DIA bars standing in for US100 and US30. Dev 2000-2018: t >= 2, 55% wins, positive, most markets ahead, a trade in at least 75% of weeks; of those the busiest. Test 2019 onward: t >= 1.65, 55% wins. Costs 0.02% a round trip (about twice today's US100 spread) plus 6% a year overnight fee on both sides. The next-open fill is reported beside it. Test years seen under related rules. Cumulative trials 586. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "markets": [
+    {
+      "symbol": "QQQ"
+    },
+    {
+      "symbol": "DIA"
+    }
+  ],
+  "end": "2026-12-26",
+  "variants": [
+    {
+      "name": "down1_higher",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "higher",
+      "trend": true
+    },
+    {
+      "name": "down1_higher_notrend",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "higher",
+      "trend": false
+    },
+    {
+      "name": "down1_ma5",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "down1_ma5_notrend",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": false
+    },
+    {
+      "name": "down1_high",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": true
+    },
+    {
+      "name": "down1_high_notrend",
+      "signs": [
+        "down1"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": false
+    },
+    {
+      "name": "half_higher",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "higher",
+      "trend": true
+    },
+    {
+      "name": "half_higher_notrend",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "higher",
+      "trend": false
+    },
+    {
+      "name": "half_ma5",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "half_ma5_notrend",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": false
+    },
+    {
+      "name": "half_high",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": true
+    },
+    {
+      "name": "half_high_notrend",
+      "signs": [
+        "half"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": false
+    }
+  ],
+  "sets": {
+    "us100_buy": [
+      [
+        "QQQ"
+      ],
+      [
+        "buy"
+      ]
+    ],
+    "us100_both": [
+      [
+        "QQQ"
+      ],
+      [
+        "buy",
+        "sell"
+      ]
+    ],
+    "us100_us30_buy": [
+      [
+        "QQQ",
+        "DIA"
+      ],
+      [
+        "buy"
+      ]
+    ],
+    "us100_us30_both": [
+      [
+        "QQQ",
+        "DIA"
+      ],
+      [
+        "buy",
+        "sell"
+      ]
+    ]
+  },
+  "cost": 0.0002,
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "min_t": 2.0,
+  "min_win": 55,
+  "min_weeks": 75,
+  "periods": {
+    "dev": [
+      "2000-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/bounce22"
+}
