@@ -106,6 +106,8 @@ If the documents contain an error, say so, correct the document in a clearly des
 
 - **HistData clock (fixed 2026-12-27).** From 2019 the feed changes clocks on European dates; about four weeks a year were read one hour early. ICT results on HistData for 2019-2026 made before the fix have not been re-run, except round 14 (`results/ict/multi14`). See `research/ICT/25_THREE_DOWN_DAYS/strategy.md`.
 
+- **HistData DAX is wrong from 2020-06-15 to about 2023-12-03.** The GRXEUR file holds prices near 3,000 (probably Euro Stoxx 50). Leave those dates out. Rounds that used DAX over them were not re-run (`research/ICT/32_US100_THREE_RULES/strategy.md`).
+
 - **Vendor adjustment.** `arbbot/twelvedata.py` requests `adjust=all` (the vendor documents `all | splits | dividends | none`, default `splits`). The vendor docs do not state plainly whether `all` includes dividends, so every ingest run checks it empirically (`arbbot.quality.probe_adjustment`: KO, `splits` versus `all`, 2018-2019) and stores the answer in `data/prices/_meta.json` and the run's `download_status.json`. Read that probe result before relying on dividend treatment (Pairs Section 18). The docstring has been corrected.
 - **Point-in-time universe.** The research universe (`configs/universes/us_largecap.csv`) is current large caps, not point-in-time constituents with delisted names. Every result is therefore survivorship-biased, is labelled so, and can at best be classified "Requires further research". A point-in-time constituent source is needed before any result can be "Promising".
 - **Kalman Q scaling.** The platform uses $Q=\frac{\delta}{1-\delta}R\,I$ rather than the absolute $Q$ of Pairs Section 21.4 (documented there as an implementation note, Experimental).
