@@ -29,3 +29,17 @@ signs). Limit a quarter of an average day range below the close, from 20:00 to 1
 
 2011-2021: 251 trades, 91.6% wins, +0.096R, t 4.77, loss 3.5 wins, 11 of 11 years up. **It passes if, on 2022-2026, it wins 80% or more, gains, and beats
 random days with the same order and exits.** 2022-2026 will be read once for this rule.
+
+## Result of the one read
+
+**Failed.** 2022-2026: 118 trades, 79.7% wins, -0.013R (+2.2, -0.8, +0.8, -4.0, +0.2R by year). Rejected. A rule with t 4.77, 11 of 11 years up and stable
+neighbours on old data had nothing left on unread data.
+
+## Second choice, written before 2022-2026 was read on it
+
+The last group (CADJPY, AUDJPY, NZDJPY, NZDUSD, silver) was searched on 2011-2021. WTIUSD was dropped: the site offers no 2024 file. Card 39's rule failed there
+too (-0.050R on the yen crosses and NZDUSD, -0.016R on silver).
+
+**Chosen rule.** Sell silver (XAGUSD) after a close in the lowest fifth of the day's range. Limit a quarter of an average range above the close, stop 2 ranges, out at
+the first 16:39 close in profit or after five days. Assumed cost 0.05%. 2011-2021: 303 trades, 81.5% wins, +0.08R, t 3.25, loss 2.6 wins, 9 of 11
+years up. Same pass test as above.
