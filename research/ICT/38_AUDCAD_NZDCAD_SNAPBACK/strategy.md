@@ -1,4 +1,4 @@
-# 38. AUDCAD and NZDCAD snap-back [Experimental]: candidate 2 of 5
+# 38. AUDCAD and NZDCAD snap-back [Experimental]: not taken: returns too low, see card 39
 
 2026-12-27. HistData minute bars to 2026-11-13. Net of an assumed 0.02% a trade and 2% a year financing. R is the amount lost at the stop,
 before costs. Scripts and output: `results/ict/commodity-cross-fade` (the scripts read price files from the session's scratch folder).
