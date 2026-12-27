@@ -31,7 +31,8 @@ days, one position per pair and direction.
 | Losing months | 4 | 3 | 4 | 6 | 4 |
 | Months with 2 or more entries | 11 | 9 | 11 | 11 | 10 |
 
-Worst drop on closed trades since 2011: -12.2% at 2% risk. In the output: "old years at 2% {2011: np.float64(0.5), 2012: np.float64(13.0), 2013: np.float64(-2.9), 2014: np.float64(3.3), 2015: np.float64(2.9), 2016: np.float64(3.2), 2017: np.float64(18.3), 2018: np.float64(7.5), 2019: np.float64(24.1), 2020: np.float64(-7.9), 2021: np.float64(6.8)}"; "most trades open at once 3".
+Worst drop on closed trades since 2011: -12.2% at 2% risk. At most three trades were open at once.
+By year before 2022 at 2% risk: +0.5, +13.0, -2.9, +3.3, +2.9, +3.2, +18.3, +7.5, +24.1, -7.9, +6.8%.
 
 ## Checks
 
