@@ -1,0 +1,155 @@
+{
+  "label": "Round 15, pre-registered 2026-12-27 before its results. The user wants more trades than card 25 gives. 10 dip rules x 2 market sets = 20 trials, on daily ETF bars standing in for US500, US100, US30 and US2000. Dev 1993-2018: t >= 2.5 (weekly sums), 60% wins, positive average; of those, the one that buys in the most weeks. Test 2019 onward read once: t >= 1.65, 60% wins, positive. 2026 reported, never used to choose. Costs 0.06% a round trip plus 6% a year overnight fee. The test years were seen under related dip rules, so they are not fresh for the idea. Cumulative trials 393. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "symbols": [
+    "SPY",
+    "QQQ",
+    "DIA",
+    "IWM"
+  ],
+  "sets": {
+    "two": [
+      "SPY",
+      "QQQ"
+    ],
+    "four": [
+      "SPY",
+      "QQQ",
+      "DIA",
+      "IWM"
+    ]
+  },
+  "end": "2026-12-26",
+  "variants": [
+    {
+      "name": "down3_or_weak_ma5",
+      "signs": [
+        "down3",
+        "weak"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "plus_rsi_ma5",
+      "signs": [
+        "down3",
+        "weak",
+        "rsi10"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "plus_monday_ma5",
+      "signs": [
+        "down3",
+        "weak",
+        "monday"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "down3_or_weak_high",
+      "signs": [
+        "down3",
+        "weak"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": true
+    },
+    {
+      "name": "plus_rsi_high",
+      "signs": [
+        "down3",
+        "weak",
+        "rsi10"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": true
+    },
+    {
+      "name": "plus_monday_high",
+      "signs": [
+        "down3",
+        "weak",
+        "monday"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": true
+    },
+    {
+      "name": "down3_or_weak_high_notrend",
+      "signs": [
+        "down3",
+        "weak"
+      ],
+      "need": 1,
+      "exit": "high",
+      "trend": false
+    },
+    {
+      "name": "plus_rsi_ma5_notrend",
+      "signs": [
+        "down3",
+        "weak",
+        "rsi10"
+      ],
+      "need": 1,
+      "exit": "ma5",
+      "trend": false
+    },
+    {
+      "name": "two_of_four_ma5",
+      "signs": [
+        "down2",
+        "weak",
+        "rsi10",
+        "low5"
+      ],
+      "need": 2,
+      "exit": "ma5",
+      "trend": true
+    },
+    {
+      "name": "two_of_four_ma5_notrend",
+      "signs": [
+        "down2",
+        "weak",
+        "rsi10",
+        "low5"
+      ],
+      "need": 2,
+      "exit": "ma5",
+      "trend": false
+    }
+  ],
+  "cost": 0.0006,
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "min_t": 2.5,
+  "periods": {
+    "dev": [
+      "1993-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/dips15"
+}

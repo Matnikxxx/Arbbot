@@ -165,3 +165,84 @@ def run(cfg: dict):
     (out / "report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
     return out
+
+
+def dip_arrays(d: pd.DataFrame, c: dict) -> dict:
+    """Buy when at least `need` of the listed dip signs hold at the close; `trend` asks for a close above the 200-day average."""
+    q = ed.arrays(d)
+    cl, h, l = d["close"], d["high"], d["low"]
+    s = {"down2": (cl.diff() < 0).rolling(2).sum().eq(2), "down3": (cl.diff() < 0).rolling(3).sum().eq(3),
+         "weak": (cl - l) < 0.2 * (h - l), "rsi10": pd.Series(q["rsi"] < 10, d.index), "low5": cl <= cl.rolling(5).min(),
+         "monday": (cl.diff() < 0) & (d.index.weekday == 0)}
+    on = sum(s[k].to_numpy().astype(int) for k in c["signs"]) >= c["need"]
+    on = on & (q["up"] if c["trend"] else np.arange(len(d)) >= 200)
+    return {**q, "up": on, "rsi": np.zeros(len(d)), "higher": (cl.diff() > 0).to_numpy()}
+
+
+def dips_run(cfg: dict):
+    """US index ETFs, daily bars from their start. Bought and sold at the signal close (the 15:50 index version is checked
+    separately on one-minute bars) and, as a harder check, at the next open."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    per, D = cfg["periods"], {}
+    for s in cfg["symbols"]:
+        d = fetch_prices(s, "1993-01-01", cfg["end"])[["open", "high", "low", "close"]].astype(float)
+        d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
+        D[s] = d
+    cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
+
+    def make(v, S, fill="close", q=None):
+        c, T = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, **v}, []
+        for s in S:
+            d = D[s]
+            x = d if fill == "open" else d.assign(open=d["close"].shift()).iloc[1:]
+            T.append(ed._index_trades({"symbol": s, "assumed_spread": 0.0}, x, c, fill, cfg, q(s, x) if q else dip_arrays(x, c)))
+        t = pd.concat(T, ignore_index=True)
+        return t.assign(ret=t["ret"] - cfg["cost"])
+    L = [f"# MORE DIPS\n\n{cfg['label']}\n", "| Rule | Markets | Dev summary | Weeks with a buy % |", "|---|---|---|---|"]
+    best = None
+    for v in cfg["variants"]:
+        for n, S in cfg["sets"].items():
+            q = cut(make(v, S), "dev"); s, w = ed.summary(q), ed.weeks(q, *per["dev"])
+            L.append(f"| {v['name']} | {n} | {s} | {w} |")
+            if s["t"] >= cfg["min_t"] and s["win_pct"] >= 60 and s["avg_trade_pct"] > 0 and (best is None or w > best[0]):
+                best = (w, v, n)
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    if best:
+        _, v, n = best; S = cfg["sets"][n]; tr = make(v, S); size = 1 / len(S)
+        L += ["", f"Chosen on dev: {v} on {S}", "", "| Set | Fill | Period | Summary | Weeks with a buy % |", "|---|---|---|---|---|"]
+        for nm, SS in ((n, S), *((s, [s]) for s in S)):
+            for f in ("close", "open"):
+                t = make(v, SS, f)
+                L += [f"| {nm} | {f} | {k} | {ed.summary(q) if len(q := cut(t, k)) > 2 else len(q)} | {ed.weeks(q, *p)} |" for k, p in per.items()]
+        won, r = ed.summary(cut(tr, "test")), ed.summary(cut(tr, "y2026"))
+        L += ["", f"Passed the test: {won['t'] >= 1.65 and won['win_pct'] >= 60 and won['avg_trade_pct'] > 0}. Ahead in 2026: {r['avg_trade_pct'] > 0}"]
+        e = ed._index_equity(tr, {s: D[s] for s in S}, size)
+        spy = D["SPY"]["close"].reindex(e.index).ffill()
+        L += ["", "| Period | Account, equal slice each | Holding SPY |", "|---|---|---|"]
+        L += [f"| {k} | {ed.perf(e.loc[p[0]:p[1]] / e.loc[p[0]:p[1]].iloc[0])} | {ed.perf(spy.loc[p[0]:p[1]] / spy.loc[p[0]:p[1]].iloc[0])} |" for k, p in per.items()]
+        for f, nm, z in (("Y", "Year", "1994"), ("M", "Month", "2026-01"), ("W-SUN", "Week", "2026-12-07")):
+            g = e.groupby(e.index.to_period(f)).last(); g = g / g.shift().fillna(1) - 1
+            L += ["", f"| {nm} | Account % | Trades sold | Wins |", "|---|---|---|---|"]
+            for k, x in g[g.index >= pd.Period(z, f)].items():
+                q = tr[tr["sold"].dt.to_period(f) == k]; L.append(f"| {k} | {100 * x:.2f} | {len(q)} | {int((q['ret'] > 0).sum())} |")
+        rng, null = np.random.default_rng(1), []
+        c = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, **v}
+        base, a = {}, per["test"][0]
+        for s in S:
+            x = D[s].assign(open=D[s]["close"].shift()).iloc[1:]; q = ed.arrays(x)
+            pool = (q["up"] if v["trend"] else np.ones(len(x), bool)) & (x.index >= a)
+            base[s] = (q, pool, dip_arrays(x, c)["up"][x.index >= a].sum() / pool.sum(), (x["close"].diff() > 0).to_numpy())
+        for _ in range(200):
+            f = lambda s, x: {**base[s][0], "up": base[s][1] & (rng.random(len(x)) < base[s][2]), "rsi": np.zeros(len(x)), "higher": base[s][3]}
+            z = make(v, S, "close", f); null.append((z["ret"].mean(), (z["ret"] > 0).mean()))
+        L += ["", f"Random buy days (same trend filter, exits and rate), 200 tries: average {100 * np.mean([x[0] for x in null]):.3f}% a trade, best {100 * np.max([x[0] for x in null]):.3f}%, wins {100 * np.mean([x[1] for x in null]):.0f}%; the rule {won['avg_trade_pct']}%"]
+        w = e.loc[a:]; w = w.groupby(w.index.to_period("M")).last().pct_change().dropna().to_numpy()
+        b = np.sort([np.prod(1 + rng.choice(w, 12)) - 1 for _ in range(10000)])
+        L.append(f"Twelve months ahead, resampled test months: 1 in 10 below {100 * b[1000]:.1f}%, middle {100 * b[5000]:.1f}%, 1 in 10 above {100 * b[9000]:.1f}%, losing year {100 * (b < 0).mean():.0f}%")
+        for s in S:
+            x = D[s].assign(open=D[s]["close"].shift()).iloc[1:]; q = dip_arrays(x, c)
+            L.append(f"{s}: last bar {x.index[-1].date()}, buy sign on it {bool(q['up'][-1])}, open {[(str(x.index[t['i']].date()), round(100 * t['ret'], 2)) for t in ed.trades(q, c, 0.0) if t['reason'] == 'open']}")
+        L += ["", "| ETF | Bought | Sold | Result % |", "|---|---|---|---|"] + [f"| {t.market} | {t.bought.date()} | {t.sold.date()} | {100 * t.ret:.2f} |" for t in tr[tr["sold"] >= "2026-11-15"].sort_values("sold").itertuples()]
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out

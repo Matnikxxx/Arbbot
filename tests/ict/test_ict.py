@@ -527,3 +527,16 @@ def test_histdata_clock_changes_on_european_dates_from_2019():
     row = b"%s 151400;1;2;0.5;1.5;0\n"
     ny = lambda d: histdata.parse(row % d).index[0].tz_convert("America/New_York").strftime("%H:%M")
     assert [ny(d) for d in (b"20260312", b"20261029", b"20260605", b"20260115", b"20180315")] == ["16:14", "16:14", "15:14", "15:14", "15:14"]
+
+
+def test_dip_signs_use_no_later_bars_and_have_no_edge_on_random_prices():
+    from arbbot.ict import etf_dip as ed, multi as mu
+    c = {"signs": ["down3", "weak", "rsi10", "monday"], "need": 1, "trend": True, "exit": "ma5", "max_days": 10, "rsi": 1, "stop_atr": 1000.0}
+    g = []
+    for d in _etf_panel().values():
+        x = d.assign(open=d["close"].shift()).iloc[1:]
+        q = mu.dip_arrays(x, c)
+        assert (mu.dip_arrays(x.iloc[:-50], c)["up"] == q["up"][:-50]).all()
+        g.append(ed._index_trades({"symbol": "A", "assumed_spread": 0.0}, x, c, "close", {"slip": 0, "finance_long": 0.0}, q)["gross"])
+    g = pd.concat(g)
+    assert len(g) > 300 and abs(g.mean()) < 3.5 * g.std() / len(g) ** 0.5
