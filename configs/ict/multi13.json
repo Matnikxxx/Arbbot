@@ -1,0 +1,268 @@
+{
+  "label": "Round 13, pre-registered 2026-12-27 before its results. The user dropped the index dip rule because 2026 was flat, and asked for forex or indices, 60% wins, a trade most weeks and a profit in 2026. 14 component tests (6 on US100/US500, 4 weekend-gap settings each on forex and on indices). A component qualifies on 2011-2018 with t >= 2 (weekly sums), 60% wins, a positive average and most of its markets ahead; one per idea and group. Only then are 2019-2026 and 2026 read. 2026 is a condition checked last, never used to choose settings. The US indices' test years were seen under other rules. Cumulative trials 364. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "group": "index",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    },
+    {
+      "symbol": "SPXUSD",
+      "group": "index",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "session": [
+        570,
+        960
+      ]
+    },
+    {
+      "symbol": "EURGBP",
+      "group": "fx",
+      "price_range": [
+        0.6,
+        1.1
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "EURCHF",
+      "group": "fx",
+      "price_range": [
+        0.8,
+        1.6
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "AUDNZD",
+      "group": "fx",
+      "price_range": [
+        0.95,
+        1.5
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "AUDCAD",
+      "group": "fx",
+      "price_range": [
+        0.75,
+        1.15
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "NZDCAD",
+      "group": "fx",
+      "price_range": [
+        0.65,
+        1.1
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "GBPCHF",
+      "group": "fx",
+      "price_range": [
+        0.95,
+        1.9
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "EURUSD",
+      "group": "fx",
+      "price_range": [
+        0.8,
+        1.6
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "USDCHF",
+      "group": "fx",
+      "price_range": [
+        0.7,
+        1.2
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    },
+    {
+      "symbol": "USDCAD",
+      "group": "fx",
+      "price_range": [
+        0.9,
+        1.6
+      ],
+      "session": [
+        0,
+        1010
+      ],
+      "commission": 5e-05
+    }
+  ],
+  "components": [
+    {
+      "name": "weak_close",
+      "model": "weak_close",
+      "groups": [
+        "index"
+      ],
+      "exit": "high",
+      "max_days": 10
+    },
+    {
+      "name": "down3",
+      "model": "down3",
+      "groups": [
+        "index"
+      ],
+      "exit": "ma5",
+      "max_days": 10
+    },
+    {
+      "name": "monday",
+      "model": "monday",
+      "groups": [
+        "index"
+      ],
+      "exit": "higher",
+      "max_days": 4
+    },
+    {
+      "name": "month_turn",
+      "model": "month_turn",
+      "groups": [
+        "index"
+      ],
+      "exit": "never",
+      "max_days": 4
+    },
+    {
+      "name": "open_gap0.1",
+      "model": "open_gap",
+      "groups": [
+        "index"
+      ],
+      "gap": 0.1
+    },
+    {
+      "name": "open_gap0.3",
+      "model": "open_gap",
+      "groups": [
+        "index"
+      ],
+      "gap": 0.3
+    },
+    {
+      "name": "weekend_gap0.1_stop1.5",
+      "model": "weekend_gap",
+      "groups": [
+        "fx",
+        "index"
+      ],
+      "gap": 0.1,
+      "stop_x": 1.5
+    },
+    {
+      "name": "weekend_gap0.1_stop3.0",
+      "model": "weekend_gap",
+      "groups": [
+        "fx",
+        "index"
+      ],
+      "gap": 0.1,
+      "stop_x": 3.0
+    },
+    {
+      "name": "weekend_gap0.25_stop1.5",
+      "model": "weekend_gap",
+      "groups": [
+        "fx",
+        "index"
+      ],
+      "gap": 0.25,
+      "stop_x": 1.5
+    },
+    {
+      "name": "weekend_gap0.25_stop3.0",
+      "model": "weekend_gap",
+      "groups": [
+        "fx",
+        "index"
+      ],
+      "gap": 0.25,
+      "stop_x": 3.0
+    }
+  ],
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "min_t": 2.0,
+  "min_win": 60,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/multi13"
+}

@@ -500,3 +500,23 @@ def test_index_dip_account_and_close_timing():
         assert (tr["bought"] == tr["signal"]).all() if w == "close" else (tr["bought"] > tr["signal"]).all()
         one = tr.iloc[[7]]
         assert np.isclose(ed._index_equity(one, {"A": d}, 1.0).iloc[-1] - 1, one["ret"].iloc[0], atol=2e-3)   # compounding only
+
+
+def test_multi_gap_models_have_no_edge_on_a_random_walk():
+    from arbbot.ict import etf_dip as ed, multi as mu, prop_fast as pf
+    rng = np.random.default_rng(4)
+    idx = pd.date_range("2012-01-01", "2018-12-31", freq="1min", tz="America/New_York")
+    idx = idx[(idx.hour != 17) & ((idx.weekday < 4) | ((idx.weekday == 4) & (idx.hour < 17)) | ((idx.weekday == 6) & (idx.hour > 17)))]
+    step = rng.normal(0, 1e-4, (len(idx), 4))
+    first = np.r_[True, np.diff(idx.asi8) > 40 * pf.MIN * (1 if idx.unit == "ns" else 1e-3)]
+    step[first, 0] += rng.normal(0, 3e-3, first.sum())            # real gaps across every close, drawn without any pull back
+    p = 100 * np.exp(np.cumsum(step.ravel())).reshape(-1, 4)
+    df = pd.DataFrame({"open": p[:, 0], "high": p.max(1), "low": p.min(1), "close": p[:, -1], "spread": 1e-9}, index=idx.tz_convert("UTC"))
+    x = pf.light(df, (570, 960))
+    ny = df.assign(day=idx.tz_localize(None).normalize(), mm=idx.hour * 60 + idx.minute)
+    s = ny[(ny["mm"] >= 570) & (ny["mm"] < 960)].groupby("day")
+    panel = {"open": s.agg(open=("open", "first"), high=("high", "max"), low=("low", "min"), close=("close", "last"))}
+    m, cfg = {"symbol": "A", "group": "index"}, {"slip": 0.5, "finance_long": 0.0}
+    for f, c in ((mu.weekend_gap, {"gap": 0.1, "stop_x": 1.5}), (mu.weekend_gap, {"gap": 0.1, "stop_x": 3.0}), (mu.open_gap, {"gap": 0.1})):
+        g = f(m, panel, c, cfg, x)["gross"]
+        assert len(g) > 100 and abs(g.mean()) < 3 * g.std() / len(g) ** 0.5

@@ -1,0 +1,141 @@
+"""Round 13: several short-term ideas on US100, US500 and forex one-minute bars, combined if they qualify. [Experimental]
+
+Daily ideas decide 10 minutes before the cash close on the session so far and fill on the next minute (buy-only):
+  weak_close   above the 200-day average, close in the bottom 20% of the day's range; out above yesterday's high
+  down3        above the average, three lower closes in a row; out above the 5-day average
+  monday       above the average, a down Monday; out at the first higher close
+  month_turn   last-but-one weekday of the month, no trend filter; out after four closes
+Gap ideas use one-minute fills with the stop checked before the target:
+  open_gap     above the average, the cash open is gap x ATR(14) under yesterday's close; buy at 09:31, target that
+               close, out at 15:50, stop one ATR
+  weekend_gap  fade the move from Friday's last price to Sunday 18:30 New York when it exceeds gap x the 14-day mean
+               range; target Friday's price, stop stop_x gaps away, out Monday 16:30
+Costs: spread plus half a spread of slippage, commission on forex, financing per night. Sunday forex spreads are taken
+as twice the FXCM weekday median for that half hour (assumed).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from arbbot.ict import etf_dip as ed, prop_fast as pf
+
+COLS = ["market", "signal", "bought", "sold", "entry", "exit", "gross", "ret"]
+
+
+def daily(m, panel, c, cfg):
+    d = panel["close"]
+    q = ed.arrays(d)
+    cl, h, l = d["close"], d["high"], d["low"]
+    one = np.timedelta64(1, "M")
+    sig = {"weak_close": q["up"] & ((cl - l) < 0.2 * (h - l)).to_numpy(),
+           "down3": q["up"] & (cl.diff() < 0).rolling(3).sum().eq(3).to_numpy(),
+           "monday": q["up"] & (cl.diff() < 0).to_numpy() & (d.index.weekday == 0),
+           "month_turn": np.array([np.busday_count(t, t.astype("datetime64[M]") + one) == 2 for t in d.index.to_numpy().astype("datetime64[D]")])}[c["model"]]
+    q = {**q, "up": sig, "rsi": np.zeros(len(d)), "higher": (cl.diff() > 0).to_numpy(), "never": np.zeros(len(d), bool)}
+    return ed._index_trades(m, d, {"rsi": 1, "stop_atr": 1000.0, **c}, "close", cfg, q)
+
+
+def _trade(m, x, side, a, stop, tgt, end, signal, cfg):
+    e, px, why = pf._exit(x, side, a, end, stop, tgt)
+    en, sp = x["o"][a], x["spread"]
+    gross = side * (px - en) / en
+    fee = ((sp[a] + sp[e]) / 2 * (1 + cfg["slip"]) + (sp[e] if why == "stop" else 0)) / en
+    swap = (x["night"][e] - x["night"][a]) / 365 * (cfg["finance_long"] if side == 1 and m["group"] == "index" else 0.02)
+    day = lambda i: pd.Timestamp(x["date"][i])
+    return {"market": m["symbol"], "signal": signal, "bought": day(a), "sold": day(e), "entry": en, "exit": px, "gross": gross, "ret": gross - fee - swap}
+
+
+def open_gap(m, panel, c, cfg, x):
+    d = panel["open"]                                         # full sessions: yesterday's values are final before the open
+    q, rows = ed.arrays(d), []
+    first = {pd.Timestamp(x["date"][a]): (a, b) for a, b in pf.ps.pm.day_slices(x)}
+    for i in range(1, len(d)):
+        if not q["up"][i - 1] or not np.isfinite(q["atr"][i - 1]) or d.index[i] not in first:
+            continue
+        a, b = first[d.index[i]]
+        a1, e1 = a + np.searchsorted(x["min"][a:b], 571), a + np.searchsorted(x["min"][a:b], 950)
+        if e1 >= b or x["min"][a1] > 575:
+            continue
+        pc, atr, op = q["close"][i - 1], q["atr"][i - 1], x["o"][a1]
+        if x["c"][a1 - 1] < pc - c["gap"] * atr and op < pc:
+            rows.append(_trade(m, x, 1, a1, op - atr, pc, e1, d.index[i], cfg))
+    return pd.DataFrame(rows, columns=COLS)
+
+
+def weekend_gap(m, panel, c, cfg, x):
+    cut = np.flatnonzero(np.diff(x["night"])) + 1
+    seg = [(p, q) for p, q in zip(np.r_[0, cut], np.r_[cut, len(x["o"])]) if q - p > 600]
+    rng = pd.Series([x["h"][p:q].max() - x["l"][p:q].min() for p, q in seg]).rolling(14).mean().to_numpy()
+    rows = []
+    for k in range(14, len(seg) - 1):
+        (p0, q0), (p, q) = seg[k], seg[k + 1]
+        if x["ny"][q0 - 1].weekday() != 4 or x["night"][p] - x["night"][p0] != 3:
+            continue
+        a = p + np.searchsorted(x["mm"][p:q], 90)             # 18:30
+        end = p + np.searchsorted(x["mm"][p:q], 1410)         # Monday 16:30
+        if a >= q or end >= q or x["mm"][a] > 100 or a == p:
+            continue
+        fri, now = x["c"][q0 - 1], x["c"][a - 1]
+        gap = now - fri
+        side = -1 if gap > 0 else 1
+        if abs(gap) > c["gap"] * rng[k] and side * (fri - x["o"][a]) > 0:
+            rows.append(_trade(m, x, side, a, x["o"][a] - side * c["stop_x"] * abs(gap), fri, end, pd.Timestamp(x["date"][a]), cfg))
+    return pd.DataFrame(rows, columns=COLS)
+
+
+def _market(args):
+    m, cfg = args
+    import json
+    from pathlib import Path
+    from arbbot.ict import histdata
+    from arbbot.ict.run import _years
+    df = histdata.load(m["symbol"], _years(cfg["data"]), Path(cfg["data"]["cache"]), m.get("assumed_spread", 0), tuple(m["price_range"]))
+    x = pf.light(df, tuple(m["session"]))
+    panel = ed._index_bars({**m, "tz": "America/New_York"}, cfg) if m["group"] == "index" else None
+    if m["group"] == "fx":
+        s = np.array(json.loads(Path(cfg["fx_spreads"]).read_text())[m["symbol"]])[x["min"] // 30]
+        sunday = x["ny"].weekday == 6
+        x["spread"] = s * np.where(sunday, 2, 1) + m["commission"] * x["c"]
+    out = {}
+    for c in cfg["components"]:
+        if m["group"] in c["groups"]:
+            out[c["name"]] = globals()[c["model"]](m, panel, c, cfg, x) if c["model"] in ("open_gap", "weekend_gap") else daily(m, panel, c, cfg)
+    return m["symbol"], out, panel["open"] if panel else None
+
+
+def run(cfg: dict):
+    from concurrent.futures import ProcessPoolExecutor
+    from pathlib import Path
+    per = cfg["periods"]
+    cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
+    with ProcessPoolExecutor(3) as ex:
+        res = list(ex.map(_market, [(m, cfg) for m in cfg["markets"]]))
+    group = {m["symbol"]: m["group"] for m in cfg["markets"]}
+    L = [f"# ROUND 13\n\n{cfg['label']}\n", "| Component | Group | Dev summary | Before costs, average % | Weeks with a trade % | Markets ahead |", "|---|---|---|---|---|---|"]
+    use = {}
+    for c in cfg["components"]:
+        for g in c["groups"]:
+            t = pd.concat([o[c["name"]] for s, o, _ in res if group[s] == g])
+            q = cut(t, "dev")
+            if len(q) < 30:
+                L.append(f"| {c['name']} | {g} | {len(q)} trades: too few | | | |"); continue
+            s, up = ed.summary(q), q.groupby("market")["ret"].sum() > 0
+            L.append(f"| {c['name']} | {g} | {s} | {100 * q['gross'].mean():.3f} | {ed.weeks(q, *per['dev'])} | {up.sum()}/{len(up)} |")
+            fam = (c["model"], g)
+            if s["t"] >= cfg["min_t"] and s["win_pct"] >= cfg["min_win"] and s["avg_trade_pct"] > 0 and up.mean() > 0.5 and s["t"] > use.get(fam, (0,))[0]:
+                use[fam] = (s["t"], c["name"], t)
+    L += ["", f"Qualified on dev: {[(v[1], k[1]) for k, v in use.items()]}"]
+    if use:
+        L += ["", "| Component | Period | Summary | Weeks with a trade % |", "|---|---|---|---|"]
+        sets = {f"{v[1]} {k[1]}": v[2] for k, v in use.items()}
+        for n, t in {**sets, "ALL": pd.concat(sets.values())}.items():
+            L += [f"| {n} | {k} | {ed.summary(q) if len(q := cut(t, k)) > 2 else len(q)} | {ed.weeks(q, *p)} |" for k, p in per.items()]
+        a = pd.concat(sets.values())
+        for f, nm, z in (("Y", "Year", "2011"), ("M", "Month", "2026-01")):
+            g = a[a["sold"] >= z].groupby(a["sold"].dt.to_period(f))["ret"].agg(["count", "sum", lambda v: (v > 0).mean()])
+            L += ["", f"| {nm} | Trades | Sum of trade results % | Win % |", "|---|---|---|---|"] + [f"| {k} | {int(r.iloc[0])} | {100 * r.iloc[1]:.2f} | {100 * r.iloc[2]:.0f} |" for k, r in g.iterrows()]
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+    return out
