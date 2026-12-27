@@ -62,7 +62,9 @@ The ten folders:
 
 **US100 ten-day low, and the stack of three**: `35_US100_TEN_DAY_LOW/` (73% wins with a loss of 1.6 wins; stacked with the gold flush and USDJPY four down: 141 trades since 2022, 77% wins, a gain every year).
 
-**US100 and US500 oversold limit order**: `37_INDEX_OVERSOLD_LIMIT/` (73% wins in both periods, a loss of 1.1 to 1.5 wins, every year since 2011 up, about 29 trades a year since 2022; candidate 1 of 5).
+**US100 and US500 oversold limit order**: `37_INDEX_OVERSOLD_LIMIT/` (73% wins in both periods, a loss of 1.1 to 1.5 wins, every year since 2011 up, about 29 trades a year since 2022; number 1 of 5, accepted by the user).
+
+**AUDCAD and NZDCAD snap-back**: `38_AUDCAD_NZDCAD_SNAPBACK/` (86% wins since 2022, a loss of 2.6 wins, about 15 trades a year, all five years up; candidate 2 of 5).
 
 **Not a strategy**: `36_FRESH_START_SEARCH/` (gap fills, stretched forex crosses and pair ratios, 11,235 versions: nothing accepted).
 

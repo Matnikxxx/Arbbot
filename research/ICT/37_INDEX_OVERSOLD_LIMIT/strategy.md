@@ -1,4 +1,4 @@
-# 37. US100 and US500 oversold limit order [Experimental]: candidate 1 of 5
+# 37. US100 and US500 oversold limit order [Experimental]: number 1 of 5, accepted by the user 2026-12-27
 
 2026-12-27. HistData minute bars to 2026-11-13. Net of an assumed 0.02% a trade and 6% a year financing. R is the amount lost at the stop,
 before costs. Scripts and output: `results/ict/oversold-limit` (the scripts read price files from the session's scratch folder).

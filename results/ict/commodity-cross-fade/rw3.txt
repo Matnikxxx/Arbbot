@@ -1,0 +1,2 @@
+limit 0.75 trades 1770 win 0.767 avg R (only financing charged) -0.0145 t -1.22
+limit 1.0 trades 1015 win 0.772 avg R (only financing charged) -0.015 t -1.04
