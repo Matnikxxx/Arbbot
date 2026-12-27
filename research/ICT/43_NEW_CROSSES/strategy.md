@@ -43,3 +43,13 @@ too (-0.050R on the yen crosses and NZDUSD, -0.016R on silver).
 **Chosen rule.** Sell silver (XAGUSD) after a close in the lowest fifth of the day's range. Limit a quarter of an average range above the close, stop 2 ranges, out at
 the first 16:39 close in profit or after five days. Assumed cost 0.05%. 2011-2021: 303 trades, 81.5% wins, +0.08R, t 3.25, loss 2.6 wins, 9 of 11
 years up. Same pass test as above.
+
+## Result of the second read
+
+**Failed.** 2022-2026: 142 trades, 65.5% wins, -0.086R, down in every year. Rejected.
+
+## Clean test of cards 39 and 41, planned before reading
+
+Cards 39 and 41 were chosen after 2022-2026 had been read many times. HistData has forex prices before 2011 that no round here has read. Both rules
+will be run on them unchanged, once, with the assumed cost and with twice that cost, since spreads were wider then. Pass test: gains, and beats random days with
+the same order and exits.
