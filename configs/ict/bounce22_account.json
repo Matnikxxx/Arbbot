@@ -1,0 +1,37 @@
+{
+  "label": "Round 22 follow-up: the frozen rule half_higher_notrend, buy only, on QQQ (US100) and DIA (US30), which qualified on 2000-2018 and passed from 2019 at the signal close. No new trial. [Experimental]",
+  "data": {
+    "source": "twelvedata"
+  },
+  "symbols": [
+    "QQQ",
+    "DIA"
+  ],
+  "end": "2026-12-26",
+  "rule": {
+    "signs": [
+      "half"
+    ],
+    "need": 1,
+    "exit": "higher",
+    "trend": false
+  },
+  "cost": 0.0002,
+  "slip": 0.5,
+  "finance_long": 0.06,
+  "periods": {
+    "dev": [
+      "2000-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/bounce22-account"
+}

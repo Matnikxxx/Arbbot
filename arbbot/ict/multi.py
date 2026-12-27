@@ -349,3 +349,43 @@ def day_dip(m, panel, c, cfg, x):
         if len(hit) and x["o"][a1 + hit[0] + 1] < op:
             rows.append(_trade(m, x, 1, a1 + hit[0] + 1, 0.0, op if c["target"] else np.inf, e1, d.index[i], cfg))
     return pd.DataFrame(rows, columns=COLS)
+
+
+def account_report(cfg: dict):
+    """One frozen dip rule as an account, for both fills: years, months, weeks, drawdown, higher costs and random buy days."""
+    from pathlib import Path
+    from arbbot.twelvedata import fetch_prices
+    c, per, S, D = {"rsi": 1, "stop_atr": 1000.0, "max_days": 10, **cfg["rule"]}, cfg["periods"], cfg["symbols"], {}
+    for s in S:
+        d = fetch_prices(s, "1993-01-01", cfg["end"])[["open", "high", "low", "close"]].astype(float)
+        d.index = pd.DatetimeIndex(d.index).tz_localize(None).normalize()
+        D[s] = d
+    L = [f"# ACCOUNT\n\n{cfg['label']}\n"]
+    for fill in ("open", "close"):
+        X = {s: d if fill == "open" else d.assign(open=d["close"].shift()).iloc[1:] for s, d in D.items()}
+        Q = {s: dip_arrays(x, c) for s, x in X.items()}
+        mk = lambda q, cost=cfg["cost"]: pd.concat([ed._index_trades({"symbol": s, "assumed_spread": 0.0}, X[s], c, fill, cfg, q[s]) for s in S], ignore_index=True).pipe(lambda t: t.assign(ret=t["ret"] - cost))
+        t = mk(Q); e = {z: ed._index_equity(t, D, z) for z in (0.5, 1.0)}
+        cut = lambda t, k: t[(t["signal"] >= per[k][0]) & (t["signal"] <= per[k][1])]
+        L += ["", f"## Filled at the {'next open' if fill == 'open' else 'signal close'}", "", "| Period | Trades | Weeks with a buy % | Account, half in each | Account, full in each |", "|---|---|---|---|---|"]
+        for k, (a, b) in per.items():
+            L.append(f"| {k} | {ed.summary(cut(t, k))} | {ed.weeks(cut(t, k), a, b)} | {ed.perf(e[0.5].loc[a:b] / e[0.5].loc[:a].iloc[-1])} | {ed.perf(e[1.0].loc[a:b] / e[1.0].loc[:a].iloc[-1])} |")
+        L += [f"- {s} from 2019: {ed.summary(q)}" for s in S if len(q := cut(t[t["market"] == s], "test"))]
+        L += [f"- costs x{k} from 2019: {ed.summary(cut(mk(Q, k * cfg['cost']), 'test'))}" for k in (2, 3, 5)]
+        rng, null = np.random.default_rng(1), []
+        for _ in range(200):
+            z = cut(mk({s: {**Q[s], "up": rng.random(len(X[s])) < Q[s]["up"].mean()} for s in S}), "test")
+            null.append((z["ret"].mean(), (z["ret"] > 0).mean()))
+        L.append(f"- random buy days from 2019, same exits: average {100 * np.mean([n[0] for n in null]):.3f}% a trade, best of 200 {100 * max(n[0] for n in null):.3f}%, wins {100 * np.mean([n[1] for n in null]):.0f}%")
+        for f, z in (("Y", "2000"), ("M", "2025-01"), ("W-SUN", "2026-11-30")):
+            r = pd.DataFrame({k: (g := v.groupby(v.index.to_period(f)).last()) / g.shift().fillna(1) - 1 for k, v in e.items()})
+            L += ["", f"| {f[0]} | Half in each % | Full in each % | Trades sold | Win % |", "|---|---|---|---|---|"]
+            for i, v in r[r.index >= pd.Period(z, f)].iterrows():
+                q = t[t["sold"].dt.to_period(f) == i]; L.append(f"| {i} | {100 * v[0.5]:.2f} | {100 * v[1.0]:.2f} | {len(q)} | {100 * (q['ret'] > 0).mean():.0f} |")
+        L += ["", "| Market | Bought | Sold | Result % |", "|---|---|---|---|"] + [f"| {x.market} | {x.bought.date()} | {x.sold.date()} | {100 * x.ret:.2f} |" for x in t[t["sold"] >= "2026-12-01"].sort_values("sold").itertuples()]
+        for s in S:
+            o = [(str(X[s].index[x["i"]].date()), round(100 * x["ret"], 2)) for x in ed.trades(Q[s], c, 0.0) if x["reason"] == "open"]
+            L.append(f"\n{s}: last bar {X[s].index[-1].date()}, buy sign {bool(Q[s]['up'][-1])}, open trades {o}")
+    out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
+    return out
