@@ -60,6 +60,8 @@ The ten folders:
 
 **Not a strategy**: `30_MIX_AND_LEARNING_SEARCH/` (momentum plus dips, a yearly re-trained model, month-end).
 
+**High win-rate, rare setups**: `33_OVERSOLD_HIGH_WIN/` (US500 oversold: 92% wins, 91 trades since 2022; USDJPY four down: 26 trades, no loss; both picked after seeing 2022-2026).
+
 **US100 three rules**: `32_US100_THREE_RULES/` (two dip rules plus intraday momentum, sized by volatility; about 25% a year at double size with a -24% worst drop; 46% wins).
 
 **Weekly flush, and the four-part account**: `31_WEEKLY_FLUSH/` (gold and US100 flush buys plus the two dip rules; 61% wins, 1.9 trades a week since 2023; assembled after seeing the results). The same card records the failed every-candle pattern search.

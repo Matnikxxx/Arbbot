@@ -1,0 +1,80 @@
+all chosen on old data: 243 profitable new % 70 median new win 77 win>=75 % 58
+by market profitable: {('AUDUSD', -1): (3, 100), ('AUDUSD', 1): (5, 60), ('EURUSD', -1): (6, 83), ('GBPUSD', -1): (14, 64), ('NSXUSD', 1): (103, 72), ('SPXUSD', 1): (52, 77), ('USDJPY', -1): (5, 100), ('USDJPY', 1): (42, 50), ('XAUUSD', -1): (8, 62), ('XAUUSD', 1): (5, 100)}
+
+FROZEN and its sisters
+NSXUSD upclose 0 | old n  96 win  68 avg +0.48% t +4.11 worst -4.1% total +46.3% | new n  43 win  60 avg +0.20% t +0.83 worst -7.0% total +8.5%
+NSXUSD upclose 3 | old n  99 win  69 avg +0.38% t +2.28 worst -8.5% total +37.5% | new n  44 win  61 avg +0.11% t +0.41 worst -7.2% total +5.0%
+NSXUSD ma5 0 | old n  85 win  84 avg +0.96% t +5.71 worst -5.5% total +81.5% | new n  33 win  67 avg +0.03% t +0.06 worst -8.8% total +0.8%
+NSXUSD ma5 3 | old n  90 win  82 avg +0.83% t +3.47 worst -8.5% total +74.4% | new n  37 win  68 avg +0.01% t +0.03 worst -5.8% total +0.5%
+NSXUSD rsi65 0 | old n  84 win  80 avg +1.04% t +5.50 worst -5.5% total +87.1% | new n  31 win  65 avg -0.14% t -0.29 worst -8.8% total -4.3%
+NSXUSD rsi65 3 | old n  89 win  79 avg +0.83% t +3.15 worst -8.5% total +73.6% | new n  36 win  67 avg -0.14% t -0.33 worst -5.8% total -4.9%
+NSXUSD tp.5 0 | old n 100 win  97 avg +0.53% t +8.73 worst -2.8% total +53.1% | new n  36 win  86 avg +0.10% t +0.33 worst -8.7% total +3.6%
+NSXUSD tp.5 3 | old n 105 win  94 avg +0.42% t +4.71 worst -4.1% total +44.2% | new n  42 win  86 avg -0.04% t -0.14 worst -7.2% total -1.8%
+NSXUSD tp1 0 | old n  88 win  91 avg +0.89% t +6.89 worst -5.5% total +78.2% | new n  31 win  71 avg -0.19% t -0.34 worst -8.8% total -5.8%
+NSXUSD tp1 3 | old n  91 win  87 avg +0.64% t +3.54 worst -8.5% total +58.3% | new n  39 win  72 avg -0.15% t -0.37 worst -5.8% total -6.0%
+SPXUSD upclose 0 | old n  88 win  66 avg +0.27% t +2.34 worst -4.0% total +23.7% | new n  36 win  50 avg -0.07% t -0.31 worst -4.7% total -2.4%
+SPXUSD upclose 3 | old n  92 win  67 avg +0.25% t +1.85 worst -4.0% total +22.7% | new n  36 win  50 avg -0.07% t -0.33 worst -4.9% total -2.6%
+SPXUSD ma5 0 | old n  80 win  76 avg +0.62% t +4.42 worst -3.7% total +49.8% | new n  29 win  55 avg -0.03% t -0.07 worst -6.5% total -0.8%
+SPXUSD ma5 3 | old n  86 win  76 avg +0.51% t +3.05 worst -4.0% total +43.8% | new n  32 win  56 avg +0.05% t +0.16 worst -3.6% total +1.5%
+SPXUSD rsi65 0 | old n  79 win  80 avg +0.72% t +5.12 worst -3.6% total +57.0% | new n  27 win  59 avg -0.09% t -0.20 worst -6.5% total -2.4%
+SPXUSD rsi65 3 | old n  86 win  79 avg +0.59% t +3.46 worst -4.0% total +51.0% | new n  31 win  55 avg -0.09% t -0.25 worst -4.8% total -2.9%
+SPXUSD tp.5 0 | old n  89 win  94 avg +0.28% t +4.13 worst -2.9% total +24.8% | new n  35 win  94 avg +0.16% t +0.78 worst -6.1% total +5.6%
+SPXUSD tp.5 3 | old n  96 win  91 avg +0.13% t +1.25 worst -4.0% total +12.2% | new n  37 win  89 avg +0.08% t +0.44 worst -4.4% total +3.0%
+SPXUSD tp1 0 | old n  80 win  89 avg +0.58% t +6.23 worst -2.9% total +46.1% | new n  26 win  69 avg -0.65% t -1.20 worst -7.8% total -16.9%
+SPXUSD tp1 3 | old n  90 win  86 avg +0.40% t +2.95 worst -4.0% total +35.6% | new n  31 win  68 avg -0.26% t -0.77 worst -4.8% total -8.1%
+      size  <lambda_0>  <lambda_1>  losing
+sold                                      
+2012    11          91        3.67       1
+2013    13         100        6.53       0
+2014    16         100        9.99       0
+2015    12         100        7.54       0
+2016     5         100        2.06       0
+2017     9         100        3.78       0
+2018     8         100        5.88       0
+2019     6          83        0.65       1
+2020     6         100        6.29       0
+2021    14          93        6.74       1
+2022     3          67        0.87       1
+2023     7          86       -0.30       1
+2024    10          80        1.08       2
+2025     7          86       -3.58       1
+2026     9         100        5.58       0
+          date       sold     r
+100 2022-01-06 2022-01-06  0.83
+101 2022-01-14 2022-01-14  0.92
+102 2022-01-19 2022-02-02 -0.88
+103 2023-02-22 2023-02-23  1.04
+104 2023-04-27 2023-04-27  0.76
+105 2023-08-07 2023-08-21 -4.17
+106 2023-09-18 2023-09-18  0.56
+107 2023-09-21 2023-09-29  0.42
+108 2023-10-20 2023-11-02  0.61
+109 2023-12-07 2023-12-07  0.48
+110 2024-01-04 2024-01-04  0.47
+111 2024-01-05 2024-01-05  0.45
+112 2024-04-05 2024-04-05  0.53
+113 2024-04-16 2024-04-16  0.66
+114 2024-04-18 2024-04-24  0.59
+115 2024-07-18 2024-08-01 -3.09
+116 2024-08-08 2024-08-08  1.18
+117 2024-08-30 2024-09-13 -0.80
+118 2024-11-01 2024-11-01  0.56
+119 2024-12-19 2024-12-20  0.54
+120 2025-01-02 2025-01-03  0.75
+121 2025-02-24 2025-03-10 -8.70
+122 2025-10-13 2025-10-15  0.67
+123 2025-11-07 2025-11-10  1.66
+124 2025-11-14 2025-11-14  0.64
+125 2025-11-21 2025-11-21  0.95
+126 2025-12-15 2025-12-22  0.45
+127 2026-01-21 2026-01-21  0.54
+128 2026-03-09 2026-03-09  0.76
+129 2026-03-13 2026-03-17  0.70
+130 2026-06-08 2026-06-08  0.64
+131 2026-06-11 2026-06-11  0.84
+132 2026-07-27 2026-08-03  0.61
+133 2026-09-16 2026-09-16  0.42
+134 2026-10-15 2026-10-15  0.50
+135 2026-10-19 2026-10-19  0.58
+2012 2021 random uptrend days, same exit: win 88.2 avg 0.123 95th pct avg 0.337
+2022 2026 random uptrend days, same exit: win 85.1 avg 0.033 95th pct avg 0.502

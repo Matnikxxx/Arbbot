@@ -1,0 +1,41 @@
+('XAUUSD', -1, 'rsi2<10+ibs<.2', 'up50', 'tp.5', 3) 
+   old 34 win 97 t 10.2 | new n  13 win  77 avg +0.03% t +0.07 worst -3.4% total +0.5% {'up': 2, 'yrs': 4, 'ml': 2} | random win 78.0 avg -0.035 beats 49 %
+('USDJPY', 1, 'rsi2<5', 'up50', 'tp.5', 3) 
+   old 20 win 100 t 8.8 | new n   8 win  88 avg +0.05% t +0.17 worst -2.2% total +0.4% {'up': 3, 'yrs': 4, 'ml': 1} | random win 86.0 avg 0.074 beats 44 %
+('NSXUSD', 1, '10d low+ibs<.2', 'up200', 'tp.5', 0) 
+   old 100 win 97 t 8.7 | new n  36 win  86 avg +0.10% t +0.33 worst -8.7% total +3.6% {'up': 3, 'yrs': 5, 'ml': 2} | random win 85.0 avg 0.057 beats 57 %
+('SPXUSD', 1, 'below band', 'up200', 'tp1', 0) 
+   old 47 win 94 t 6.4 | new n  23 win  83 avg +0.30% t +0.73 worst -6.0% total +6.8% {'up': 3, 'yrs': 5, 'ml': 1} | random win 72.0 avg -0.028 beats 79 %
+('GBPUSD', -1, 'below band', 'up200', 'tp.5', 3) 
+   old 24 win 96 t 4.8 | new n   8 win  62 avg -0.19% t -0.50 worst -2.4% total -1.5% {'up': 3, 'yrs': 4, 'ml': 2} | random win 79.0 avg -0.059 beats 32 %
+('EURUSD', -1, 'big drop', 'up200', 'tp.5', 0) 
+   old 64 win 92 t 4.0 | new n  28 win  86 avg -0.03% t -0.13 worst -4.2% total -0.8% {'up': 3, 'yrs': 5, 'ml': 3} | random win 82.0 avg 0.016 beats 38 %
+('USDJPY', -1, '10d low+ibs<.2', 'up200', 'tp.5', 0) 
+   old 41 win 83 t 3.7 | new n  25 win  80 avg +0.05% t +0.26 worst -2.8% total +1.2% {'up': 1, 'yrs': 4, 'ml': 2} | random win 74.0 avg -0.157 beats 80 %
+('AUDUSD', -1, '3d drop 2atr', 'up200', 'tp.5', 0) 
+   old 29 win 90 t 2.5 | new n   8 win  88 avg +0.08% t +0.19 worst -2.9% total +0.7% {'up': 2, 'yrs': 3, 'ml': 1} | random win 80.0 avg -0.017 beats 54 %
+('XAUUSD', 1, '3 down+ibs<.2', 'up200', 'tp.5', 3) 
+   old 28 win 89 t 2.5 | new n  30 win  87 avg +0.20% t +0.58 worst -8.0% total +5.9% {'up': 4, 'yrs': 5, 'ml': 2} | random win 83.0 avg 0.117 beats 62 %
+('AUDUSD', 1, '3 down+ibs<.2', 'up200', 'tp.5', 0) 
+   old 25 win 92 t 2.4 | new n  19 win  79 avg -0.01% t -0.04 worst -3.2% total -0.2% {'up': 3, 'yrs': 4, 'ml': 2} | random win 79.0 avg -0.098 beats 60 %
+
+STACK of all, % of position
+      size  <lambda_0>  <lambda_1>  losing
+sold                                      
+2022    35          77         1.2       4
+2023    41          83        -0.6       4
+2024    42          83         8.1       2
+2025    44          84         1.1       2
+2026    36          86         6.8       3
+
+of 243 chosen on old data, meet everything 2022-26: 10 | of all 6894 versions: 131
+('USDJPY', 1, '4 down', 'any', 'tp.5', 3) n  26 win 100 avg +0.43% t +15.14 worst +0.2% total +11.2% | old n  75 win  91 avg +0.16% t +2.05 worst -3.0% total +11.7%
+('GBPUSD', -1, '4 down', 'up200', 'tp.5', 0) n  13 win 100 avg +0.37% t +6.91 worst +0.2% total +4.9% | old n  30 win  93 avg +0.30% t +3.18 worst -2.1% total +8.9%
+('GBPUSD', -1, '4 down', 'up200', 'tp.5', 3) n  13 win 100 avg +0.37% t +6.91 worst +0.2% total +4.9% | old n  30 win  93 avg +0.29% t +3.04 worst -2.2% total +8.8%
+('USDJPY', 1, 'below band', 'down200', 'tp.5', 0) n  16 win  94 avg +0.40% t +4.65 worst -0.7% total +6.5% | old n  47 win  89 avg +0.19% t +2.96 worst -1.2% total +8.7%
+('USDJPY', 1, 'rsi2<5', 'down200', 'tp1', 0) n  15 win  93 avg +0.73% t +3.68 worst -1.8% total +11.0% | old n  50 win  82 avg +0.30% t +2.25 worst -3.0% total +14.9%
+('USDJPY', 1, 'rsi2<15', 'any', 'tp.5', 0) n  87 win  90 avg +0.22% t +2.82 worst -3.1% total +18.9% | old n 217 win  88 avg +0.11% t +2.04 worst -4.5% total +22.9%
+('SPXUSD', 1, 'rsi2<10', 'any', 'tp.5', 3) n  91 win  92 avg +0.34% t +2.75 worst -6.6% total +30.5% | old n 156 win  91 avg +0.22% t +2.04 worst -10.0% total +34.3%
+('USDJPY', 1, 'rsi2<5', 'any', 'tp.5', 3) n  38 win  95 avg +0.26% t +1.91 worst -4.0% total +9.9% | old n  97 win  90 avg +0.14% t +2.02 worst -3.0% total +13.8%
+('EURUSD', -1, 'big drop', 'up50', 'tp.5', 0) n  24 win  88 avg +0.19% t +1.41 worst -1.7% total +4.4% | old n  40 win  92 avg +0.23% t +3.46 worst -1.4% total +9.1%
+('USDJPY', 1, 'rsi2<15', 'up200', 'tp.5', 0) n  50 win  88 avg +0.12% t +1.11 worst -2.7% total +6.0% | old n 114 win  89 avg +0.18% t +2.76 worst -4.5% total +20.4%
