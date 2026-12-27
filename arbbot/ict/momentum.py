@@ -151,7 +151,7 @@ def run(cfg: dict):
             t = pd.concat([res[s][c["name"]] for s in S], ignore_index=True); q = cut(t, "dev"); s = ed.summary(q)
             up = q.groupby("market")["ret"].sum() > 0
             L.append(f"| {c['name']} | {g} | {s} | {100 * q['gross'].mean():.3f} | {ed.weeks(q, *per['dev'])} | {up.sum()}/{len(up)} |")
-            if s["t"] >= cfg["min_t"] and s["avg_trade_pct"] > 0 and up.mean() > 0.5:
+            if s["t"] >= cfg["min_t"] and s["win_pct"] >= cfg.get("min_win", 0) and s["avg_trade_pct"] > 0 and up.mean() > 0.5:
                 ok.append((g, c["name"], t))
     L += ["", f"Qualified on dev: {[o[:2] for o in ok]}"]
     for g, n, t in ok:
@@ -256,3 +256,36 @@ def vendor(cfg: dict):
     out = Path(cfg["out"]); out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(L + ["", "END OF ROUND"]) + "\n")
     return out
+
+
+def first_break(m, p, c):
+    """One trade a day: the first noise-band break seen at a 30-minute check. `side`: both, long, or trend (long above the
+    200-day average, short below, on yesterday's close). Out at the session's end, or earlier at `target` / `stop` times the
+    14-day mean session range; the stop is checked first inside a minute, and a target needs a trade through it."""
+    O, H, Lo, C = p["open"], p["high"], p["low"], p["close"]
+    n = O.shape[1]
+    sig = pd.DataFrame(np.abs(C / O[:, :1] - 1)).rolling(14).mean().shift().to_numpy()
+    rng = pd.Series(H.max(1) - Lo.min(1)).rolling(14).mean().shift().to_numpy()
+    last = pd.Series(C[:, -1]); up = (last > last.rolling(200).mean()).shift(fill_value=False).to_numpy()
+    L = []
+    for d in range(200, len(O)):
+        hi, lo = max(O[d, 0], C[d - 1, -1]), min(O[d, 0], C[d - 1, -1])
+        for j in range(29, n - 30, 30):
+            s = 1 if C[d, j] > hi * (1 + sig[d, j]) else -1 if C[d, j] < lo * (1 - sig[d, j]) else 0
+            if c["side"] == "long" and s < 0 or c["side"] == "trend" and s and s != (1 if up[d] else -1):
+                s = 0
+            if not s:
+                continue
+            a, en, ex = j + 1, O[d, j + 1], O[d, -1]
+            if c.get("target"):
+                t, k = en + s * c["target"] * rng[d], en - s * c["stop"] * rng[d]
+                bad = np.flatnonzero((Lo[d, a:-1] <= k) if s > 0 else (H[d, a:-1] >= k))
+                good = np.flatnonzero((H[d, a:-1] > t) if s > 0 else (Lo[d, a:-1] < t))
+                b, g = (bad[0] if len(bad) else n), (good[0] if len(good) else n)
+                if b < n and b <= g:
+                    ex = (min if s > 0 else max)(k, O[d, a + b])
+                elif g < n:
+                    ex = t
+            L.append((d, d, s, en, ex))
+            break
+    return _rows(m, p, L)

@@ -552,7 +552,7 @@ def test_momentum_rules_have_no_edge_on_a_random_walk_and_use_no_later_bars():
     df = pd.DataFrame({"open": p[:, 0], "high": p.max(1), "low": p.min(1), "close": p[:, -1]}, index=idx.tz_convert("UTC"))
     m = {"symbol": "A", "cost_abs": 0.0, "cost_frac": 0.0, "finance": 0.0}
     P, Q = mo.panel(df, 570, 960), mo.panel(df.iloc[:-390 * 100], 570, 960)
-    for f, c in ((mo.noise, {"band": 1.0, "short": True}), (mo.orb, {"n": 15, "short": True}), (mo.last30, {}), (mo.trend, {"n": 20, "out": 10, "short": True})):
+    for f, c in ((mo.noise, {"band": 1.0, "short": True}), (mo.orb, {"n": 15, "short": True}), (mo.last30, {}), (mo.first_break, {"side": "both"}), (mo.first_break, {"side": "trend", "target": 0.3, "stop": 0.6}), (mo.trend, {"n": 20, "out": 10, "short": True})):
         a, b = f(m, P, c), f(m, Q, c)
         assert a.iloc[:len(b) - 1].equals(b.iloc[:-1]) and len(b) > 20
         assert abs(a["gross"].mean()) < 3 * a["gross"].std() / len(a) ** 0.5

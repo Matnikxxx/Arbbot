@@ -1,0 +1,124 @@
+{
+  "label": "Round 20, pre-registered 2026-12-27 before its results. The user wants 50 to 60% wins, a trade every week and +10% in 2026. Same noise-band entry, first break of the day only, with exits that win more often. 9 settings on US100 (US500 is a cross-check). 2011-2018 at 0.01% a round trip: t >= 2, 52% wins, positive. If several qualify, the one with most weeks, then the higher t. Then 2019 onward at the real point cost: t >= 1.65, 50% wins. The entry's 2019-2026 results with other exits were seen in round 18. Cumulative trials 506. [Experimental]",
+  "data": {
+    "source": "histdata",
+    "start": "2010-11-14",
+    "end": "2026-12-31",
+    "cache": "data/ict/histdata"
+  },
+  "markets": [
+    {
+      "symbol": "NSXUSD",
+      "assumed_spread": 1.5,
+      "price_range": [
+        1000,
+        60000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    },
+    {
+      "symbol": "SPXUSD",
+      "assumed_spread": 0.5,
+      "price_range": [
+        500,
+        15000
+      ],
+      "session": [
+        570,
+        960
+      ],
+      "finance": 0.06
+    }
+  ],
+  "components": [
+    {
+      "name": "both_close",
+      "model": "first_break",
+      "side": "both"
+    },
+    {
+      "name": "both_t0.5_s0.5",
+      "model": "first_break",
+      "side": "both",
+      "target": 0.5,
+      "stop": 0.5
+    },
+    {
+      "name": "both_t0.3_s0.6",
+      "model": "first_break",
+      "side": "both",
+      "target": 0.3,
+      "stop": 0.6
+    },
+    {
+      "name": "long_close",
+      "model": "first_break",
+      "side": "long"
+    },
+    {
+      "name": "long_t0.5_s0.5",
+      "model": "first_break",
+      "side": "long",
+      "target": 0.5,
+      "stop": 0.5
+    },
+    {
+      "name": "long_t0.3_s0.6",
+      "model": "first_break",
+      "side": "long",
+      "target": 0.3,
+      "stop": 0.6
+    },
+    {
+      "name": "trend_close",
+      "model": "first_break",
+      "side": "trend"
+    },
+    {
+      "name": "trend_t0.5_s0.5",
+      "model": "first_break",
+      "side": "trend",
+      "target": 0.5,
+      "stop": 0.5
+    },
+    {
+      "name": "trend_t0.3_s0.6",
+      "model": "first_break",
+      "side": "trend",
+      "target": 0.3,
+      "stop": 0.6
+    }
+  ],
+  "sets": {
+    "us100": [
+      "NSXUSD"
+    ],
+    "us500_check": [
+      "SPXUSD"
+    ]
+  },
+  "fx_spreads": "configs/ict/fx_spreads.json",
+  "slip": 0.5,
+  "min_t": 2.0,
+  "periods": {
+    "dev": [
+      "2011-01-01",
+      "2018-12-31"
+    ],
+    "test": [
+      "2019-01-01",
+      "2026-12-31"
+    ],
+    "y2026": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "out": "results/ict/momentum20",
+  "dev_cost": 0.0001,
+  "min_win": 52
+}
