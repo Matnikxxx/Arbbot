@@ -72,6 +72,8 @@ Seven searches, chosen on 2011-2021 and compared with shuffled signals. None bea
 
 ## Limits
 
+- **Clean test on daily prices before 2010-11 (2026-12-28, card 44)**: 583 trades, 69.5% wins, +0.025R, t 0.84. Close to zero, though the daily tester understates
+  this rule. The same rule lost on US500 and US30.
 - **This is the weakest of the three.** t is below 2 in both periods, it was found among a very large number of versions, it was chosen
   after seeing 2022-2026, and it works in one market only. It could still be luck.
 - 2015 lost 9.3% at 2% risk. Expect losing years.

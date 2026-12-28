@@ -55,6 +55,8 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
 
 ## How it was chosen, and limits
 
+- **Clean test on daily prices before 2010-11 (2026-12-28, card 44)**: 667 trades, 63.9% wins, +0.038R, t 1.94, better than random days. About a quarter of
+  the backtest average; it lost before 1993.
 - 143,572 scored combinations (sign, trend filter, entry, exit, market group, side). They overlap heavily.
 - It was picked after its 2022-2026 results had been seen. By old data alone, asking for every year up and then the fewest losing months, it
   comes second of 30; the first made money but had one losing year. Those 30 later won 67% on average and 73% of them gained, so expect less

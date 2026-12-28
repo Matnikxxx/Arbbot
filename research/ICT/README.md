@@ -72,6 +72,8 @@ The ten folders:
 
 **Buy the dollar after a dip in a quiet market**: `41_DOLLAR_DIP_CALM/` (USDJPY buys, AUDUSD sells; 89% wins before 2022, 59 of 61 since, about 12 trades a year, 2 to 5% a year at 2% risk; dropped 2026-12-28 after it failed a clean test on 2001-2010 prices, see card 43).
 
+**Buy a close at the low, 1:2**: `44_INDEX_LOW_CLOSE_1TO2/` (US100, US500; 46% wins since 2011, 37% before 2010 on daily bars; weak pass of a clean test; candidate for number 4).
+
 **Not a strategy**: `43_NEW_CROSSES/` (two rules locked on old data failed on unread prices; clean 2000-2010 test of cards 39 and 41).
 
 **Not a strategy**: `42_PERFECT_RECORD_SEARCH/` (rules that never lost before 2022 won 86.6% afterwards, the same as shuffled signals).
