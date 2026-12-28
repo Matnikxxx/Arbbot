@@ -74,6 +74,8 @@ The ten folders:
 
 **Buy a close at the low, 1:2**: `44_INDEX_LOW_CLOSE_1TO2/` (US100, US500; 46% wins since 2011, 37% before 2010 on daily bars; weak pass of a clean test; candidate for number 4).
 
+**Index dip, 85% wins since 2011**: `46_INDEX_BAND_HALF_RANGE/` (US100, US500; loss about 2 wins; 73.5% wins and a small gain before 2010-11, below its pass mark; 95% overlap with card 37; not accepted).
+
 **Not a strategy**: `45_NZDCAD_DEEP_SNAPBACK/` (68% then 74% wins since 2011, 52% and a loss before; no rule found with 65% wins and half-size losses).
 
 **Not a strategy**: `43_NEW_CROSSES/` (two rules locked on old data failed on unread prices; clean 2000-2010 test of cards 39 and 41).
