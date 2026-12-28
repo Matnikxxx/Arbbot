@@ -134,6 +134,8 @@ def yahoo(symbol: str, interval: str, period: str) -> pd.DataFrame:
     p = r["indicators"]["quote"][0]
     q = pd.DataFrame({k: p[k] for k in ("open", "high", "low", "close")}, index=pd.to_datetime(r["timestamp"], unit="s", utc=True)).dropna()
     q.index = q.index.tz_convert("America/New_York").tz_localize(None).as_unit("ns")
+    if interval != "1d":                                                # the bar still forming carries the time of the last tick
+        q = q[(q.index.minute % 5 == 0) & (q.index.second == 0)]
     return q[~q.index.duplicated(keep="last")].sort_index()
 
 
@@ -181,6 +183,9 @@ def signals(start: str) -> pd.DataFrame:
     for x in (*INDEX, *FOREX):
         data[x] = load(x, now)
     t = pd.concat([trades(card, x, *data[x]) for card, r in RULES.items() for x in r["markets"]])
+    late = t[(t["card"] == 39) & (t["status"] == "closed") & (pd.DatetimeIndex(t["exit_time"]).hour != 16)]
+    if len(late):
+        raise RuntimeError(f"forex exits away from 16:40, check the bars:\n{late}")
     first = max(q.index[0] for q, _ in data.values())
     print(f"signals can be checked from {first.date()}", file=sys.stderr)
     return t[pd.to_datetime(t["signal_day"]) >= max(pd.Timestamp(start), first.normalize() + pd.Timedelta("1D"))]
