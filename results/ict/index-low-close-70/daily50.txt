@@ -1,0 +1,15 @@
+=== RESULT ===
+US100+US500, 2011-2026 (known)     n  445 win  71.9 avg +0.098 t +2.49 loss  1.9 wins, years up 14/16, worst -1.88
+    any day: win 68.8 avg +0.002; random sets as good: avg 0.0041 win 0.0834
+LOCKED TEST US100+US500 to 2010    n 1131 win  69.2 avg +0.019 t +0.78 loss  2.1 wins, years up 19/34, worst -1.95
+    any day: win 68.1 avg -0.021; random sets as good: avg 0.0315 win 0.2114
+  1900-1992                        n  353 win  64.6 avg -0.065 t -1.41 loss  2.2 wins, years up 7/16, worst -1.95
+  1993-2000                        n  343 win  68.2 avg +0.013 t +0.27 loss  2.1 wins, years up 4/8, worst -1.16
+  2001-2010                        n  435 win  73.8 avg +0.092 t +2.54 loss  2.1 wins, years up 8/10, worst -1.69
+  US100                            n  557 win  68.2 avg +0.006 t +0.20 loss  2.1 wins, years up 13/25, worst -1.95
+  US500                            n  574 win  70.2 avg +0.032 t +1.15 loss  2.1 wins, years up 20/34, worst -1.19
+  cost x3                          n 1118 win  67.7 avg +0.001 t +0.04 loss  2.1 wins, years up 17/34, worst -1.96
+  stop 2 (the other version)       n 1069 win  74.9 avg +0.018 t +0.80 loss  2.8 wins, years up 18/34, worst -1.46
+US30, all years                    n  545 win  69.4 avg +0.012 t +0.40 loss  2.2 wins, years up 17/35, worst -2.07
+    any day: win 66.7 avg -0.045; random sets as good: avg 0.0373 win 0.1026
+=== END ===

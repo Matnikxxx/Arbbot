@@ -76,6 +76,8 @@ The ten folders:
 
 **Index dip, 85% wins since 2011**: `46_INDEX_BAND_HALF_RANGE/` (US100, US500; loss about 2 wins; 73.5% wins and a small gain before 2010-11, below its pass mark; 95% overlap with card 37; not accepted).
 
+**Weak close, 70% wins**: `50_INDEX_LOW_CLOSE_70/` (US100, US500; 72% then 76% wins since 2011, 69% and a small gain before; 44% overlap with card 37; candidate for number 4).
+
 **Not a strategy**: `49_INTRADAY_1TO2/` (1:2 and 1:3 targets on 4-hour, 1-hour and 15-minute bars; no version reached 55% wins).
 
 **Not a strategy**: `48_CAD_CROSSES_DEEP/` (AUDCAD and NZDCAD; 88% wins since 2011, 80% and no gain before; 95% overlap with card 39).

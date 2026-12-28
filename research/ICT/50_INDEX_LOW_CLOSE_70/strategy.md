@@ -23,3 +23,35 @@ return a year; its 2022 lost 3.4R. Both had been seen when this was picked.
 
 **Test, once** (`daily50.py`, Yahoo daily bars): US100 and US500 before 2010-11-14. The signal was already read there for card 44 with other exits, so it is not clean. It passes with 70%
 wins, a gain, and fewer than 5% of random days with the same order and exits as good.
+
+## Result: just below the mark on older prices (2026-12-28)
+
+| Yahoo daily bars | Trades | Wins | Average trade | t | Random sets as good (average, wins) |
+|---|---|---|---|---|---|
+| US100 and US500, 2011-2026 (known) | 445 | 71.9% | +0.098R | 2.49 | 0.4%, 8% |
+| **US100 and US500 to 2010-11 (locked test)** | 1,131 | **69.2%** | **+0.019R** | 0.78 | 3.2%, 21% |
+| 2001-2010 of these | 435 | 73.8% | +0.092R | 2.54 | |
+| US30, all years | 545 | 69.4% | +0.012R | 0.40 | 3.7%, 10% |
+
+It misses the 70% needed by 0.8 points. It gained and beat random days, but the gain is small and vanishes at three times the cost; it lost before 1993 (-0.065R). Any day with these exits wins 68%, so the
+win rate itself comes from the exits. On Yahoo's 2011-2026 days it makes about half the HistData figure: which days close in the lowest tenth depends on the source.
+
+## Checks on HistData minutes (`v50.txt`, `v50r.txt`)
+
+- Random prices, no costs: 2,291 trades, 61.0% wins, +0.011R, t 0.52. The engine creates no edge.
+- All neighbours gained before and after 2022 (lowest 5% to 20%, limit 0.1 to 0.5, stop 1 to 1.75, 5 days, profit 0 to 0.5, cost x3). The mirrored sells lost.
+- 44% of its trades overlap a trade of card 37 in the same index. Splitting trades by that overlap would use the future (card 37's order can fill later), so it is not used. By what is known at the signal: with
+  card 37's signal 238 trades gained in both periods; without it +0.046R (t 0.69) before 2022 and +0.355R after.
+
+## At 2% risk a trade, 2022 to 2026-11-13
+
+| | 2022 | 2023 | 2024 | 2025 | 2026 | Losing months | Worst drop |
+|---|---|---|---|---|---|---|---|
+| Card 50 alone | -0.2% | +16.6% | +21.0% | +16.9% | +15.4% | 5, 5, 1, 0, 1 | -12.8% |
+| Cards 37, 39, 40 | +25.4% | +24.6% | +21.8% | +32.5% | +28.6% | 2, 3, 0, 2, 3 | -10.0% |
+| With card 50 | +25.1% | +45.3% | +47.4% | +54.9% | +48.3% | 3, 3, 1, 0, 3 | -13.5% |
+| Cards 37, 39, 40 at 3% risk | +39.6% | +38.6% | +33.7% | +51.7% | +45.0% | 2, 3, 1, 2, 3 | -14.9% |
+
+Most of what it adds could also be had by raising the risk on the first three to 3%.
+
+No order has been placed and no forward test has been started.
