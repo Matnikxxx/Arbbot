@@ -1,3 +1,33 @@
+# Forward test of cards 37, 39 and 40 (simulation, no orders)
+
+Started 2026-12-28 at the user's request, after card 41 was dropped. It asks one question: do strategies 1 to 3 still work on prices that were not
+used to choose them?
+
+- **Strategies**: 1 = card 37 (US100 and US500 dips), 2 = card 39 (AUDCAD, NZDCAD, EURGBP), 3 = card 40 (US100 strong day). Rules are frozen in
+  `arbbot/ict/forward_set.py`. Each card is judged on its own trades; the ledger's balance is only the user's combined account.
+- **First signal day**: 2026-11-16, the first session after the last price used in the research. Days before 2026-12-28 had already happened when
+  the test was set up, but no round had read them for these rules.
+- **Money**: $1,000 at the start, 2% of the closed balance at risk per trade, no real money.
+- **Prices**: Yahoo Finance five-minute bars (free, unofficial). The backtest used HistData CFDs. Costs are assumed: 0.02% a trade, 6% (index) or 2%
+  (forex) a year financing.
+- **Engine check**: on HistData minutes it gives the same entry, exit and result for all 1,521 trades in the three cards' own lists.
+
+## To check it
+
+1. `gh api -X POST repos/matnikxxx/arbbot/actions/workflows/ict-forward-set.yml/dispatches -f ref=claude/youthful-cray-ybro3d`
+2. Save the lines between `=== TRADES CSV ===` and `=== END ===` of the job log to a scratch file.
+3. `python -m arbbot.ict.forward_set book <file>`, then commit `forward/set/ledger.csv`.
+
+Check at least every six weeks: Yahoo keeps five-minute bars for 60 days, and older days are lost.
+
+## Rules of the test
+
+- No change to rules, markets, risk or start date. Finished trades stay as first booked.
+- Forward results are never mixed into backtest results.
+- About 90 trades a year are expected. 20 to 25 trades can show that something is badly broken, not that it works.
+
+# Old tests (void)
+
 > **VOID (2026-12-26).** All three ledgers were booked with an entry engine that had a look-ahead bug, so the
 > balances ($1,157.93 index/gold, $997.24 forex, $976.84 scalp) are not real results. The ledgers were deleted on 2026-12-26 at the
 > user's request (still in the git history).

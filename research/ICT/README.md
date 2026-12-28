@@ -70,7 +70,7 @@ The ten folders:
 
 **US100 strong day with the trend**: `40_US100_STRONG_DAY/` (76% wins since 2022, a loss of 2.2 wins, about 27 trades a year, 3 to 11% a year at 2% risk; weakest evidence of the three; number 3 of 5, accepted by the user).
 
-**Buy the dollar after a dip in a quiet market**: `41_DOLLAR_DIP_CALM/` (USDJPY buys, AUDUSD sells; 89% wins before 2022, 59 of 61 since, about 12 trades a year, 2 to 5% a year at 2% risk; number 4 of 5, accepted by the user; failed a clean test on 2001-2010 prices, see card 43).
+**Buy the dollar after a dip in a quiet market**: `41_DOLLAR_DIP_CALM/` (USDJPY buys, AUDUSD sells; 89% wins before 2022, 59 of 61 since, about 12 trades a year, 2 to 5% a year at 2% risk; dropped 2026-12-28 after it failed a clean test on 2001-2010 prices, see card 43).
 
 **Not a strategy**: `43_NEW_CROSSES/` (two rules locked on old data failed on unread prices; clean 2000-2010 test of cards 39 and 41).
 

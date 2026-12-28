@@ -636,3 +636,53 @@ def test_candle_facts_use_no_later_bars_and_have_no_edge_on_a_random_walk():
         for k in T2:
             assert (np.asarray(T2[k])[w] == np.asarray(T[k])[w]).all(), k
         assert np.allclose(adr2[w], adr[w])
+
+
+def _walk(seed, days=900):
+    """Random five-minute bars, New York time, about 23 hours a day."""
+    idx = pd.date_range("2021-01-04", periods=days * 288, freq="5min")
+    idx = idx[(idx.weekday < 5) & (idx.hour != 17)]
+    z = np.cumsum(np.random.default_rng(seed).standard_normal((len(idx), 20)) * 0.0002, axis=None).reshape(-1, 20)
+    o = np.r_[0.0, z[:-1, -1]]
+    return pd.DataFrame(np.exp(np.c_[o, np.maximum(o, z.max(1)), np.minimum(o, z.min(1)), z[:, -1]]), index=idx, columns=["open", "high", "low", "close"])
+
+
+def test_forward_set_uses_no_later_bars_and_has_no_edge_on_random_prices(monkeypatch):
+    from arbbot.ict import forward_set as F
+    jobs = [(37, "US100"), (39, "AUDCAD"), (40, "US100")]
+    q = _walk(1)
+    checked = 0
+    for card, m in jobs:
+        full = F.trades(card, m, q, F.sessions(q, m in F.FOREX, 5))
+        for cut in ("2022-06-15 11:00", "2022-11-02 21:30", "2023-03-08 15:55"):
+            p = q[:cut]
+            d = F.sessions(p, m in F.FOREX, 5)
+            d = d[d.index + pd.Timedelta("16h40min") <= pd.Timestamp(cut)]
+            t = F.trades(card, m, p, d)
+            t = t[~t["status"].isin(["open", "order waiting"])].reset_index(drop=True)
+            want = full[full["exit_time"].isin(t["exit_time"]) & (full["exit_time"] <= p.index[-1])].reset_index(drop=True)
+            pd.testing.assert_frame_equal(t, want, check_dtype=False)
+            assert len(t) == (full["exit_time"] <= p.index[-1]).sum()
+            checked += len(t)
+    assert checked > 50
+    monkeypatch.setattr(F, "COST", 0.0)
+    monkeypatch.setattr(F, "RULES", {k: r | {"fin": 0.0} for k, r in F.RULES.items()})
+    for card, m in jobs:
+        r = [F.trades(card, m, w, F.sessions(w, m in F.FOREX, 5))["net_r"].dropna().astype(float).sum() for w in (_walk(s) for s in range(10, 22))]
+        assert abs(np.mean(r)) < 3.5 * np.std(r, ddof=1) / len(r) ** 0.5, (card, r)
+
+
+def test_forward_set_scale_and_book():
+    from arbbot.ict import forward_set as F
+    cash = _walk(3, 6) * 100
+    fut = cash * 1.01
+    roll = cash.index[700]
+    fut[fut.index >= roll] *= 1.012 / 1.0
+    m = cash.index.hour * 60 + cash.index.minute
+    x = F.scale(fut, cash[(m >= 570) & (m < 960)])
+    assert np.allclose(x["close"], cash["close"], rtol=2e-3)
+    row = lambda day, st, r, out: dict(card=37, market="US100", side="buy", signal_day=day, status=st, exit_time=out, net_r=r)
+    a = pd.DataFrame([row("2026-11-16", "closed", 1.0, "2026-11-18"), row("2026-11-20", "open", 0.1, "2026-11-20")])
+    b = pd.DataFrame([row("2026-11-16", "closed", 9.0, "2026-11-18"), row("2026-11-20", "stopped", -1.0, "2026-11-23")])
+    t = F.book(b, F.book(a, a.iloc[:0]))
+    assert list(t["net_r"]) == [1.0, -1.0] and list(t["balance"]) == [1020.0, 999.6]      # the first booking stands

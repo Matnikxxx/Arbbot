@@ -59,4 +59,4 @@ At 2% a trade each, 2022 to 2026: +21.6, +12.0, +17.0, +24.2, +22.4%; 60 to 103 
   should be expected.
 - The average trade is small, so spread matters. Check the broker's spreads on all three pairs.
 - Several trades can be open at once, so more than 2% can be at risk. A gap can lose more than the stop.
-- No order has been placed and no paper or forward test has been started.
+- No order has been placed. A forward test without money started on 2026-12-28 (`forward/README.md`).

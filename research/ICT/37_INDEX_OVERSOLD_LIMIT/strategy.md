@@ -65,4 +65,4 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
   2022 and -0.05 to +0.08R after, 50 to 67% wins (checked 2026-12-27, `results/ict/us100-strong-day/code/wi.py`).
 - 2023 has missing hours from February to July, so trades there may be missing. A sell version did not pass.
 - Trades come in bursts. In 2023 and 2025 fewer than half of the months had two entries.
-- No order has been placed and no paper or forward test has been started.
+- No order has been placed. A forward test without money started on 2026-12-28 (`forward/README.md`).

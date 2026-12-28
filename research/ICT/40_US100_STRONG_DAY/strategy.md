@@ -76,4 +76,4 @@ Seven searches, chosen on 2011-2021 and compared with shuffled signals. None bea
   after seeing 2022-2026, and it works in one market only. It could still be luck.
 - 2015 lost 9.3% at 2% risk. Expect losing years.
 - Sells are rare: 39 of 414 trades.
-- No order has been placed and no paper or forward test has been started.
+- No order has been placed. A forward test without money started on 2026-12-28 (`forward/README.md`).
