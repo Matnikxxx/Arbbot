@@ -1,0 +1,44 @@
+=== RESULT ===
+US500 13614 days from 1972-12-19
+US100 10387 days from 1985-10-02
+US30 8807 days from 1992-01-03
+REAL 45622 85%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 44729 85%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 45411 85%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+REAL 45622 80%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 44729 80%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 45411 80%+ loss<=2.5 in both: 0 then win nan loss nan avg nan gained nan {}
+REAL 45622 75%+ loss<=2.2 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 44729 75%+ loss<=2.2 in both: 1 then win 57.6 loss 1.53 avg -0.044 gained 0.0 {'US30': 1}
+SHUFFLED 45411 75%+ loss<=2.2 in both: 1 then win 66.7 loss 2.48 avg -0.068 gained 0.0 {'US30': 1}
+REAL 45622 70%+ loss<=1.6 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 44729 70%+ loss<=1.6 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 45411 70%+ loss<=1.6 in both: 0 then win nan loss nan avg nan gained nan {}
+REAL 45622 65%+ loss<=1.2 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 44729 65%+ loss<=1.2 in both: 0 then win nan loss nan avg nan gained nan {}
+SHUFFLED 45411 65%+ loss<=1.2 in both: 0 then win nan loss nan avg nan gained nan {}
+12
+with t above 1.5 in both and 65%+ wins; then gained
+0.75
+                       k   win0   win1   win2  loss1  avg0  avg1  avg2
+market side sig                                                       
+US100  1    up vote4   3  78.03  80.19  75.13   3.24  0.04  0.05  0.01
+            up ibs<.1  3  75.64  82.21  74.89   3.41  0.04  0.09  0.01
+            up ibs<.2  2  79.03  81.07  77.26   3.53  0.03  0.04  0.01
+            up 2down   2  75.71  76.54  71.19   2.73  0.03  0.04 -0.03
+            up drop1   1  70.40  76.69  70.51   2.47  0.07  0.08  0.07
+US30   1    up rsi<10  1  81.48  87.88  85.71   3.28  0.06  0.11  0.08
+market  side       sig          f  limit  stop  N  far   n0  win0  avg0   t0  loss0  n1  win1  avg1   t1  loss1  n2  win2  avg2    t2  loss2
+ US100     1 up ibs<.1 against200    0.0   3.0 10 0.00  271 82.66  0.04 1.53   3.63  59 96.61  0.15 4.17   5.30  54 83.33 -0.01 -0.20   5.42
+ US100     1  up vote4        any    0.0   3.0 10 0.25  802 81.67  0.03 2.17   3.63 394 83.76  0.04 1.61   4.11 154 77.27  0.01  0.38   3.14
+ US100     1 up ibs<.2        any    0.0   3.0 10 0.50 1137 75.11  0.03 1.85   2.64 525 77.52  0.04 1.88   2.81 226 73.01  0.02  0.43   2.52
+ US100     1  up vote4       calm    0.0   3.0 10 0.50  408 76.23  0.04 1.77   2.58 249 78.71  0.06 1.80   2.77  97 74.23  0.01  0.23   2.72
+ US100     1 up ibs<.2       calm    0.0   3.0 10 0.00  856 82.94  0.03 1.88   4.02 403 84.62  0.03 1.67   4.26 173 81.50  0.00  0.07   4.33
+ US100     1  up 2down       t200    0.0   1.5  5 0.00 1390 75.54  0.03 1.90   2.72 760 75.92  0.04 1.57   2.73 286 72.38 -0.01 -0.22   2.71
+  US30     1 up rsi<10 against200    0.0   3.0 10 0.25   81 81.48  0.06 1.62   2.73  33 87.88  0.11 1.73   3.28  21 85.71  0.08  0.86   3.60
+ US100     1  up vote4        any    0.0   3.0 10 0.50  685 76.20  0.03 1.75   2.71 324 78.09  0.05 1.56   2.86 134 73.88  0.02  0.33   2.63
+ US100     1 up ibs<.1       calm    0.0   1.5  5 0.00  627 75.44  0.04 1.52   2.64 315 78.10  0.06 1.77   2.74 120 72.50  0.01  0.15   2.55
+ US100     1  up 2down       calm    0.0   3.0 10 0.50  651 75.88  0.03 1.73   2.67 324 77.16  0.04 1.51   2.73 130 70.00 -0.04 -0.84   2.79
+ US100     1 up ibs<.1        any    0.0   1.5  5 0.25 1193 68.82  0.03 1.61   1.98 538 71.93  0.05 1.58   2.19 215 68.84  0.03  0.65   1.99
+ US100     1  up drop1       calm    0.0   1.5  5 0.25  250 70.40  0.07 1.55   1.89 163 76.69  0.08 1.50   2.47  78 70.51  0.07  0.77   1.95
+=== END ===

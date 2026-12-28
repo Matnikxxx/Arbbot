@@ -76,6 +76,8 @@ The ten folders:
 
 **Index dip, 85% wins since 2011**: `46_INDEX_BAND_HALF_RANGE/` (US100, US500; loss about 2 wins; 73.5% wins and a small gain before 2010-11, below its pass mark; 95% overlap with card 37; not accepted).
 
+**Not a strategy**: `47_TWO_DECADES_SEARCH/` (search for a fourth strategy apart from index dips, including rules that must hold in two decades; nothing accepted).
+
 **Not a strategy**: `45_NZDCAD_DEEP_SNAPBACK/` (68% then 74% wins since 2011, 52% and a loss before; no rule found with 65% wins and half-size losses).
 
 **Not a strategy**: `43_NEW_CROSSES/` (two rules locked on old data failed on unread prices; clean 2000-2010 test of cards 39 and 41).

@@ -1,0 +1,5 @@
+import pandas as pd; S='/tmp/claude-0/s/444826703270/scratchpad/'; pd.set_option('display.width',270); D={r:pd.read_pickle(S+f'f47_{r}.pkl') for r in (0,61)}
+for w,l,t in ((85,2,2),(80,2.5,2),(80,2.5,3),(75,2,3)):
+    for r,A in D.items(): q=A[(A.win>=w)&(A.loss<=l)&(A.t>t)]; print('REAL' if not r else 'SHUF',f'{w}%+ loss<={l} t>{t}:',len(q),'later win',round(q.win2.mean(),1),'loss',round(q.loss2.mean(),2),'avg',round(q.avg2.mean(),3),'kept',((q.win2>=w-2)&(q.loss2<=l+.2)&(q.avg2>0)).sum())
+A=D[0]; q=A[(A.win>=78)&(A.loss<=2.5)&(A.t>2.5)]; print(q.groupby(['g','side','sig','f']).agg(k=('t','size'),n=('n','mean'),win=('win','mean'),loss=('loss','mean'),avg=('avg','mean'),t=('t','mean'),n2=('n2','mean'),w2=('win2','mean'),l2=('loss2','mean'),a2=('avg2','mean'),t2=('t2','mean'),up2=('up2','mean')).query('k>=3').sort_values('t',ascending=False).round(2).head(50).to_string())
+c='g side sig f entry ex n win avg t loss up n2 win2 avg2 t2 loss2 up2'.split(); z=A[(A.win>=79)&(A.win2>=79)&(A.loss<=2.5)&(A.loss2<=2.5)&(A.t>2)&(A.up2>=4)]; print(z.sort_values('t',ascending=False)[c].head(30).round(2).to_string(index=False))
