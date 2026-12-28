@@ -21,8 +21,8 @@ def band(d, k=2.0):
     return (c < c.rolling(20).mean() - k * c.rolling(20).std()).to_numpy()
 
 
-def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST):
-    """Buys only (mirror the bars for sells). exit_: 'profit' first close in profit, 'up' first close above the day before."""
+def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST, far=0.0):
+    """Buys only (mirror the bars for sells). exit_: 'profit' first close in profit by `far` average ranges, 'up' first close above the day before."""
     o, h, l, c = (d[k].to_numpy(float) for k in "ohlc")
     a, t = (d["h"] - d["l"]).rolling(14).mean().to_numpy(), d.index
     busy, out = -1, []
@@ -45,7 +45,7 @@ def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST):
             if h[k] > tp and not new:
                 px = max(tp, o[k])
                 break
-            if k == i + days or (exit_ == "profit" and c[k] > en + 2 * cost * abs(en)) or (exit_ == "up" and c[k] > c[k - 1]):
+            if k == i + days or (exit_ == "profit" and c[k] > en + 2 * cost * abs(en) + far * a[i]) or (exit_ == "up" and c[k] > c[k - 1]):
                 px = c[k]
                 break
         out.append((t[i], t[k], (px - en - abs(en) * (cost + FIN * (t[k] - t[j]).days / 365)) / (stop * a[i])))
@@ -55,6 +55,7 @@ def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST):
 
 BAND = dict(limit=0.25, stop=4.0, days=10, exit_="profit")              # the 90% candidate, not chosen by the user
 CARD44 = dict(limit=0.5, stop=0.75, days=10, exit_=None, target=1.5)     # 1:2
+CARD46 = dict(limit=0.5, stop=3.0, days=8, exit_="profit", far=0.5)     # results/ict/index-band-far
 CARD37 = dict(limit=0.5, stop=2.5, days=5, exit_="up")
 CARD40 = dict(limit=None, stop=1.5, days=8, exit_=None, target=0.75)
 
@@ -64,7 +65,8 @@ def mirror(d):
 
 
 def rules(d):
-    return {"band": lambda **k: run(d, band(d), **{**BAND, **k}),
+    return {"46": lambda **k: run(d, band(d), **{**CARD46, **k}),
+            "band": lambda **k: run(d, band(d), **{**BAND, **k}),
             "44": lambda **k: run(d, ((d["c"] - d["l"]) / (d["h"] - d["l"]) < 0.1).to_numpy(), **{**CARD44, **k}),
             "37": lambda **k: run(d, F.signal(37, d, 1)[0], **{**CARD37, **k}),
             "40": lambda **k: pd.concat([run(d, F.signal(40, d, 1)[0], **{**CARD40, **k}), run(mirror(d), F.signal(40, d, -1)[0], **{**CARD40, **k})])}
@@ -95,6 +97,15 @@ def yahoo(sym):
     d = d[(d["h"] > d["l"])]
     d["o"] = d["o"].clip(d["l"], d["h"])
     return d
+
+
+def compare(label, D, names, card, base, keep, seed=46):
+    """One line for the rule and one for any day with the same order and exits."""
+    x = keep(pd.concat([rules(D[n])[card]() for n in names]))
+    line(label, x)
+    rng, E = np.random.default_rng(seed), {n: keep(run(D[n], np.ones(len(D[n]), bool), every=True, **base)) for n in names}
+    s = np.concatenate([rng.choice(E[n]["R"].to_numpy(), (20000, len(keep(rules(D[n])[card]())))) for n in names], 1)
+    print(f"    any day: win {100 * (s > 0).mean():.1f} avg {s.mean():+.3f}; random sets as good: avg {(s.mean(1) >= x['R'].mean()).mean():.4f} win {((s > 0).mean(1) >= (x['R'] > 0).mean()).mean():.4f}")
 
 
 if __name__ == "__main__":

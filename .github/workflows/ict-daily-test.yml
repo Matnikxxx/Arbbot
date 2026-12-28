@@ -2,6 +2,11 @@ name: ict-daily-test
 # Manual only. Tests index rules on Yahoo's long daily history; prints results, no prices, no key.
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: Script to run
+        type: choice
+        options: [results/ict/index-band-far/code/daily46.py, results/ict/index-low-close/code/daily.py]
 permissions:
   contents: read
 jobs:
@@ -17,5 +22,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: |
           echo "=== RESULT ==="
-          python -W ignore results/ict/index-low-close/code/daily.py
+          python -W ignore ${{ inputs.script }}
           echo "=== END ==="
