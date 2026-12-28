@@ -1,0 +1,4 @@
+SHUF 882972 versions; 33+ trades: best 84.8 >=90: 0 >=85: 0 >=80: 20 >=75: 159 >=70: 988 | 157 s
+  75%+ with 33+ trades: 159 later win 49.7 avg -0.057
+  70%+ with 100+ trades: 6 later win 59.4 avg 0.136
+  65%+ with 250+ trades: 0 later win nan avg nan

@@ -1,0 +1,14 @@
+240min REAL 66686 versions | best win before 2022 69.4 | >=80%: 0 >=70%: 0 >=65%: 15 | top 50 before 64.2 after 49.6 avg R after -0.071 | both halves >=50% & gained 612
+    t>3: 4 later gained 0.25 avg -0.023 win 50.8
+240min SHUF 65912 versions | best win before 2022 69.1 | >=80%: 0 >=70%: 0 >=65%: 12 | top 50 before 64.3 after 48.5 avg R after -0.085 | both halves >=50% & gained 580
+    t>3: 4 later gained 0.25 avg -0.053 win 50.7
+     g  side        sig          f                  ex   n   win  avg    t  loss  n2  win2  avg2   t2  loss2  up2
+NSXUSD     1  up ibs<.1 against200 (1.0, 2.0, 1.0, 48)  58 67.24 0.32 2.23  1.05  27 66.67  0.29 1.51   1.10    4
+AUDCAD    -1  dip band2 against200 (1.0, 2.0, 1.0, 48)  63 65.08 0.25 2.30  1.10  22 63.64  0.21 1.02   1.13    3
+AUDJPY     1   up vote4 against200 (0.5, 2.0, 1.0, 48) 122 62.30 0.21 2.31  1.08  51 64.71  0.25 2.02   1.11    4
+GBPNZD     1  dip rsi<5 against200 (0.5, 2.0, 1.0, 48) 166 61.45 0.20 2.51  1.08  62 62.90  0.20 1.42   1.12    3
+CADCHF    -1  up ibs<.1 against200 (1.0, 2.0, 1.0, 48)  69 68.12 0.31 2.48  1.12  32 59.38  0.12 0.57   1.15    3
+NSXUSD     1  up rsi<10 against200 (0.5, 2.0, 1.0, 48) 110 59.09 0.17 2.11  1.02  55 60.00  0.20 1.47   1.01    5
+GBPNZD     1 dip rsi<10        any (1.0, 2.0, 1.0, 48) 199 58.79 0.16 2.24  1.04  81 60.49  0.16 1.40   1.11    3
+USDJPY     1 up drop.75 against200 (0.5, 2.0, 1.0, 48) 184 61.41 0.19 2.65  1.09  60 58.33  0.15 1.17   1.03    3
+102 s

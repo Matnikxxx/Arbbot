@@ -1,0 +1,8 @@
+15min REAL 18432 versions | best win before 2022 55.6 | >=80%: 0 >=70%: 0 >=65%: 0 | top 50 before 55.3 after 49.9 avg R after -0.152 | both halves >=50% & gained 0
+    t>3: 0 later gained nan avg nan win nan
+15min SHUF 18432 versions | best win before 2022 56.3 | >=80%: 0 >=70%: 0 >=65%: 0 | top 50 before 56.3 after 51.3 avg R after -0.084 | both halves >=50% & gained 0
+    t>3: 0 later gained nan avg nan win nan
+  g  side sig   f  ex   n  win  avg   t  loss  n2  win2  avg2  t2  loss2  up2
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+89 s

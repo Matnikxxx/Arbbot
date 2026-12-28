@@ -72,11 +72,13 @@ The ten folders:
 
 **Buy the dollar after a dip in a quiet market**: `41_DOLLAR_DIP_CALM/` (USDJPY buys, AUDUSD sells; 89% wins before 2022, 59 of 61 since, about 12 trades a year, 2 to 5% a year at 2% risk; dropped 2026-12-28 after it failed a clean test on 2001-2010 prices, see card 43).
 
-**Buy a close at the low, 1:2**: `44_INDEX_LOW_CLOSE_1TO2/` (US100, US500; 46% wins since 2011, 37% before 2010 on daily bars; weak pass of a clean test; candidate for number 4).
+**Buy a close at the low, 1:2**: `44_INDEX_LOW_CLOSE_1TO2/` (US100, US500; 46% wins since 2011, 37% before 2010 on daily bars; weak pass of a clean test; number 4, in the simulated forward test).
 
 **Index dip, 85% wins since 2011**: `46_INDEX_BAND_HALF_RANGE/` (US100, US500; loss about 2 wins; 73.5% wins and a small gain before 2010-11, below its pass mark; 95% overlap with card 37; not accepted).
 
-**Weak close, 70% wins**: `50_INDEX_LOW_CLOSE_70/` (US100, US500; 72% then 76% wins since 2011, 69% and a small gain before; 44% overlap with card 37; candidate for number 4).
+**Not a strategy**: `51_ONE_TO_ONE_SEARCH/` (90% wins at 1:1, over a million versions: none reached 85% before 2022).
+
+**Weak close, 70% wins**: `50_INDEX_LOW_CLOSE_70/` (US100, US500; 72% then 76% wins since 2011, 69% and a small gain before; 44% overlap with card 37; number 4, in the simulated forward test).
 
 **Not a strategy**: `49_INTRADAY_1TO2/` (1:2 and 1:3 targets on 4-hour, 1-hour and 15-minute bars; no version reached 55% wins).
 

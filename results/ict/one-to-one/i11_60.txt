@@ -1,0 +1,14 @@
+60min REAL 69120 versions | best win before 2022 60.0 | >=80%: 0 >=70%: 0 >=65%: 0 | top 50 before 57.7 after 50.6 avg R after -0.105 | both halves >=50% & gained 29
+    t>3: 0 later gained nan avg nan win nan
+60min SHUF 69116 versions | best win before 2022 64.9 | >=80%: 0 >=70%: 0 >=65%: 0 | top 50 before 58.8 after 48.9 avg R after -0.12 | both halves >=50% & gained 32
+    t>3: 0 later gained nan avg nan win nan
+  g  side sig   f  ex   n  win  avg   t  loss  n2  win2  avg2  t2  loss2  up2
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+NaN   NaN NaN NaN NaN NaN  NaN  NaN NaN   NaN NaN   NaN   NaN NaN    NaN  NaN
+79 s

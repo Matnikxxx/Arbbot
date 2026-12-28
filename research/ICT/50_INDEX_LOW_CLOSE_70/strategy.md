@@ -54,4 +54,4 @@ win rate itself comes from the exits. On Yahoo's 2011-2026 days it makes about h
 
 Most of what it adds could also be had by raising the risk on the first three to 3%.
 
-No order has been placed and no forward test has been started.
+The user accepted it on 2026-12-28 and it joined the simulated forward test with its own balance (`forward/README.md`). No order has been placed.
