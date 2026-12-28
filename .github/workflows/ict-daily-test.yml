@@ -6,7 +6,7 @@ on:
       script:
         description: Script to run
         type: choice
-        options: [results/ict/index-band-far/code/daily46.py, results/ict/index-low-close/code/daily.py]
+        options: [results/ict/two-decades/code/long.py, results/ict/index-band-far/code/daily46.py, results/ict/index-low-close/code/daily.py]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt numba
       - run: |
           echo "=== RESULT ==="
           python -W ignore ${{ inputs.script }}
