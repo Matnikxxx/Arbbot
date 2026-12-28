@@ -1,16 +1,18 @@
-# Forward test of cards 37, 39 and 40 (simulation, no orders)
+# Forward test of cards 37, 39, 40 and 50 (simulation, no orders)
 
-Started 2026-12-28 at the user's request, after card 41 was dropped. It asks one question: do strategies 1 to 3 still work on prices that were not
+Started 2026-12-28 at the user's request, after card 41 was dropped. It asks one question: do strategies 1 to 4 still work on prices that were not
 used to choose them?
 
-- **Strategies**: 1 = card 37 (US100 and US500 dips), 2 = card 39 (AUDCAD, NZDCAD, EURGBP), 3 = card 40 (US100 strong day). Rules are frozen in
-  `arbbot/ict/forward_set.py`. Each card is judged on its own trades; the ledger's balance is only the user's combined account.
+- **Strategies**: 1 = card 37 (US100 and US500 dips), 2 = card 39 (AUDCAD, NZDCAD, EURGBP), 3 = card 40 (US100 strong day),
+  4 = card 50 (US100 and US500 close at the low), added later on 2026-12-28 at the user's request. Rules are frozen in
+  `arbbot/ict/forward_set.py`. Each card is judged on its own trades; the ledger's balance is only the user's combined account
+  of 1 to 3. Card 50 has its own $1,000 balance, so the first three stay as booked.
 - **First signal day**: 2026-11-16, the first session after the last price used in the research. Days before 2026-12-28 had already happened when
   the test was set up, but no round had read them for these rules.
 - **Money**: $1,000 at the start, 2% of the closed balance at risk per trade, no real money.
 - **Prices**: Yahoo Finance five-minute bars (free, unofficial). The backtest used HistData CFDs. Costs are assumed: 0.02% a trade, 6% (index) or 2%
   (forex) a year financing.
-- **Engine check**: on HistData minutes it gives the same entry, exit and result for all 1,521 trades in the three cards' own lists.
+- **Engine check**: on HistData minutes it gives the same entry, exit and result for all 1,521 trades in the first three cards' own lists, and for all 478 of card 50.
 - **Feed check**: for signals from 2026-10-19 to 2026-11-13, seven of eight trades appear on both Yahoo and HistData with results within 0.03R. One AUDCAD
   trade (signal 2026-11-12) exists only on HistData, so single trades can differ between feeds.
 - **Fixed before the first booking** (2026-12-28): on five-minute bars the forex exit was taken at 20:00 instead of 16:40.
@@ -27,7 +29,7 @@ Check at least every six weeks: Yahoo keeps five-minute bars for 60 days, and ol
 
 - No change to rules, markets, risk or start date. Finished trades stay as first booked.
 - Forward results are never mixed into backtest results.
-- About 90 trades a year are expected. 20 to 25 trades can show that something is badly broken, not that it works.
+- About 90 trades a year are expected from cards 37, 39 and 40, and about 30 from card 50. 20 to 25 trades can show that something is badly broken, not that it works.
 
 # Old tests (void)
 

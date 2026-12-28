@@ -649,7 +649,7 @@ def _walk(seed, days=900):
 
 def test_forward_set_uses_no_later_bars_and_has_no_edge_on_random_prices(monkeypatch):
     from arbbot.ict import forward_set as F
-    jobs = [(37, "US100"), (39, "AUDCAD"), (40, "US100")]
+    jobs = [(37, "US100"), (39, "AUDCAD"), (40, "US100"), (50, "US100")]
     q = _walk(1)
     checked = 0
     for card, m in jobs:
@@ -688,3 +688,5 @@ def test_forward_set_scale_and_book():
     b = pd.DataFrame([row("2026-11-16", "closed", 9.0, "2026-11-18"), row("2026-11-20", "stopped", -1.0, "2026-11-23")])
     t = F.book(b, F.book(a, a.iloc[:0]))
     assert list(t["net_r"]) == [1.0, -1.0] and list(t["balance"]) == [1020.0, 999.6]      # the first booking stands
+    t = F.book(pd.concat([b, b.iloc[:1].assign(card=50, net_r=-1.0)]), t)
+    assert list(t.loc[t["card"] == 37, "balance"]) == [1020.0, 999.6] and list(t.loc[t["card"] == 50, "balance"]) == [980.0]

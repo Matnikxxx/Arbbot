@@ -1,4 +1,4 @@
-"""Forward test of cards 37, 39 and 40 on prices after 2026-11-13. [Experimental] Simulation only: no orders.
+"""Forward test of cards 37, 39, 40 and 50 on prices after 2026-11-13. [Experimental] Simulation only: no orders.
 
   python -m arbbot.ict.forward_set signals > trades.csv     (GitHub Actions; Yahoo Finance bars, no key)
   python -m arbbot.ict.forward_set book trades.csv          (local; updates forward/set/ledger.csv)
@@ -31,6 +31,7 @@ RULES = {
     37: dict(markets=["US100", "US500"], sides=[1], limit=0.5, stop=2.5, target=None, days=5, fin=0.06),
     39: dict(markets=list(FOREX), sides=[1, -1], limit=0.5, stop=1.5, target=None, days=10, fin=0.02),
     40: dict(markets=["US100"], sides=[1, -1], limit=None, stop=1.5, target=0.75, days=8, fin=0.06),
+    50: dict(markets=["US100", "US500"], sides=[1], limit=0.25, stop=1.5, target=None, days=10, fin=0.06),
 }
 COST = 2e-4
 
@@ -58,6 +59,8 @@ def signal(card: int, d: pd.DataFrame, side: int) -> tuple[np.ndarray, np.ndarra
         n = ((c >= c.rolling(20).max()) * 1 + ((c - lo) / (hi - lo) > 0.8) + (up & up.shift(fill_value=False) & up.shift(2, fill_value=False))
              + (r > 0.75 * a) + (c > sma + 1.5 * sd) + (c > hi.rolling(5).max().shift()))
         s = (n >= 4) & (c > c.rolling(200).mean()) & (c.rolling(50).mean() > c.rolling(200).mean())
+    elif card == 50:
+        s = (c - lo) / (hi - lo) < 0.1
     else:
         dn = r < 0
         u, v = r.clip(lower=0).ewm(alpha=0.5).mean(), (-r).clip(lower=0).ewm(alpha=0.5).mean()
@@ -107,7 +110,8 @@ def trades(card: int, market: str, q: pd.DataFrame, d: pd.DataFrame) -> pd.DataF
             risk = rule["stop"] * atr[i]
             sl, tp = en - risk, en + rule["target"] * atr[i] if rule["target"] else np.inf
             last = i + rule["days"]
-            done = lambda k: k == last or (card == 37 and c[k] > c[k - 1]) or (card == 39 and c[k] > en + 2 * COST * abs(en))
+            done = lambda k: k == last or (card == 37 and c[k] > c[k - 1]) or (card == 39 and c[k] > en + 2 * COST * abs(en)) \
+                or (card == 50 and c[k] > en + 2 * COST * abs(en) + 0.25 * atr[i])
             k = next((k for k in range(i + 1, min(last, len(d) - 1) + 1) if done(k)), None)
             x = min(pos(d.index[k] + out_at), len(ix)) if k is not None else len(ix)
             hit = np.flatnonzero(live[b:x] & ((l[b:x] <= sl) | (h[b:x] > tp) & ((np.arange(b, x) > b) | (not rule["limit"]))))
@@ -204,7 +208,8 @@ def book(new: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
     if len(lost):
         raise SystemExit(f"an open trade is missing from the new run, check by hand:\n{lost[KEY]}")
     done = pd.concat([fin(old), fin(new)]).assign(exit_time=lambda t: pd.to_datetime(t["exit_time"])).sort_values("exit_time", kind="stable")
-    done["balance"] = (BALANCE * (1 + RISK * done["net_r"].astype(float)).cumprod()).round(2)
+    # card 50 joined later and has its own $1,000, so the balance of the first three stays as booked
+    done["balance"] = (BALANCE * (1 + RISK * done["net_r"].astype(float)).groupby(done["card"].astype(int) == 50).cumprod()).round(2)
     return pd.concat([done, new[new["status"].isin(["open", "order waiting"])]], ignore_index=True)
 
 

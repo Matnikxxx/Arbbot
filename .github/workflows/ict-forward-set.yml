@@ -1,5 +1,5 @@
 name: ict-forward-set
-# Manual only. Prints the simulated trades of cards 37, 39 and 40 (no orders, no schedule, no key).
+# Manual only. Prints the simulated trades of cards 37, 39, 40 and 50 (no orders, no schedule, no key).
 on:
   workflow_dispatch:
     inputs:
