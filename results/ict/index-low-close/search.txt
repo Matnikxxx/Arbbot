@@ -1,0 +1,2 @@
+REAL 742770 >=70%: 1 top 100 by win rate, before 64.5 after 46.6 avg R after -0.003 | t>2.5 and 10+ a year: 784 gained later 0.7
+SHUFFLED 731085 >=70%: 11 top 100 by win rate, before 66.8 after 41.7 avg R after -0.1 | t>2.5 and 10+ a year: 269 gained later 0.26
