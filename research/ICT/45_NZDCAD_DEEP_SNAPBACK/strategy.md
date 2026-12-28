@@ -25,3 +25,16 @@ Days run 20:00 to 16:40 New York. "Average range" is the mean high-low range of 
 
 **Clean test.** NZDCAD before 2011, once. HistData has the pair from 2008 (already read for card 39, another rule in the same pair). Before that, NZDCAD is built as NZDUSD times USDCAD minute
 by minute, from files never read. It passes if both parts together win 65% or more, gain, and fewer than 5% of random days with the same order and exits do as well.
+
+## Result: failed, rejected (2026-12-28)
+
+| Before 2011 | Trades | Wins | Average trade | t |
+|---|---|---|---|---|
+| Built from NZDUSD and USDCAD to 2008, then the real file | 46 | 52.2% | -0.066R | -0.84 |
+| Any day, same order and exits | 329 | 53.5% | -0.050R | -1.51 |
+
+60% of random sets did as well. Buys and sells both lost. Of the six variants tried, four lost and two were at zero (stop 3: +0.006R, limit 0.75: +0.003R). On 2012-2016 the built
+prices gave 49 trades and +0.129R against 48 and +0.138R on the real file, so the building is not the cause. 46 trades is a small sample: it cannot prove the rule
+never works, only that nothing supports it outside the years used to pick it.
+
+Not a strategy. No order has been placed and no forward test has been started.
