@@ -11,6 +11,8 @@ used to choose them?
 - **Prices**: Yahoo Finance five-minute bars (free, unofficial). The backtest used HistData CFDs. Costs are assumed: 0.02% a trade, 6% (index) or 2%
   (forex) a year financing.
 - **Engine check**: on HistData minutes it gives the same entry, exit and result for all 1,521 trades in the three cards' own lists.
+- **Feed check**: for signals from 2026-10-19 to 2026-11-13, seven of eight trades appear on both Yahoo and HistData with results within 0.03R. One AUDCAD
+  trade (signal 2026-11-12) exists only on HistData, so single trades can differ between feeds.
 - **Fixed before the first booking** (2026-12-28): on five-minute bars the forex exit was taken at 20:00 instead of 16:40.
 
 ## To check it
