@@ -86,6 +86,8 @@ def yahoo(sym):
     d = F.yahoo(sym, "1d", "max").rename(columns=dict(open="o", high="h", low="l", close="c"))
     d.index = d.index.normalize()
     d = d[~d.index.duplicated() & (d["l"] > 0)]
+    if d.index.to_series().diff().median() > pd.Timedelta("2D"):
+        raise RuntimeError(f"{sym}: not daily bars")
     ok = (d["h"] > d["l"]) & (d["h"] >= d["c"]) & (d["l"] <= d["c"])
     bad = (~ok).rolling(250).mean()
     first = bad[bad > 0.02].index.max() if (bad > 0.02).any() else d.index[0]   # old rows without a real high and low

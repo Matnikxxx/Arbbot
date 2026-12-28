@@ -129,7 +129,9 @@ def trades(card: int, market: str, q: pd.DataFrame, d: pd.DataFrame) -> pd.DataF
 
 def yahoo(symbol: str, interval: str, period: str) -> pd.DataFrame:
     """Public chart endpoint, no key, no service guarantee. New York time without zone."""
-    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol.replace('^', '%5E')}?interval={interval}&range={period}"
+    # range=max is answered with monthly bars, so the whole daily history is asked for by dates
+    span = f"range={period}" if period != "max" else f"period1=0&period2={int(pd.Timestamp.now(tz='UTC').timestamp())}"
+    u = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol.replace('^', '%5E')}?interval={interval}&{span}"
     r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "research-script/1.0"}), timeout=60))["chart"]["result"][0]
     p = r["indicators"]["quote"][0]
     q = pd.DataFrame({k: p[k] for k in ("open", "high", "low", "close")}, index=pd.to_datetime(r["timestamp"], unit="s", utc=True)).dropna()
