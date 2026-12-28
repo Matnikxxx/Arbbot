@@ -1,6 +1,6 @@
 """Daily-bar test of index rules on Yahoo's cash indexes (US500 ^GSPC, US100 ^NDX, US30 ^DJI). [Experimental]
 
-Usage: python results/ict/index-band/code/daily.py            (GitHub Actions; prints results only, no prices)
+Usage: python results/ict/index-low-close/code/daily.py            (GitHub Actions; prints results only, no prices)
 Daily bars miss the night, so a limit fills only when the cash session trades through it. A stop is counted before a target.
 """
 import sys
@@ -53,7 +53,8 @@ def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST):
     return pd.DataFrame(out, columns=["sig", "sell", "R"])
 
 
-CARD44 = dict(limit=0.25, stop=4.0, days=10, exit_="profit")
+BAND = dict(limit=0.25, stop=4.0, days=10, exit_="profit")              # the 90% candidate, not chosen by the user
+CARD44 = dict(limit=0.5, stop=0.75, days=10, exit_=None, target=1.5)     # 1:2
 CARD37 = dict(limit=0.5, stop=2.5, days=5, exit_="up")
 CARD40 = dict(limit=None, stop=1.5, days=8, exit_=None, target=0.75)
 
@@ -63,7 +64,8 @@ def mirror(d):
 
 
 def rules(d):
-    return {"44": lambda **k: run(d, band(d), **{**CARD44, **k}),
+    return {"band": lambda **k: run(d, band(d), **{**BAND, **k}),
+            "44": lambda **k: run(d, ((d["c"] - d["l"]) / (d["h"] - d["l"]) < 0.1).to_numpy(), **{**CARD44, **k}),
             "37": lambda **k: run(d, F.signal(37, d, 1)[0], **{**CARD37, **k}),
             "40": lambda **k: pd.concat([run(d, F.signal(40, d, 1)[0], **{**CARD40, **k}), run(mirror(d), F.signal(40, d, -1)[0], **{**CARD40, **k})])}
 
@@ -101,7 +103,7 @@ if __name__ == "__main__":
     old = lambda x: x[x["sell"] < SPLIT]
     new = lambda x: x[(x["sig"] >= pd.Timestamp("2011-09-15")) & (x["sell"] < "2026-11-14")]
     rng = np.random.default_rng(44)
-    for card, names in (("44", list(D)), ("37", ["US100", "US500"]), ("40", ["US100"])):
+    for card, names in (("44", ["US100", "US500"]), ("band", list(D)), ("37", ["US100", "US500"]), ("40", ["US100"])):
         X = {n: rules(D[n])[card]() for n in D}
         P = pd.concat([X[n] for n in names])
         print(f"\n##### card {card} on {names}")
@@ -114,11 +116,12 @@ if __name__ == "__main__":
         line("  cost x3 old", old(pd.concat([rules(D[n])[card](cost=6e-4) for n in names])))
         if card == "40":
             continue
-        base = CARD44 if card == "44" else CARD37
+        base = {"44": CARD44, "band": BAND, "37": CARD37}[card]
         E = {n: old(run(D[n], np.ones(len(D[n]), bool), every=True, **base)) for n in names}
         s = np.concatenate([rng.choice(E[n]["R"].to_numpy(), (20000, len(old(X[n])))) for n in names], 1)
         v = old(P)["R"]
         print(f"  any day, same order and exit: win {100 * (s > 0).mean():.1f} avg {s.mean():+.3f}; random sets as good: avg {(s.mean(1) >= v.mean()).mean():.4f} win {((s > 0).mean(1) >= (v > 0).mean()).mean():.4f}")
         print("  by year", old(P).groupby(old(P)["sell"].dt.year)["R"].agg(["count", "sum"]).round(1).T.to_dict("list"))
     # unread too: this market was never read by the minute searches
-    line("\ncard 44 on US30, 2011-2026", new(rules(D["US30"])["44"]()))
+    for card in ("44", "band"):
+        line(f"card {card} on US30, 2011-2026", new(rules(D["US30"])[card]()))
