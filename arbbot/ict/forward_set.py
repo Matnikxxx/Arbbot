@@ -72,7 +72,8 @@ def trades(card: int, market: str, q: pd.DataFrame, d: pd.DataFrame) -> pd.DataF
     rule, out = RULES[card], []
     fx = market in FOREX
     m = np.asarray(q.index.hour * 60 + q.index.minute)
-    q = q[(m >= 1200) | (m < 1000)] if fx else q
+    # five-minute bars have no 16:39 bar, so the 16:40 bar is kept for its open: the exit price, never a fill
+    q = q[(m >= 1200) | (m < (1001 if (m % 5 == 0).all() else 1000))] if fx else q
     m = np.asarray(q.index.hour * 60 + q.index.minute)
     live, ix = (m < 1000) | (m >= 1200), q.index.to_numpy()
     out_at = pd.Timedelta("16h39min") if fx else pd.Timedelta("16h5min")
@@ -207,7 +208,7 @@ def main() -> None:
     ap.add_argument("--start", default=START, help="earlier dates only to compare feeds, never to book")
     a = ap.parse_args()
     if a.cmd == "signals":
-        signals(a.start).round(5).to_csv(sys.stdout, index=False)
+        signals(a.start).to_csv(sys.stdout, index=False, float_format="%.5f")
         return
     new = pd.read_csv(a.file)
     if (new["signal_day"] < START).any():

@@ -654,6 +654,8 @@ def test_forward_set_uses_no_later_bars_and_has_no_edge_on_random_prices(monkeyp
     checked = 0
     for card, m in jobs:
         full = F.trades(card, m, q, F.sessions(q, m in F.FOREX, 5))
+        c = pd.DatetimeIndex(full.loc[full["status"] == "closed", "exit_time"])
+        assert (len(c) or card == 40) and (c.strftime("%H:%M") == ("16:40" if card == 39 else "16:05")).all()
         for cut in ("2022-06-15 11:00", "2022-11-02 21:30", "2023-03-08 15:55"):
             p = q[:cut]
             d = F.sessions(p, m in F.FOREX, 5)
