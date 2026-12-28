@@ -21,3 +21,12 @@ without EURGBP, and was picked with 2022-2026 in view.
 
 **Test, once:** both pairs before 2011, built minute by minute from AUDUSD, NZDUSD and USDCAD (2005 to 2010). The NZDCAD part was read for card 45 and part of AUDCAD for card 39, so it is not
 fully clean. It passes with 85% wins, a loss of at most 3.5 wins, a gain, and fewer than 5% of random days with the same order and exits as good.
+
+## Result: failed, rejected (2026-12-28)
+
+Before 2011: 65 trades, 80.0% wins, +0.009R, t 0.14, a loss of 3.8 wins. Any day with the same order and exits: 80.5% and +0.001R; 47% of random sets did as well. AUDCAD lost
+(-0.039R), NZDCAD gained (+0.068R). The variants tried (RSI below 10, stop 2, limit 0.75, 10 days) were between -0.024R and +0.009R. The prices are built from other pairs, and 65 trades is a small sample.
+
+95% of its trades since 2011 also overlap a trade of card 39 in the same pair, so it would not have been a separate strategy.
+
+Not a strategy. No order has been placed and no forward test has been started.
