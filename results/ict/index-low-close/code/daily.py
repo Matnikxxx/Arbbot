@@ -56,6 +56,7 @@ def run(d, sig, limit, stop, days, exit_, target=None, every=False, cost=COST, f
 BAND = dict(limit=0.25, stop=4.0, days=10, exit_="profit")              # the 90% candidate, not chosen by the user
 CARD44 = dict(limit=0.5, stop=0.75, days=10, exit_=None, target=1.5)     # 1:2
 CARD46 = dict(limit=0.5, stop=3.0, days=8, exit_="profit", far=0.5)     # results/ict/index-band-far
+CARD50 = dict(limit=0.25, stop=1.5, days=10, exit_="profit", far=0.25)   # results/ict/index-low-close-70
 CARD37 = dict(limit=0.5, stop=2.5, days=5, exit_="up")
 CARD40 = dict(limit=None, stop=1.5, days=8, exit_=None, target=0.75)
 
@@ -65,7 +66,8 @@ def mirror(d):
 
 
 def rules(d):
-    return {"46": lambda **k: run(d, band(d), **{**CARD46, **k}),
+    return {"50": lambda **k: run(d, ((d["c"] - d["l"]) / (d["h"] - d["l"]) < 0.1).to_numpy(), **{**CARD50, **k}),
+            "46": lambda **k: run(d, band(d), **{**CARD46, **k}),
             "band": lambda **k: run(d, band(d), **{**BAND, **k}),
             "44": lambda **k: run(d, ((d["c"] - d["l"]) / (d["h"] - d["l"]) < 0.1).to_numpy(), **{**CARD44, **k}),
             "37": lambda **k: run(d, F.signal(37, d, 1)[0], **{**CARD37, **k}),
