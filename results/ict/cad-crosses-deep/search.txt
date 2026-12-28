@@ -1,0 +1,118 @@
+h90_4   REAL 90%+ loss<=3: 17 then win 79.3 loss 4.23 avg -0.008 gained 0.53 kept 0
+h90_4   REAL 88%+ loss<=3.3: 106 then win 78.7 loss 3.93 avg -0.008 gained 0.5 kept 6
+h90_4   SHUF 90%+ loss<=3: 23 then win 78.8 loss 3.99 avg -0.003 gained 0.43 kept 1
+h90_4   SHUF 88%+ loss<=3.3: 77 then win 79.0 loss 4.21 avg -0.009 gained 0.43 kept 2
+h90_1   REAL 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+h90_1   REAL 88%+ loss<=3.3: 0 then win nan loss nan avg nan gained nan kept 0
+h90_1   SHUF 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+h90_1   SHUF 88%+ loss<=3.3: 2 then win 62.2 loss 4.58 avg -0.248 gained 0.0 kept 0
+f47_0   REAL 90%+ loss<=3: 29 then win 80.2 loss 3.35 avg 0.026 gained 0.52 kept 5
+f47_0   REAL 88%+ loss<=3.3: 161 then win 78.8 loss 3.48 avg 0.019 gained 0.57 kept 19
+f47_61  SHUF 90%+ loss<=3: 27 then win 79.5 loss 4.71 avg -0.022 gained 0.33 kept 1
+f47_61  SHUF 88%+ loss<=3.3: 167 then win 76.7 loss 4.03 avg -0.025 gained 0.38 kept 4
+nine    REAL 90%+ loss<=3: 59 then win 83.1 loss 3.99 avg 0.039 gained 0.68 kept 9
+nine    REAL 88%+ loss<=3.3: 544 then win 83.8 loss 3.58 avg 0.063 gained 0.79 kept 113
+nine    SHUF 90%+ loss<=3: 122 then win 82.4 loss 4.06 avg 0.026 gained 0.57 kept 6
+nine    SHUF 88%+ loss<=3.3: 538 then win 79.9 loss 3.96 avg 0.008 gained 0.53 kept 28
+nine    SHUF 90%+ loss<=3: 55 then win 83.4 loss 3.82 avg 0.034 gained 0.78 kept 3
+nine    SHUF 88%+ loss<=3.3: 263 then win 79.6 loss 3.9 avg 0.005 gained 0.59 kept 10
+sc3     REAL 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+sc3     REAL 88%+ loss<=3.3: 58 then win 78.5 loss 3.43 avg 0.018 gained 0.71 kept 2
+sc3     SHUF 90%+ loss<=3: 1 then win 78.9 loss 6.93 avg -0.067 gained 0.0 kept 0
+sc3     SHUF 88%+ loss<=3.3: 13 then win 67.7 loss 4.14 avg -0.12 gained 0.0 kept 0
+sc3     SHUF 90%+ loss<=3: 1 then win 71.7 loss 3.11 avg -0.023 gained 0.0 kept 0
+sc3     SHUF 88%+ loss<=3.3: 9 then win 72.4 loss 3.3 avg -0.04 gained 0.11 kept 0
+sc4     REAL 90%+ loss<=3: 2 then win 75.3 loss 3.32 avg -0.016 gained 0.0 kept 0
+sc4     REAL 88%+ loss<=3.3: 4 then win 73.0 loss 3.22 avg -0.041 gained 0.0 kept 0
+sc4     SHUF 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+sc4     SHUF 88%+ loss<=3.3: 2 then win 80.7 loss 4.23 avg -0.002 gained 0.5 kept 0
+sc4     SHUF 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+sc4     SHUF 88%+ loss<=3.3: 0 then win nan loss nan avg nan gained nan kept 0
+r50_0   REAL 90%+ loss<=3: 6 then win 66.5 loss 2.05 avg -0.006 gained 0.33 kept 0
+r50_0   REAL 88%+ loss<=3.3: 16 then win 70.4 loss 2.09 avg 0.052 gained 0.62 kept 0
+r50_61  SHUF 90%+ loss<=3: 0 then win nan loss nan avg nan gained nan kept 0
+r50_61  SHUF 88%+ loss<=3.3: 12 then win 63.7 loss 2.44 avg -0.104 gained 0.0 kept 0
+g85     REAL 90%+ loss<=3: 87 then win 88.6 loss 2.88 avg 0.175 gained 0.94 kept 29
+g85     REAL 88%+ loss<=3.3: 354 then win 86.8 loss 2.79 avg 0.156 gained 0.93 kept 128
+g85     SHUF 90%+ loss<=3: 189 then win 77.9 loss 2.2 avg 0.102 gained 0.96 kept 3
+g85     SHUF 88%+ loss<=3.3: 455 then win 77.5 loss 2.35 avg 0.093 gained 0.95 kept 15
+g85     SHUF 90%+ loss<=3: 21 then win 76.2 loss 3.51 avg -0.01 gained 0.43 kept 0
+g85     SHUF 88%+ loss<=3.3: 60 then win 76.4 loss 3.42 avg -0.003 gained 0.5 kept 0
+160
+ src              g side    sig          f  entry  ent  stop    N   th             ex   n   win  avg    t  loss   up  n2  win2  avg2   t2  loss2  up2
+nine indexes+USDJPY    1  band2        any lim.25  NaN   NaN  NaN  NaN   (4, 9, -110) 176 88.07 0.10 3.20  3.18  9.0  99 90.91  0.12 3.21   3.01  5.0
+nine    AUD+NZD/CAD    2  vote3 against200   lim1  NaN   NaN  NaN  NaN (1.5, 9, -120) 136 88.24 0.15 3.31  3.30 10.0  51 88.24  0.18 3.15   2.68  5.0
+nine    US100+US500    1  band2        any lim.25  NaN   NaN  NaN  NaN   (3, 9, -110) 128 88.28 0.16 3.58  2.90 10.0  72 91.67  0.22 3.65   1.76  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.25   3.0  8.0 0.00            NaN 128 88.28 0.16 3.56  2.93 10.0  73 89.04  0.22 3.57   1.39  5.0
+nine    US100+US500    1  band2        any lim.25  NaN   NaN  NaN  NaN   (3, 9, -120) 128 89.06 0.17 3.69  3.02 10.0  71 91.55  0.23 3.63   1.74  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.25   3.0 10.0 0.00            NaN 128 88.28 0.16 3.58  2.90 10.0  72 91.67  0.22 3.65   1.76  5.0
+nine indexes+USDJPY    1  3down against200    now  NaN   NaN  NaN  NaN   (4, 9, -120) 127 88.98 0.09 2.77  3.11 10.0  77 97.40  0.16 4.11   0.13  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.25   3.0  8.0 0.15            NaN 125 88.80 0.18 3.72  2.91 10.0  70 92.86  0.23 3.53   2.75  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.25   3.0  8.0 0.30            NaN 121 89.26 0.23 4.32  2.64 10.0  68 89.71  0.24 3.75   1.89  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.25   3.0 10.0 0.30            NaN 121 89.26 0.23 4.34  2.62 10.0  67 92.54  0.24 3.69   2.69  5.0
+nine indexes+USDJPY    1  band2       t200 lim.25  NaN   NaN  NaN  NaN   (3, 9, -110) 115 88.70 0.14 3.17  3.22  9.0  49 91.84  0.19 2.79   2.06  4.0
+ g85   gold+indexes  NaN  band2       t200    NaN 0.25   3.0  8.0 0.00            NaN 114 88.60 0.15 3.50  2.89  9.0  44 90.91  0.19 2.91   2.01  4.0
+nine    AUD+NZD/CAD    2 rsi<10 against200   lim1  NaN   NaN  NaN  NaN (1.5, 9, -120) 113 88.50 0.15 3.35  3.24 11.0  38 89.47  0.21 2.62   2.90  5.0
+nine    AUD+NZD/CAD    2 rsi<10 against200   lim1  NaN   NaN  NaN  NaN (1.5, 9, -110) 113 88.50 0.15 3.35  3.24 11.0  38 89.47  0.21 2.62   2.90  5.0
+nine indexes+USDJPY    1  band2        any lim.75  NaN   NaN  NaN  NaN   (3, 9, -120) 110 89.09 0.18 2.64  3.04  9.0  60 91.67  0.20 3.31   2.98  5.0
+nine indexes+USDJPY    1  band2        any lim.75  NaN   NaN  NaN  NaN   (3, 9, -110) 110 89.09 0.18 2.64  3.04  9.0  61 91.80  0.21 3.37   2.99  5.0
+nine    US100+US500    2  band2       t200    now  NaN   NaN  NaN  NaN   (4, 9, -110) 108 89.81 0.12 2.84  2.62  7.0  50 88.00  0.08 1.87   2.90  4.0
+ g85          US100  NaN  vote2        any    NaN 1.00   3.0  8.0 0.15            NaN 107 88.79 0.15 4.05  3.13 11.0  45 88.89  0.16 2.01   2.96  4.0
+nine    US100+US500    1  band2       t200    now  NaN   NaN  NaN  NaN   (4, 9, -110) 106 89.62 0.12 2.80  2.60  7.0  42 90.48  0.11 2.06   3.04  4.0
+nine    US100+US500    1  band2       t200    now  NaN   NaN  NaN  NaN   (4, 9, -120) 106 89.62 0.11 2.51  3.05  7.0  40 90.00  0.10 1.91   3.07  4.0
+ g85   gold+indexes  NaN  band2       t200    NaN 0.25   3.0  8.0 0.30            NaN 106 88.68 0.21 3.98  2.42 10.0  41 90.24  0.21 3.06   2.42  4.0
+nine    US100+US500    1  band2        any  lim.5  NaN   NaN  NaN  NaN   (3, 9, -110) 104 88.46 0.20 3.29  2.56 10.0  50 92.00  0.20 3.30   3.10  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.50   3.0 10.0 0.00            NaN 104 88.46 0.20 3.29  2.56 10.0  50 92.00  0.20 3.30   3.10  5.0
+nine    US100+US500    1  band2        any  lim.5  NaN   NaN  NaN  NaN   (3, 9, -120) 104 88.46 0.20 3.29  2.56 10.0  50 92.00  0.20 3.30   3.10  5.0
+ g85    US100+US500  NaN  band2        any    NaN 0.50   3.0  8.0 0.15            NaN 100 88.00 0.21 3.30  2.54 10.0  51 92.16  0.21 3.30   3.08  5.0
+nine indexes+USDJPY    2  band2       t200  lim.5  NaN   NaN  NaN  NaN   (3, 9, -120)  97 88.66 0.17 3.20  2.65 10.0  41 90.24  0.13 1.96   3.13  4.0
+nine indexes+USDJPY    2  band2       t200  lim.5  NaN   NaN  NaN  NaN   (3, 9, -110)  97 88.66 0.18 3.48  2.32 10.0  41 90.24  0.14 2.12   2.78  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0  5.0 0.00            NaN  96 88.54 0.17 3.52  2.70  9.0  35 88.57  0.21 2.58   1.15  4.0
+nine    US100+US500    1  band2       t200 lim.25  NaN   NaN  NaN  NaN   (3, 9, -105)  96 88.54 0.17 3.52  2.70  9.0  35 88.57  0.21 2.58   1.15  4.0
+nine    US100+US500    1  band2       t200 lim.25  NaN   NaN  NaN  NaN   (3, 9, -110)  96 90.62 0.17 3.60  3.24  9.0  34 94.12  0.23 2.66   1.91  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0 10.0 0.00            NaN  96 90.62 0.17 3.60  3.24  9.0  34 94.12  0.23 2.66   1.91  4.0
+nine    US100+US500    1  band2       t200 lim.25  NaN   NaN  NaN  NaN   (3, 9, -120)  96 90.62 0.17 3.60  3.24  9.0  33 93.94  0.23 2.64   1.87  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0  8.0 0.00            NaN  96 90.62 0.17 3.60  3.24  9.0  35 91.43  0.22 2.66   1.28  4.0
+ g85    US100+US500  NaN  band2        any    NaN 0.50   3.0 10.0 0.50            NaN  95 88.42 0.28 3.77  2.19 10.0  47 89.36  0.25 3.01   2.51  5.0
+nine    US100+US500    1  band2       t200 lim.25  NaN   NaN  NaN  NaN   (4, 9, -105)  95 89.47 0.13 3.00  2.73  8.0  35 88.57  0.15 2.34   1.46  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0  5.0 0.15            NaN  94 89.36 0.19 3.70  2.72  9.0  34 88.24  0.21 2.26   2.04  4.0
+nine indexes+USDJPY    2  20low       t200   lim1  NaN   NaN  NaN  NaN   (4, 9, -110)  92 88.04 0.11 2.33  3.05  7.0  45 88.89  0.12 2.98   1.37  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0 10.0 0.30            NaN  90 91.11 0.24 4.12  2.84 10.0  31 93.55  0.25 2.65   3.09  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0  8.0 0.30            NaN  90 91.11 0.24 4.12  2.84 10.0  32 90.62  0.25 2.75   1.99  4.0
+nine    US100+US500    1 rsi<20       calm   lim1  NaN   NaN  NaN  NaN   (3, 0.75, 5)  90 88.89 0.12 2.97  3.20 10.0  42 88.10  0.13 1.76   3.13  4.0
+ g85    US100+US500  NaN  band2       t200    NaN 0.25   3.0 10.0 0.50            NaN  89 88.76 0.25 3.91  2.45 10.0  29 89.66  0.22 2.13   2.85  4.0
+nine   gold+indexes    1  band2       t200  lim.5  NaN   NaN  NaN  NaN   (3, 9, -110)  87 88.51 0.18 3.32  2.35  9.0  26 88.46  0.16 2.01   2.47  4.0
+nine   gold+indexes    1  band2       t200  lim.5  NaN   NaN  NaN  NaN   (3, 9, -120)  87 88.51 0.19 3.50  2.11  9.0  26 88.46  0.16 2.01   2.47  4.0
+ g85   gold+indexes  NaN  band2       t200    NaN 0.50   3.0 10.0 0.00            NaN  87 88.51 0.18 3.32  2.35  9.0  26 88.46  0.16 2.01   2.47  4.0
+nine    AUD+NZD/CAD   -1  3down against200 lim.75  NaN   NaN  NaN  NaN (1.5, 9, -120)  87 88.51 0.14 2.71  3.17  9.0  31 90.32  0.22 1.90   3.04  4.0
+src    g                side  sig        
+nine   US100+US500       1    band2          14
+       AUD+NZD/CAD      -1    4down           6
+       indexes+USDJPY    1    band2           6
+       NZDCAD            2    vote3           5
+       gold+indexes      1    band2           4
+       indexes+USDJPY    1    3down           4
+                         2    band2           4
+       indexes+linked3   1    vote4           3
+       US100+US500       2    band2           3
+f47_0  AUDCHF           -1    up 20low        3
+       NZDCAD            1    dip 10low       3
+nine   AUDCAD            1    band2           2
+       AUD+NZD/CAD       2    rsi<10          2
+f47_0  NZDCAD            2    dip vote3       2
+nine   US100+US500       1    20low           2
+       indexes+linked3   1    rsi<20          2
+f47_0  AUDCHF           -1    dip 2down       1
+       AUD+NZD          -1    up 20low        1
+nine   NSXUSD            1    band1.5+ibs     1
+                              band1.5         1
+       AUD+NZD/CAD       2    vote3           1
+h90_4  GBPAUD            1    dip band1.5     1
+nine   AUD+NZD/CAD      -1    3down           1
+f47_0  AUDCHF           -1    up band1.5      1
+       NZDCAD            2    dip drop.75     1
+h90_4  AUDCHF           -1    dip 3down       1
+f47_0  AUDCHF           -1    dip vote2       1
+       CADCHF           -1    dip rsi<10      1
+nine   NZDCAD            2    drop.75         1
+       NSXUSD            1    ibs<.1          1
