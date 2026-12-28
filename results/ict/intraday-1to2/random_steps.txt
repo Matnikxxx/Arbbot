@@ -1,0 +1,3 @@
+60 steps a bar: avg R market 1:2, limit 1:2, market 1:3 [ 0.0151 -0.0399  0.0231] standard error [0.003  0.0034 0.0043]
+600 steps a bar: avg R market 1:2, limit 1:2, market 1:3 [ 0.0069 -0.001   0.0143] standard error [0.0032 0.004  0.0047]
+3000 steps a bar: avg R market 1:2, limit 1:2, market 1:3 [ 0.0056 -0.0045  0.0109] standard error [0.0036 0.0045 0.0052]
