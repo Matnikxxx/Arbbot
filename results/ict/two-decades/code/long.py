@@ -1,6 +1,7 @@
-"""Rules on US100, US500, US30 and gold that must work before 2011 and in 2011-2021; 2022-2026 is read last. [Experimental]
+"""Rules on US100, US500 and US30 that must work before 2011 and in 2011-2021; 2022-2026 is read last. [Experimental]
 
 Runs in GitHub Actions on Yahoo daily bars; prints results, no prices. Buying index dips is left out: that is card 37.
+Gold and silver are left out: before 2020 too many of Yahoo's days have no real high and low.
 """
 import itertools
 import sys
@@ -68,13 +69,13 @@ def stat(r):
 
 
 if __name__ == "__main__":
-    D, out = {n: Y.yahoo(s) for n, s in (("US500", "^GSPC"), ("US100", "^NDX"), ("US30", "^DJI"), ("gold", "GC=F"), ("silver", "SI=F"))}, []
+    D, out = {n: Y.yahoo(s) for n, s in (("US500", "^GSPC"), ("US100", "^NDX"), ("US30", "^DJI"))}, []
     for n, d in D.items():
         print(n, len(d), "days from", d.index[0].date())
         for side in (1, -1):
             z = d if side > 0 else Y.mirror(d)
             sg = {"dip " + k: v for k, v in signals(z).items()} | {"up " + k: v for k, v in signals(Y.mirror(z)).items()}
-            if side > 0 and n.startswith("US"):
+            if side > 0:
                 sg = {k: v for k, v in sg.items() if k.startswith("up")}
             c, rng = z["c"], z["h"] - z["l"]
             F = {"any": c == c, "t200": c > c.rolling(200).mean(), "against200": c < c.rolling(200).mean(), "calm": rng.rolling(5).mean() < rng.rolling(60).mean()}
@@ -83,7 +84,7 @@ if __name__ == "__main__":
             for (sn, s), (fn, f), roll in itertools.product(sg.items(), F.items(), (0, 61, 137)):
                 x = np.roll((s & f).to_numpy(bool), roll)
                 for lim, (stop, N, far) in itertools.product(ENTRIES, EXITS):
-                    r, i, e = engine(o, h, l, cc, a, day, x, lim, stop, N, far, 5e-4 if n == "silver" else 2e-4, 0.06)
+                    r, i, e = engine(o, h, l, cc, a, day, x, lim, stop, N, far, 2e-4, 0.06)
                     t = z.index.to_numpy()[e] if len(e) else np.array([], "datetime64[ns]")
                     p = [stat(r[(t >= lo) & (t < hi)]) for lo, hi in zip([np.datetime64("1900-01-01"), *CUT[:2]], CUT)]
                     if p[0][0] >= 30 and p[1][0] >= 30:
