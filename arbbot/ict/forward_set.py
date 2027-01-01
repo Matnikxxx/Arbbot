@@ -1,4 +1,4 @@
-"""Forward test of cards 37, 39, 40 and 50 on prices after 2026-11-13. [Experimental] Simulation only: no orders.
+"""Forward test of cards 37, 39, 40, 50 and 371 (card 37 with a fixed target) on prices after 2026-11-13. [Experimental] Simulation only: no orders.
 
   python -m arbbot.ict.forward_set signals > trades.csv     (GitHub Actions; Yahoo Finance bars, no key)
   python -m arbbot.ict.forward_set book trades.csv          (local; updates forward/set/ledger.csv)
@@ -32,7 +32,9 @@ RULES = {
     39: dict(markets=list(FOREX), sides=[1, -1], limit=0.5, stop=1.5, target=None, days=10, fin=0.02),
     40: dict(markets=["US100"], sides=[1, -1], limit=None, stop=1.5, target=0.75, days=8, fin=0.06),
     50: dict(markets=["US100", "US500"], sides=[1], limit=0.25, stop=1.5, target=None, days=10, fin=0.06),
+    371: dict(markets=["US100", "US500"], sides=[1], limit=0.5, stop=2.5, target=1.0, days=10**6, fin=0.06),   # card 37's signal, no day limit
 }
+OWN = [50, 371]                         # joined later, each with its own $1,000, so the balance of the first three stays as booked
 COST = 2e-4
 
 
@@ -208,8 +210,7 @@ def book(new: pd.DataFrame, old: pd.DataFrame) -> pd.DataFrame:
     if len(lost):
         raise SystemExit(f"an open trade is missing from the new run, check by hand:\n{lost[KEY]}")
     done = pd.concat([fin(old), fin(new)]).assign(exit_time=lambda t: pd.to_datetime(t["exit_time"])).sort_values("exit_time", kind="stable")
-    # card 50 joined later and has its own $1,000, so the balance of the first three stays as booked
-    done["balance"] = (BALANCE * (1 + RISK * done["net_r"].astype(float)).groupby(done["card"].astype(int) == 50).cumprod()).round(2)
+    done["balance"] = (BALANCE * (1 + RISK * done["net_r"].astype(float)).groupby(done["card"].astype(int).where(done["card"].isin(OWN), 0)).cumprod()).round(2)
     return pd.concat([done, new[new["status"].isin(["open", "order waiting"])]], ignore_index=True)
 
 

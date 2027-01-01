@@ -76,7 +76,7 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
 the HistData feed stops at 16:15, so an order left open then fills at 18:00 instead of waiting for 20:00; one enters 15 minutes later because the script needs a full tick through the limit. It was not
 compiled on TradingView. Overnight financing is not included in the script.
 
-## Version with a fixed take profit (2027-01-01) [Experimental], not in the forward test
+## Version with a fixed take profit (2027-01-01) [Experimental], card 371 in the forward test since the user chose it
 
 The user wants an entry, a stop and a target that can be placed once. Same signal, limit and stop, no day limit, target some average ranges above the entry (`results/ict/index-fixed-tp`). 24 versions with a
 limit of 5, 10 or 60 days and ten without were run. The target of 1 was picked after seeing 2022-2026, for its win rate and smaller drop, not for the highest return.

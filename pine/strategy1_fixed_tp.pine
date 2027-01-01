@@ -1,6 +1,6 @@
 //@version=6
 // Strategy 1's signal with a FIXED take profit: place entry, SL and TP once and leave them. [Experimental] Simulation only, past results do not promise anything.
-// This is not the strategy in the forward test: that one sells on the first higher close and made about twice as much since 2022
+// The forward test follows it as card 371. The original strategy 1 sells on the first higher close and made about twice as much since 2022
 // (research/ICT/37_INDEX_OVERSOLD_LIMIT/strategy.md, strategy1_index_dips.pine).
 // Use a 5-minute chart of an index CFD that trades nearly 24 hours, one chart for US100 and one for US500.
 // Costs: 0.01% a side below. Overnight financing (6% a year in the research) is not included, so results here are slightly too good.
