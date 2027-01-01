@@ -1,0 +1,14 @@
+=== RESULT ===
+TP 0.75, 2011-2026 (known)         n  248 win  77.8 avg +0.039 t +0.83 loss  3.0 wins, years up 12/16, worst -3.21
+    any day: win 77.1 avg +0.004; random sets as good: avg 0.1815 win 0.4255
+TP 0.75, before 2010-11-14         n  615 win  79.7 avg +0.035 t +1.31 loss  3.4 wins, years up 23/38, worst -1.30
+    any day: win 75.7 avg -0.032; random sets as good: avg 0.0015 win 0.0113
+TP 1.0, 2011-2026 (known)          n  246 win  75.2 avg +0.053 t +1.09 loss  2.6 wins, years up 11/16, worst -3.21
+    any day: win 73.1 avg +0.006; random sets as good: avg 0.1341 win 0.2559
+TP 1.0, before 2010-11-14          n  581 win  75.4 avg +0.038 t +1.26 loss  2.7 wins, years up 20/38, worst -1.30
+    any day: win 71.5 avg -0.029; random sets as good: avg 0.0060 win 0.0198
+TP 2.0, 2011-2026 (known)          n  224 win  62.9 avg +0.073 t +1.11 loss  1.4 wins, years up 12/16, worst -3.21
+    any day: win 60.5 avg +0.019; random sets as good: avg 0.1902 win 0.2552
+TP 2.0, before 2010-11-14          n  480 win  61.7 avg +0.063 t +1.41 loss  1.4 wins, years up 21/38, worst -1.30
+    any day: win 57.7 avg -0.024; random sets as good: avg 0.0168 win 0.0440
+=== END ===

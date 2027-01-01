@@ -1,0 +1,10 @@
+import {PineTS} from 'pinets'; import fs from 'fs';
+const sym=process.argv[2]||'us100', code=fs.readFileSync('/home/user/Arbbot/pine/strategy1_fixed_tp.pine','utf8').replace(/if timeframe.in_seconds[^\n]*\n[^\n]*\n/,'');
+const raw=JSON.parse(fs.readFileSync(sym+'.json')); const M=60000;
+const mk=(n)=>{const o=new Map(); for(const [t,a,b,c,d] of raw){const k=Math.floor(t/(n*M))*n*M; const x=o.get(k); if(!x)o.set(k,{openTime:k,open:a,high:b,low:c,close:d,volume:1,closeTime:k+n*M}); else{x.high=Math.max(x.high,b);x.low=Math.min(x.low,c);x.close=d}} return [...o.values()]};
+const D={5:mk(5),30:mk(30)};
+const info={ticker:'T',tickerid:'X:T',prefix:'X',root:'T',type:'cfd',currency:'USD',basecurrency:'USD',timezone:'America/New_York',session:'24x7',mintick:0.01,pricescale:100,minmove:1,pointvalue:1,mincontract:0.000001,description:'t'};
+const P={async getMarketData(s,tf,limit,a,b){let d=D[tf]; if(!d) throw Error('tf '+tf); d=d.filter(x=>(!a||x.openTime>=a)&&(!b||x.openTime<=b)); return limit?d.slice(-limit):d}, async getSymbolInfo(){return info}, configure(){}};
+const p=new PineTS(P,'X:T','5'); const t0=Date.now(); let r; try{r=await p.run(code)}catch(e){console.error('ERR',String(e&&e.message).slice(0,500),'\n',String(e&&e.stack).split('\n').filter(l=>l.trim().startsWith('at')).map(l=>l.slice(0,160)).slice(0,8).join('\n')); process.exit(2)}
+console.error(Date.now()-t0,'ms',Object.keys(r).slice(0,60).join()); const st=r.strategy||r.strategyState||r._strategy; console.error(st&&Object.keys(st));
+const big=new Set(); const L=[]; const walk=(o,d)=>{ if(!o||typeof o!=='object'||big.has(o)||d>7)return; big.add(o); if(typeof o.text==='string'&&('x' in o)){L.push([o.x,o.y,o.text,!!o._deleted]);return} for(const k of Object.keys(o)) if(!/marketData|data$|context/i.test(k)) walk(o[k],d+1)}; walk(r.plots,0); walk(r._drawingHelpers,0); console.error('LABELS',L.length,JSON.stringify(L.slice(-9),null,1)); console.error('plots',Object.keys(r.plots)); fs.writeFileSync(sym+'_tpout.json',JSON.stringify(st,(k,v)=>k==='context'?undefined:typeof v==='bigint'?Number(v):v));

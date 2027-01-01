@@ -75,3 +75,21 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
 2022 and September 2025 to November 2026. After a 45-day start-up, all 82 trades of the minute backtest appear with the same exit time, and 74 with the same five-minute entry bar. Seven enter earlier because
 the HistData feed stops at 16:15, so an order left open then fills at 18:00 instead of waiting for 20:00; one enters 15 minutes later because the script needs a full tick through the limit. It was not
 compiled on TradingView. Overnight financing is not included in the script.
+
+## Version with a fixed take profit (2027-01-01) [Experimental], not in the forward test
+
+The user wants an entry, a stop and a target that can be placed once. Same signal, limit and stop, no day limit, target some average ranges above the entry (`results/ict/index-fixed-tp`). 24 versions with a
+limit of 5, 10 or 60 days and ten without were run. The target of 1 was picked after seeing 2022-2026, for its win rate and smaller drop, not for the highest return.
+
+| | 2011-2021 | 2022-2026 | At 2% risk: 2022, 2023, 2024, 2025, 2026 to Nov 13 | Worst drop |
+|---|---|---|---|---|
+| Card 37 | 73.0%, +0.153R | 140 trades, 72.9%, +0.174R | +11.6, +5.4, +1.9, +17.1, +15.3% | -6.5% |
+| Target 0.75 | 85.1%, +0.091R | 145, 84.8%, +0.092R | -1.3, +3.9, +3.8, +6.1, +14.8% | -10.2% |
+| **Target 1** | 79.2%, +0.090R | 134, 79.9%, +0.100R | -0.9, +2.5, +3.9, +6.2, +15.5% | -7.5% |
+| Target 2 | 70.4%, +0.229R | 111, 64.9%, +0.128R | -5.2, -1.8, +12.0, +13.8, +10.2% | -14.9% |
+
+Target 1: a loss costs 2.7 wins; trades last 2.6 days on average and up to 27. Before 2010-11-14 on Yahoo's daily bars: 581 trades, 75.4% wins, +0.038R, t 1.26 (random days as good 0.6%), about the same as
+card 37 there. On Yahoo's 2011-2026 days it is weaker than on HistData: 246 trades, 75.2%, +0.053R, and random days do as well 13% of the time. It makes about half of card 37's return.
+
+`pine/strategy1_fixed_tp.pine` was run with PineTS like the other script: 53 trades against 54 in Python, 44 with the same entry and exit bars. The rest differ where the HistData feed has gaps between
+16:15 and 20:00. It was not compiled on TradingView.
