@@ -68,3 +68,10 @@ Worst drop on closed trades since 2011: -4.0% at 1% risk, -7.8% at 2%. Open loss
 - 2023 has missing hours from February to July, so trades there may be missing. A sell version did not pass.
 - Trades come in bursts. In 2023 and 2025 fewer than half of the months had two entries.
 - No order has been placed. A forward test without money started on 2026-12-28 (`forward/README.md`).
+
+## Pine script (2027-01-01)
+
+`pine/strategy1_index_dips.pine` has these rules for TradingView (5-minute chart). It was run with PineTS 0.13.2, an open-source Pine engine, on HistData five-minute bars of both indexes for November 2021 to
+2022 and September 2025 to November 2026. After a 45-day start-up, all 82 trades of the minute backtest appear with the same exit time, and 74 with the same five-minute entry bar. Seven enter earlier because
+the HistData feed stops at 16:15, so an order left open then fills at 18:00 instead of waiting for 20:00; one enters 15 minutes later because the script needs a full tick through the limit. It was not
+compiled on TradingView. Overnight financing is not included in the script.

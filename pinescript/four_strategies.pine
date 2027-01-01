@@ -1,0 +1,130 @@
+//@version=6
+// The four strategies of the simulated forward test (research/ICT cards 37, 39, 40, 50). [Experimental]
+// Use a 5-minute chart of a market that also trades at night: a US100 or US500 CFD, AUDCAD, NZDCAD or EURGBP.
+// Times are New York. Differences from the project's own engine: forward/README.md, "TradingView script".
+strategy("Arbbot four strategies", overlay = true, initial_capital = 100000, margin_long = 1, margin_short = 1,
+     commission_type = strategy.commission.percent, commission_value = 0.01)
+
+S1 = "1: US100/US500 dips"
+S2 = "2: AUDCAD, NZDCAD, EURGBP"
+S3 = "3: US100 strong days"
+S4 = "4: US100/US500 close at the low"
+which   = input.string(S1, "Strategy", options = [S1, S2, S3, S4])
+market  = input.string("US100", "Index on this chart (strategies 1, 3, 4)", options = ["US100", "US500"])
+riskPct = input.float(2.0, "Risk per trade, % of balance", minval = 0.1, maxval = 10)
+
+fx = which == S2
+if timeframe.period != "5"
+    runtime.error("Use a 5-minute chart.")
+if fx != (syminfo.type == "forex")
+    runtime.error("Strategy 2 needs AUDCAD, NZDCAD or EURGBP. Strategies 1, 3 and 4 need a US100 or US500 CFD.")
+if which == S3 and market != "US100"
+    runtime.error("Strategy 3 is for US100 only.")
+
+// Distances in average ranges
+limitAt = which == S4 ? 0.25 : 0.5
+stopAt  = which == S1 ? 2.5 : 1.5
+maxDays = which == S1 ? 5 : which == S3 ? 8 : 10
+
+// ---- Daily signal. k = 1 reads the day before the one still forming
+daily(simple int k) =>
+    r    = close - close[1]
+    rng  = high - low
+    atr  = ta.sma(rng, 14)
+    mid  = ta.sma(close, 20)
+    sd   = ta.stdev(close, 20, false)
+    rsi  = ta.rsi(close, 2)
+    m50  = ta.sma(close, 50)
+    m200 = ta.sma(close, 200)
+    hi10 = ta.highest(close, 10)
+    lo10 = ta.lowest(close, 10)
+    hi20 = ta.highest(close, 20)
+    lo20 = ta.lowest(close, 20)
+    hh5  = ta.highest(high, 5)[1]
+    ll5  = ta.lowest(low, 5)[1]
+    pos  = rng > 0 ? (close - low) / rng : 0.5
+    up3  = r > 0 and r[1] > 0 and r[2] > 0
+    dn3  = r < 0 and r[1] < 0 and r[2] < 0
+    dips   = (rsi < 10 ? 1 : 0) + (pos < 0.2 ? 1 : 0) + (dn3 ? 1 : 0) + (close <= lo10 ? 1 : 0) + (close < mid - 1.5 * sd ? 1 : 0) + (r < -0.75 * atr ? 1 : 0)
+    rises  = (rsi > 90 ? 1 : 0) + (pos > 0.8 ? 1 : 0) + (up3 ? 1 : 0) + (close >= hi10 ? 1 : 0) + (close > mid + 1.5 * sd ? 1 : 0) + (r > 0.75 * atr ? 1 : 0)
+    strong = (close >= hi20 ? 1 : 0) + (pos > 0.8 ? 1 : 0) + (up3 ? 1 : 0) + (r > 0.75 * atr ? 1 : 0) + (close > mid + 1.5 * sd ? 1 : 0) + (close > hh5 ? 1 : 0)
+    weak   = (close <= lo20 ? 1 : 0) + (pos < 0.2 ? 1 : 0) + (dn3 ? 1 : 0) + (r < -0.75 * atr ? 1 : 0) + (close < mid - 1.5 * sd ? 1 : 0) + (close < ll5 ? 1 : 0)
+    buy  = which == S1 ? dips >= 3 : which == S2 ? dips >= 3 and close < m200 : which == S3 ? strong >= 4 and close > m200 and m50 > m200 : pos < 0.1
+    sell = which == S2 ? rises >= 3 and close > m200 : which == S3 ? weak >= 4 and close < m200 and m50 < m200 : false
+    side = buy ? 1 : sell ? -1 : 0
+    [side[k], atr[k], close[k], r[k], time[k]]
+
+// Index days come from the cash index (09:30 to 16:00), finished when they are read at 16:05
+[iSide, iAtr, iClose, iChange, iTime] = request.security(market == "US100" ? "NASDAQ:NDX" : "SP:SPX", "D", daily(0), lookahead = barmerge.lookahead_off)
+// Forex: the last finished day, so the same value is read live and on old bars
+[fSide, fAtr, fClose, fChange, fTime] = request.security(syminfo.tickerid, "D", daily(1), lookahead = barmerge.lookahead_on)
+
+// ---- Clock: New York minute at which this bar closes
+NY = "America/New_York"
+tc = hour(time_close, NY) * 60 + minute(time_close, NY)
+passes(int t) => tc >= t and tc[1] < t
+sameDay = year(iTime, NY) == year(time, NY) and month(iTime, NY) == month(time, NY) and dayofmonth(iTime, NY) == dayofmonth(time, NY)
+closeTime  = fx ? passes(1000) : passes(965) and sameDay        // 16:40 forex, 16:05 index
+signalTime = fx ? passes(1200) : closeTime                      // 20:00 forex, 16:05 index
+open4orders = tc < 1000 or tc >= 1200                           // no entries from 16:40 to 20:00
+
+// The chart's own price at the day's close: 16:00 index, 16:40 forex
+var float ref = na
+if fx ? tc > 0 and tc <= 1000 : tc > 570 and tc <= 960
+    ref := close
+
+// ---- State: the waiting order (p) and the open trade (t)
+var int   dayNo = 0
+var int   pSide = 0
+var int   pDay  = 0
+var float pAtr  = na
+var float pRef  = na
+var int   tDay  = 0
+var float tAtr  = na
+
+entries = strategy.opentrades + strategy.closedtrades
+if entries > nz(entries[1])                                     // the waiting order was filled on this bar
+    tDay  := pDay
+    tAtr  := pAtr
+    pSide := 0
+
+inTrade = strategy.position_size != 0
+dir     = math.sign(strategy.position_size)
+avg     = strategy.position_avg_price
+
+if closeTime
+    dayNo += 1
+    pSide := 0                                                  // an order lives for one day
+    if inTrade
+        gain = (ref - avg) * dir
+        cost = 0.0004 * avg
+        done = which == S1 ? iChange > 0 : which == S2 ? gain > cost : which == S4 ? gain > cost + 0.25 * tAtr : false
+        if done or dayNo - tDay >= maxDays
+            strategy.close_all(comment = done ? "Close" : "Time")
+
+if signalTime
+    side = fx ? fSide : iSide
+    if side != 0 and not na(ref) and not (which == S3 and inTrade)
+        pSide := side
+        pDay  := dayNo
+        pAtr  := fx ? fAtr : iAtr * ref / iClose                // cash index points turned into chart points
+        pRef  := ref
+
+// ---- Orders
+pLimit = which == S3 ? close : pRef - pSide * limitAt * pAtr
+if pSide != 0 and not inTrade and open4orders
+    risk = stopAt * pAtr
+    qty  = strategy.equity * riskPct / 100 / (risk * syminfo.pointvalue)
+    strategy.entry("T", pSide > 0 ? strategy.long : strategy.short, qty = qty, limit = which == S3 ? na : pLimit)
+    strategy.exit("X", "T", stop = pLimit - pSide * risk, limit = which == S3 ? pLimit + pSide * 0.75 * pAtr : na, comment_loss = "Stop", comment_profit = "Target")
+else if not inTrade
+    strategy.cancel_all()
+
+if inTrade
+    strategy.exit("X", "T", stop = avg - dir * stopAt * tAtr, limit = which == S3 ? avg + dir * 0.75 * tAtr : na, comment_loss = "Stop", comment_profit = "Target")
+
+plot(pSide != 0 and not inTrade ? pLimit : na, "Waiting order", color.orange, 2, plot.style_linebr)
+plot(inTrade ? avg : na, "Entry", color.blue, 1, plot.style_linebr)
+plot(inTrade ? avg - dir * stopAt * tAtr : na, "Stop", color.red, 1, plot.style_linebr)
+plotshape(signalTime and pSide > 0, "Buy signal", shape.triangleup, location.belowbar, color.green, size = size.small)
+plotshape(signalTime and pSide < 0, "Sell signal", shape.triangledown, location.abovebar, color.red, size = size.small)
