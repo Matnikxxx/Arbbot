@@ -97,6 +97,7 @@ var float lim     = na
 var float limAtr  = na
 var float posAtr  = na
 var int   age     = 0
+var float target  = na                                // the trade is sold at 16:05 on the first day that closes above this
 
 if barstate.isfirst
     done := nz(dayId)
@@ -113,6 +114,7 @@ else if pending and not resting and barLive and low < lim
 // The day is finished at 16:05 New York; orders sent now fill from the next bar.
 bool newDay = nz(dayId) != 0 and nz(dayId) != done and close_ >= 965
 bool signal = false
+bool free   = strategy.position_size == 0            // no trade stands in the way of a new one
 if newDay
     done := dayId
     if dayBars * 30 > 200
@@ -121,6 +123,8 @@ if newDay
             age += 1
             if dayClose > prevClose or age >= MAX_DAYS
                 strategy.close("Dip", comment = "Close")
+                free := true
+        target := dayClose
         signal := score >= SIGNS
         if signal
             pending := true
@@ -138,8 +142,28 @@ if strategy.position_size > 0
     else
         strategy.cancel("Stop")
 
-plot(pending ? lim : na, "Buy limit", color.blue, style = plot.style_linebr)
-plot(strategy.position_size > 0 ? strategy.position_avg_price - STOP * posAtr : na, "Stop", color.red, style = plot.style_linebr)
-plotshape(signal, "Signal", shape.triangleup, location.belowbar, color.green, size = size.small)
-if signal
-    alert("Strategy 1 signal: buy limit " + str.tostring(lim, format.mintick) + ", stop " + str.tostring(lim - STOP * limAtr, format.mintick), alert.freq_once_per_bar_close)
+bool  inTrade = strategy.position_size > 0
+bool  show    = inTrade or pending
+float entry   = inTrade ? strategy.position_avg_price : lim
+float stop    = entry - STOP * (inTrade ? posAtr : limAtr)
+string E  = "Entry "
+string SL = "SL "
+string TP = "TP (16:05 if the day closes above) "
+plot(show ? entry : na, "Entry", color.blue, style = plot.style_linebr)
+plot(show ? stop : na, "Stop loss", color.red, style = plot.style_linebr)
+plot(show ? target : na, "Take profit level", color.green, style = plot.style_linebr)
+
+if signal and free
+    string txt = E + str.tostring(lim, format.mintick) + "\n" + SL + str.tostring(lim - STOP * limAtr, format.mintick) + "\n" + TP + str.tostring(target, format.mintick)
+    label.new(bar_index, low, "BUY LIMIT\n" + txt, style = label.style_label_up, color = color.green, textcolor = color.white, textalign = text.align_left)
+    alert("Strategy 1 " + syminfo.ticker + " buy limit\n" + txt, alert.freq_once_per_bar_close)
+
+// Current prices at the right edge of the chart.
+tag(float y, string s, color c) =>
+    var label l = na
+    if barstate.islast
+        label.delete(l)
+        l := show ? label.new(bar_index + 3, y, s + str.tostring(y, format.mintick), style = label.style_label_left, color = c, textcolor = color.white) : na
+tag(entry, E, color.blue)
+tag(stop, SL, color.red)
+tag(target, TP, color.green)
