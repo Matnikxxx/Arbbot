@@ -1,0 +1,162 @@
+//@version=6
+// Strategy 1's signal with a FIXED take profit: place entry, SL and TP once and leave them. [Experimental] Simulation only, past results do not promise anything.
+// This is not the strategy in the forward test: that one sells on the first higher close and made about twice as much since 2022
+// (research/ICT/37_INDEX_OVERSOLD_LIMIT/strategy.md, strategy1_index_dips.pine).
+// Use a 5-minute chart of an index CFD that trades nearly 24 hours, one chart for US100 and one for US500.
+// Costs: 0.01% a side below. Overnight financing (6% a year in the research) is not included, so results here are slightly too good.
+strategy("Strategy 1: fixed TP", overlay = true, initial_capital = 1000, pyramiding = 0, process_orders_on_close = false,
+     calc_on_every_tick = false, commission_type = strategy.commission.percent, commission_value = 0.01,
+     backtest_fill_limits_assumption = 1, margin_long = 5, margin_short = 5)
+
+string TZ        = "America/New_York"
+float  riskPct   = input.float(2.0, "Risk per trade, % of account", minval = 0.1, maxval = 10, step = 0.1)
+float  tpRanges  = input.float(1.0, "Take profit, average ranges above the entry", minval = 0.25, maxval = 5, step = 0.25)
+int    SIGNS     = 3      // of six oversold signs
+float  LIMIT     = 0.5    // buy limit, average ranges below the close
+float  STOP      = 2.5    // stop, average ranges below the entry
+
+if timeframe.in_seconds() > 300 or not timeframe.isintraday
+    runtime.error("Use a 5-minute chart.")
+
+// Trading days of 09:30-16:00 New York, built on 30-minute bars so that a 5-minute chart has enough history for the 20-day average.
+dayStats() =>
+    var array<float> H = array.new<float>()
+    var array<float> L = array.new<float>()
+    var array<float> C = array.new<float>()
+    var int id = 0
+    var int n = 0
+    int m = hour(time, TZ) * 60 + minute(time, TZ)
+    int d = year(time, TZ) * 10000 + month(time, TZ) * 100 + dayofmonth(time, TZ)
+    if m >= 570 and m < 960
+        if d != id
+            if n > 0 and n * 30 <= 200            // a holiday stub is not a trading day
+                array.pop(H)
+                array.pop(L)
+                array.pop(C)
+            array.push(H, high)
+            array.push(L, low)
+            array.push(C, close)
+            id := d
+            n := 1
+            if array.size(C) > 80
+                array.shift(H)
+                array.shift(L)
+                array.shift(C)
+        else
+            int z = array.size(C) - 1
+            array.set(H, z, math.max(array.get(H, z), high))
+            array.set(L, z, math.min(array.get(L, z), low))
+            array.set(C, z, close)
+            n += 1
+    int k = array.size(C)
+    int score = 0
+    float atr = na
+    float c = na
+    float p = na
+    if k >= 25
+        c := array.get(C, k - 1)
+        p := array.get(C, k - 2)
+        float hi = array.get(H, k - 1)
+        float lo = array.get(L, k - 1)
+        float u = 0.0
+        float v = 0.0
+        for i = 1 to k - 1
+            float r = array.get(C, i) - array.get(C, i - 1)
+            u := 0.5 * u + 0.5 * math.max(r, 0)
+            v := 0.5 * v + 0.5 * math.max(-r, 0)
+        float s = 0.0
+        float sq = 0.0
+        float rng = 0.0
+        float low10 = c
+        for i = 0 to 19
+            s += array.get(C, k - 1 - i) / 20
+        for i = 0 to 19
+            sq += math.pow(array.get(C, k - 1 - i) - s, 2)
+            if i < 14
+                rng += (array.get(H, k - 1 - i) - array.get(L, k - 1 - i)) / 14
+            if i < 10
+                low10 := math.min(low10, array.get(C, k - 1 - i))
+        atr := rng
+        score += 100 * u < 10 * (u + v) ? 1 : 0                                                                    // RSI(2) below 10
+        score += c - lo < 0.2 * (hi - lo) ? 1 : 0                                                                  // close in the lowest fifth of the day
+        score += c < p and p < array.get(C, k - 3) and array.get(C, k - 3) < array.get(C, k - 4) ? 1 : 0           // three down days
+        score += c <= low10 ? 1 : 0                                                                                // lowest close of 10 days
+        score += c < s - 1.5 * math.sqrt(sq / 19) ? 1 : 0                                                          // 1.5 deviations below the 20-day average
+        score += c - p < -0.75 * atr ? 1 : 0                                                                       // fall above 0.75 average ranges
+    [id, n, score, atr, c, p]
+
+[dayId, dayBars, score, atr, dayClose, prevClose] = request.security(syminfo.tickerid, "30", dayStats())
+
+int  open_  = hour(time, TZ) * 60 + minute(time, TZ)
+int  close_ = hour(time_close, TZ) * 60 + minute(time_close, TZ)
+bool barLive  = open_ < 1000 or open_ >= 1200         // no fills from 16:40 to 20:00, as in the research
+bool nextLive = close_ < 1000 or close_ >= 1200
+
+var int   done    = 0
+var bool  pending = false                             // a signal whose limit has not been reached yet
+var bool  resting = false                             // its order was in the market during this bar
+var float lim     = na
+var float limAtr  = na
+var float posAtr  = na
+
+if barstate.isfirst
+    done := nz(dayId)
+
+int  total  = strategy.closedtrades + strategy.opentrades
+bool filled = total > nz(total[1])
+if filled
+    posAtr := limAtr
+    pending := false
+else if pending and not resting and barLive and low < lim
+    pending := false                                  // reached while the last trade was still open
+
+// The day is finished at 16:05 New York; orders sent now fill from the next bar.
+bool newDay = nz(dayId) != 0 and nz(dayId) != done and close_ >= 965
+bool signal = false
+if newDay
+    done := dayId
+    if dayBars * 30 > 200
+        pending := false
+        signal := score >= SIGNS
+        if signal
+            pending := true
+            lim := dayClose - LIMIT * atr
+            limAtr := atr
+
+strategy.cancel("Dip")
+resting := pending and nextLive and strategy.position_size == 0
+if resting
+    strategy.entry("Dip", strategy.long, qty = strategy.equity * riskPct / 100 / (STOP * limAtr * syminfo.pointvalue), limit = lim)
+    strategy.exit("Stop", "Dip", stop = lim - STOP * limAtr, limit = lim + tpRanges * limAtr, comment_loss = "Stop", comment_profit = "TP")
+if strategy.position_size > 0
+    if nextLive
+        strategy.exit("Stop", "Dip", stop = strategy.position_avg_price - STOP * posAtr, limit = strategy.position_avg_price + tpRanges * posAtr, comment_loss = "Stop", comment_profit = "TP")
+    else
+        strategy.cancel("Stop")
+
+bool  inTrade = strategy.position_size > 0
+bool  show    = inTrade or pending
+float entry   = inTrade ? strategy.position_avg_price : lim
+float stop    = entry - STOP * (inTrade ? posAtr : limAtr)
+float target  = entry + tpRanges * (inTrade ? posAtr : limAtr)
+string E  = "Entry "
+string SL = "SL "
+string TP = "TP "
+plot(show ? entry : na, "Entry", color.blue, style = plot.style_linebr)
+plot(show ? stop : na, "Stop loss", color.red, style = plot.style_linebr)
+plot(show ? target : na, "Take profit", color.green, style = plot.style_linebr)
+
+if signal and strategy.position_size == 0
+    string txt = E + str.tostring(lim, format.mintick) + "\n" + SL + str.tostring(lim - STOP * limAtr, format.mintick) + "\n" + TP + str.tostring(target, format.mintick)
+    label.new(bar_index, low, "BUY LIMIT\n" + txt, style = label.style_label_up, color = color.green, textcolor = color.white, textalign = text.align_left)
+    alert("Strategy 1 " + syminfo.ticker + " buy limit\n" + txt, alert.freq_once_per_bar_close)
+
+// Current prices at the right edge of the chart.
+tag(float y, string s, color c) =>
+    var label l = na
+    if barstate.islast
+        label.delete(l)
+        l := show ? label.new(bar_index + 3, y, s + str.tostring(y, format.mintick), style = label.style_label_left, color = c, textcolor = color.white) : na
+tag(entry, E, color.blue)
+tag(stop, SL, color.red)
+tag(target, TP, color.green)
