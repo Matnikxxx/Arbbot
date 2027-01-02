@@ -78,6 +78,8 @@ The ten folders:
 
 **Saved swing strategies 1 to 4**: `SWING_STRATEGIES.md`.
 
+**Not a strategy**: `53_ONE_DAY_SEARCH/` (90% wins within 24 hours; nothing found).
+
 **Not a strategy**: `52_FOUR_HOUR_SEARCH/` (85% wins within 4 hours; nothing found).
 
 **Not a strategy**: `51_ONE_TO_ONE_SEARCH/` (90% wins at 1:1, over a million versions: none reached 85% before 2022).
