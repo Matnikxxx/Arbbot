@@ -78,6 +78,8 @@ The ten folders:
 
 **Saved swing strategies 1 to 4**: `SWING_STRATEGIES.md`.
 
+**Not a strategy**: `52_FOUR_HOUR_SEARCH/` (85% wins within 4 hours; nothing found).
+
 **Not a strategy**: `51_ONE_TO_ONE_SEARCH/` (90% wins at 1:1, over a million versions: none reached 85% before 2022).
 
 **Weak close, 70% wins**: `50_INDEX_LOW_CLOSE_70/` (US100, US500; 72% then 76% wins since 2011, 69% and a small gain before; 44% overlap with card 37; number 4, in the simulated forward test).

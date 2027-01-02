@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/444826703270/scratchpad'); import sc4; from sc4 import *
+K=pd.read_pickle(S+'d4_keys_15.pkl'); D={p:np.load(S+f'd40_{p}_15_0.npz') for p in MK4[:3]}; D={p:{k:v[k] for k in 'snw'} for p,v in D.items()}
+for g,ps in (('US100',MK4[:1]),('US500',MK4[1:2]),('US100+US500',MK4[:2]),('indexes+gold',MK4[:3])):
+    s=sum(D[p]['s'] for p in ps); n=sum(D[p]['n'].astype(int) for p in ps); w=sum(D[p]['w'].astype(int) for p in ps); N=n[:,108:191].sum(1); win=100*w[:,108:191].sum(1)/np.maximum(N,1); up=sum((s[:,i:min(i+12,191)].sum(1)>0).astype(int) for i in range(108,192,12)); lm=np.max([(s[:,i:min(i+12,191)]<0).sum(1) for i in range(108,192,12)],0); ok=N>=232; a=n[:,:108].sum(1); wp=100*w[:,:108].sum(1)/np.maximum(a,1); tp=s[:,:108].sum(1)/np.sqrt((s[:,:108]**2).sum(1)+1e-9)
+    print('ZERO COST',g,ok.sum(),'hindsight 85% & 7 up',(ok&(win>=85)&(up==7)).sum(),'& <=2',(ok&(win>=85)&(up==7)&(lm<=2)).sum(),'best R/month among 85%+',round(s[ok&(win>=85)][:,108:190].mean(1).max(),3),'| t>3 & 80%+ before 2020',(ok&(tp>3)&(wp>=80)).sum())
