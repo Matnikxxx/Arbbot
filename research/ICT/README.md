@@ -76,6 +76,8 @@ The ten folders:
 
 **Index dip, 85% wins since 2011**: `46_INDEX_BAND_HALF_RANGE/` (US100, US500; loss about 2 wins; 73.5% wins and a small gain before 2010-11, below its pass mark; 95% overlap with card 37; not accepted).
 
+**Saved swing strategies 1 to 4**: `SWING_STRATEGIES.md`.
+
 **Not a strategy**: `51_ONE_TO_ONE_SEARCH/` (90% wins at 1:1, over a million versions: none reached 85% before 2022).
 
 **Weak close, 70% wins**: `50_INDEX_LOW_CLOSE_70/` (US100, US500; 72% then 76% wins since 2011, 69% and a small gain before; 44% overlap with card 37; number 4, in the simulated forward test).

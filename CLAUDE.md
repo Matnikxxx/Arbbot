@@ -72,7 +72,7 @@ results/ict/              ICT research outputs
 tests/pairs/, tests/statarb/, tests/ict/
 ```
 
-ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread. The first three forward tests were stopped and voided on 2026-12-26 (look-ahead bug). A new one, without orders, runs cards 37, 39, 40 50 and 371 (card 37 with a fixed take profit) from 2026-12-28; the last two joined later with their own balances (`arbbot/ict/forward_set.py`); see `forward/README.md`.
+ICT strategies (`research/ICT/`) are a third, separate research family under the same independence rules. Their data comes from HistData.com one-minute CFD bars (Dukascopy rate-limited every request), cached under `data/` (licence not verified; never committed). HistData has no ask prices, so ICT costs use an assumed spread. The first three forward tests were stopped and voided on 2026-12-26 (look-ahead bug). A new one, without orders, runs cards 37, 39, 40, 50 and 371 (card 37 with a fixed take profit) from 2026-12-28; the last two joined later with their own balances (`arbbot/ict/forward_set.py`); see `forward/README.md`.
 
 Rules:
 
